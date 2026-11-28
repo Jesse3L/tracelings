@@ -1,4 +1,5 @@
 ---
+import InterestPicker from '../../../components/site/InterestPicker.astro';
 import { faqText } from '../../../lib/seo';
 import Preview from '../../../components/site/Preview.astro';
 import Base from '../../../layouts/Base.astro';
@@ -62,6 +63,7 @@ const schema = [
       <MathSheets client:load source="prek-math" />
     </div>
     <Preview k="prek-math" caption="Example: a ten frames page, numbers 1 to 10." />
+    <InterestPicker spot="prek-math-picker" heading="Want a full week of preschool, not one page?" compact inset id="prek-math-picker" />
 
     <article class="prose-tl max-w-[68ch] mt-14">
       <p class="text-[1.15rem]!">

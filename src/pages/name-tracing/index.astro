@@ -1,4 +1,5 @@
 ---
+import InterestPicker from '../../components/site/InterestPicker.astro';
 import { faqText } from '../../lib/seo';
 import Preview from '../../components/site/Preview.astro';
 import Base from '../../layouts/Base.astro';
@@ -66,6 +67,7 @@ const schema = [
 
     <Tracer client:load mode="name" source="name-tracing" />
     <Preview k={'name-tracing'} caption="Example: a name tracing worksheet for Emma." />
+    <InterestPicker spot="name-tracing-picker" heading="Ready for more than their name?" compact inset id="name-tracing-picker" />
 
     <article class="prose-tl max-w-[68ch] mt-12">
       <p class="text-[1.15rem]!">

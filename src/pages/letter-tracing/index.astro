@@ -1,4 +1,5 @@
 ---
+import InterestPicker from '../../components/site/InterestPicker.astro';
 import { faqText } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import Tracer from '../../components/Tracer.tsx';
@@ -58,6 +59,7 @@ const groups = [
     </header>
 
     <Tracer client:load mode="letter" value="a" pick source="letter-tracing" />
+    <InterestPicker spot="letter-tracing-picker" heading="Want the whole alphabet planned for you?" compact inset id="letter-tracing-picker" />
 
     <section class="mt-14" aria-labelledby="a-to-z">
       <h2 id="a-to-z" class="text-[1.6rem] font-bold">Alphabet tracing worksheets: print A to Z in one PDF</h2>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import CoffeeButtons from '../CoffeeButtons';
+import { trackEvent } from '../../lib/track';
 
 // A small, dismissible card shown after a successful download, inviting free visitors to membership.
 // Never shown to members, never blocks anything, and stays quiet for a day after being closed.
@@ -54,7 +55,7 @@ function snoozed(): boolean {
 function snooze(days: number) {
   try { localStorage.setItem(SNOOZE_KEY, String(Date.now() + days * 86_400_000)); } catch { /* ignore */ }
 }
-const track = (name: string) => { try { (window as any).gtag?.('event', name, { tool_page: location.pathname }); } catch { /* ignore */ } };
+const track = (name: string) => trackEvent(name);
 
 export default function DownloadNudge() {
   const [show, setShow] = useState(false);
