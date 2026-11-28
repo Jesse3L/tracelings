@@ -902,6 +902,24 @@ interface Activity { title: string; how: string; min: number; pages: Page[] }
  * is swapped in here, in the browser, and nowhere else.
  */
 export function buildProgramWeek(opts: ProgramWeekOptions): Page[] {
+  return programWeekParts(opts).pages;
+}
+
+/** One thing to do on a day, for the on-screen week: what it is, how to teach it, and its pages. */
+export interface ScreenActivity { title: string; how: string; min: number; pages: Page[]; kind: 'book' | 'work' }
+export interface ProgramWeekParts {
+  /** Every page in print order (what buildProgramWeek returns). */
+  pages: Page[];
+  planPage: Page;
+  days: { day: string; acts: ScreenActivity[] }[];
+  /** The picture book's words and scene pictures, when the story has its art; null for the folded little book. */
+  story: BigBookPlan | null;
+  theme: ThemeId;
+  note: { teaches: string; why: string; activities: string[] };
+}
+
+/** The week as parts (plan page, days, activities, story) for teaching from a screen, plus the print pages. */
+export function programWeekParts(opts: ProgramWeekOptions): ProgramWeekParts {
   const { name, profile, week, content, paper, credit } = opts;
   const theme = week.theme;
   const level = week.level;
@@ -960,5 +978,10 @@ export function buildProgramWeek(opts: ProgramWeekOptions): Page[] {
   const pages: Page[] = [plan];
   if (profile.faith) pages.push(versePage(po, label));
   for (const d of real) for (const a of d.acts) pages.push(...a.pages);
-  return pages;
+  return {
+    pages, planPage: plan, theme,
+    note: { teaches: personalize(content.parentNote.teaches, name), why: personalize(content.parentNote.why, name), activities: content.parentNote.activities.map((a) => personalize(a, name)) },
+    story: big ? bigBookPlan(T, content.story) : null,
+    days: real.map((d) => ({ day: d.day, acts: d.acts.map((a) => ({ title: personalize(a.title, name), how: personalize(a === book && big ? `A story starring ${who}, with a big picture on every page. Read each page aloud and point to the words as you go. Then let ${who} color the picture.` : a.how, name), min: a.min, pages: a.pages, kind: a === book ? 'book' as const : 'work' as const })) })),
+  };
 }

@@ -4,7 +4,9 @@ import type { Paper } from '../lib/sheet';
 import { loadLocalProgram, saveLocalProgram, removeLocalChildren } from '../lib/program/local';
 import { placeChild, placeLevel, weekTitle as engineWeekTitle } from '../lib/program/engine';
 import { templateContentFor } from '../lib/program/templates';
-import { buildProgramWeek } from '../lib/program/pages';
+import { buildProgramWeek, programWeekParts, type ProgramWeekParts } from '../lib/program/pages';
+import ScreenWeek from './screen/ScreenWeek';
+import InstallTip from './screen/InstallTip';
 import { loadThemeIcons } from '../lib/program/themes';
 import { loadFont, type LoadedFont } from '../lib/fontshape';
 import { buildProgressReport, SKILL_LABELS } from '../lib/program/report';
@@ -54,6 +56,7 @@ const weekTitle = (wk: ProgramWeek) => (PLANS[wk.level].weeks[wk.baseWeek - 1] ?
 
 export default function ProgramDashboard() {
   const [book, setBook] = useState<Page[]>([]);
+  const [screen, setScreen] = useState<{ parts: ProgramWeekParts; title: string; key: string } | null>(null);
   const [fam, setFam] = useState<FamilyResponse | null>(null);
   const [loadErr, setLoadErr] = useState('');
   const [local, setLocal] = useState<{ children: ChildProfile[]; names: Record<string, string> }>({ children: [], names: {} });
@@ -205,6 +208,30 @@ export default function ProgramDashboard() {
       setMsg({ kind: 'ok', text: r.data.note ? notes[r.data.note] : redo ? 'Here’s a new story. Your PDF is downloading.' : 'Your PDF is downloading.' });
     } catch {
       setMsg({ kind: 'error', text: 'The PDF didn’t build. Please try again.' });
+    } finally {
+      setBusy('');
+    }
+  }
+
+  /** Opens the week on this screen, to teach from a phone or tablet instead of printing. Same member-only week as the PDF. */
+  async function openOnScreen(wk: ProgramWeek) {
+    if (!kid || !plan) return;
+    setBusy(`screen-${wk.index}`);
+    setMsg(null);
+    const r = await api<WeekResponse>('/api/program/week/', { childId: kid.profile.id, weekIndex: wk.index });
+    if (!r.ok) {
+      setBusy('');
+      setMsg({ kind: 'error', text: r.error === 'busy' ? 'That week is still being made. Try again in a few seconds.' : r.status === 401 || r.status === 403 ? 'Please sign in again to open member weeks.' : 'We couldn’t get that week just now. Please try again in a minute.' });
+      return;
+    }
+    setRedosLeft((s) => ({ ...s, [`${kid.profile.id}:${wk.index}`]: r.data.redosLeft }));
+    if (!r.data.cached) load();
+    try {
+      await loadThemeIcons([wk.theme]);
+      const parts = programWeekParts({ name, profile: kid.profile, week: wk, content: r.data.content, paper, credit: false, bubble: font, planLength: plan.weeks.length });
+      setScreen({ parts, title: `Week ${wk.index}: ${weekTitle(wk)}`, key: `${kid.profile.id}-${wk.index}` });
+    } catch {
+      setMsg({ kind: 'error', text: 'That week didn’t open. Please try again.' });
     } finally {
       setBusy('');
     }
@@ -367,10 +394,12 @@ export default function ProgramDashboard() {
               <p class="text-[13px] font-bold uppercase tracking-wide text-muted">This week</p>
               <p class="mt-1 text-lg font-bold text-ink">{weekTitle(week)}, with {THEME_NAMES[week.theme] ?? week.theme}</p>
               <div class="mt-3 flex flex-wrap gap-2">
-                <button type="button" disabled={Boolean(busy)} onClick={() => printWeek(week)} class="btn-pencil px-5 py-3 text-[16px] disabled:opacity-60">{busy === `week-${week.index}` ? 'Making the pack…' : 'Print this week’s pack'}</button>
+                <button type="button" disabled={Boolean(busy)} onClick={() => openOnScreen(week)} class="btn-pencil px-5 py-3 text-[16px] disabled:opacity-60">{busy === `screen-${week.index}` ? 'Opening…' : 'Teach on this screen'}</button>
+                <button type="button" disabled={Boolean(busy)} onClick={() => printWeek(week)} class={btn}>{busy === `week-${week.index}` ? 'Making the pack…' : 'Print this week’s pack'}</button>
                 <button type="button" disabled={Boolean(busy) || left <= 0} onClick={() => printWeek(week, true)} class={btn}>{busy === 'redo' ? 'Writing a new story…' : `Make a new story (${left} left)`}</button>
               </div>
-              <p class="mt-2 text-[13px] text-muted">One PDF: the plan page, the day pages, the story as a picture book to cut, staple and color, word problems and a note for you.</p>
+              <p class="mt-2 text-[13px] text-muted">On screen: each day’s activities to do together, or hand the tablet over in kid mode to trace and color with a finger or stylus. Or print one PDF: the plan page, the day pages, the picture book, word problems and a note for you.</p>
+              <InstallTip />
               {week.index === 1 && plan.level === 'pre-k' && (
                 <label class="mt-3 flex items-start gap-2 text-[14px] text-ink">
                   <input type="checkbox" checked={addPotty} onChange={(e) => setAddPotty((e.target as HTMLInputElement).checked)} class="mt-0.5 h-4 w-4 shrink-0" />
@@ -389,6 +418,7 @@ export default function ProgramDashboard() {
             </div>
           </div>
         )}
+        {screen && <ScreenWeek parts={screen.parts} name={name} title={screen.title} weekKey={screen.key} onClose={() => setScreen(null)} />}
         {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-[#b4232c]' : 'text-[#1f7a50]'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
       </div>
 
@@ -438,6 +468,7 @@ export default function ProgramDashboard() {
                 </span>
                 <span class="flex gap-3 text-[14px]">
                   {wk.index !== plan.current && <button type="button" disabled={Boolean(busy)} onClick={() => moveTo(wk.index)} class={link}>Make current</button>}
+                  <button type="button" disabled={Boolean(busy)} onClick={() => openOnScreen(wk)} class={link}>{busy === `screen-${wk.index}` ? 'Opening…' : 'On screen'}</button>
                   <button type="button" disabled={Boolean(busy)} onClick={() => printWeek(wk)} class={link}>{busy === `week-${wk.index}` ? 'Making…' : 'Print'}</button>
                 </span>
               </li>
