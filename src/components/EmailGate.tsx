@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { subscribe, markEmailOk, atDailyLimit, hasEmail, DAILY_FREE } from '../lib/gate';
 import { fetchMember } from '../lib/member';
 import DownloadLimit from './DownloadLimit';
+import { trackEvent } from '../lib/track';
 
 // Shown before the first download on a device (the download goes ahead once an email is given), and again on
 // download #8 of the day, when it shows the unlock screen instead.
@@ -16,9 +17,10 @@ export default function EmailGate(props: { open: boolean; source: string; onDone
     if (!props.open) return;
     if (hasEmail() && atDailyLimit()) {
       setLimit(true);
+      trackEvent('daily_limit_shown', { source: props.source });
       // A Storybook Club member who isn't recognised yet on this page load goes straight through.
       fetchMember().then(() => { if (!atDailyLimit()) { setLimit(false); props.onDone(); } });
-    } else setLimit(false);
+    } else { setLimit(false); trackEvent('email_gate_shown', { source: props.source }); }
   }, [props.open]);
 
   useEffect(() => {
@@ -29,6 +31,7 @@ export default function EmailGate(props: { open: boolean; source: string; onDone
   }, [props.open]);
 
   if (!props.open) return null;
+  const close = () => { trackEvent(limit ? 'daily_limit_closed' : 'email_gate_closed', { source: props.source }); props.onClose(); };
 
   async function submit(e: Event) {
     e.preventDefault();
@@ -36,23 +39,24 @@ export default function EmailGate(props: { open: boolean; source: string; onDone
     setSending(true);
     const r = await subscribe(email, props.source);
     setSending(false);
-    if (r === 'invalid') { setError('That email doesn’t look quite right. Mind checking it?'); return; }
+    if (r === 'invalid') { trackEvent('email_gate_invalid', { source: props.source }); setError('That email doesn’t look quite right. Mind checking it?'); return; }
+    trackEvent('email_gate_done', { source: props.source });
     // If the email service is down, don't block a parent from printing.
     markEmailOk(email);
-    if (atDailyLimit()) { setLimit(true); return; }
+    if (atDailyLimit()) { setLimit(true); trackEvent('daily_limit_shown', { source: props.source }); return; }
     props.onDone();
   }
 
   if (limit) {
     return (
-      <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1e2a44]/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) props.onClose(); }}>
-        <DownloadLimit source={props.source} onDone={() => { setLimit(false); props.onDone(); }} onClose={props.onClose} />
+      <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1e2a44]/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+        <DownloadLimit source={props.source} onDone={() => { setLimit(false); props.onDone(); }} onClose={close} />
       </div>
     );
   }
 
   return (
-    <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1e2a44]/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) props.onClose(); }}>
+    <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1e2a44]/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <form onSubmit={submit} class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
         <h2 id="gate-title" class="text-xl font-bold text-ink">Get your free printable</h2>
         <p class="mt-2 text-muted leading-relaxed">
@@ -78,7 +82,7 @@ export default function EmailGate(props: { open: boolean; source: string; onDone
         </button>
         <p class="mt-3 text-[13px] text-muted">We'll email you about new printables and membership. Unsubscribe anytime. We never ask for your child's information.</p>
         <p class="mt-3 text-[13px] text-muted">Already a member? <a href="/account/" class="underline underline-offset-2">Sign in</a></p>
-        <button type="button" onClick={props.onClose} class="mt-2 text-[14px] text-muted underline underline-offset-2">Cancel</button>
+        <button type="button" onClick={close} class="mt-2 text-[14px] text-muted underline underline-offset-2">Cancel</button>
       </form>
     </div>
   );

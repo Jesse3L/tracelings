@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroTracer from '../components/HeroTracer.tsx';
+import InterestPicker from '../components/site/InterestPicker.astro';
 import { SITE } from '../config';
 
 const title = `Free Personalized Printables for Kids | ${SITE.name}`;
 const description = "Free printable worksheets made with your child's name: name tracing, cursive, name coloring pages, sight words and more. Free with your email. Letter or A4 PDF.";
 
 const why = [
-  { h: 'Free to print', p: 'Open a tool, type a name, add your email once, print. No password and no download limits.' },
+  { h: 'Free to print', p: 'Open a tool, type a name, add your email once and print up to 7 free printables a day. No password.' },
   { h: 'Built around one name', p: 'Kids practice harder when the word on the page is theirs. Every sheet starts with the name you type.' },
   { h: 'Prints right on Letter or A4', p: 'Every worksheet downloads as a clean PDF sized for the paper in your printer.' },
 ];
@@ -47,7 +48,9 @@ const schema = [
     <HeroTracer client:load href="/name-tracing/" />
   </section>
 
-  <section class="border-y border-hairline bg-white">
+  <InterestPicker spot="home-picker" />
+
+  <section class="mt-12 sm:mt-14 border-y border-hairline bg-white">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 grid gap-8 sm:grid-cols-3">
       {why.map((w) => (
         <div class="border-t-2 border-rule pt-4">
@@ -59,9 +62,9 @@ const schema = [
   </section>
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-16" aria-labelledby="home-h">
-    <div class="grid gap-6 rounded-2xl border border-hairline bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center">
+    <div data-cta="home-plans" class="grid gap-6 rounded-2xl border border-hairline bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center">
       <div>
-        <p class="text-[13px] font-bold uppercase tracking-wider text-[#1f7a50]">New: Tracelings at Home</p>
+        <p class="text-[13px] font-bold uppercase tracking-wider text-[#1f7a50]">Tracelings at Home</p>
         <h2 id="home-h" class="mt-2 text-[1.9rem] font-bold">A homeschool plan for preschool and kindergarten</h2>
         <p class="mt-3 text-muted leading-relaxed">36 weeks of letters, numbers and early reading. Each week prints as one pack with your child's name on it: a plan for you and a short page for every day. Week 1 is free to try.</p>
       </div>
@@ -99,7 +102,7 @@ const schema = [
         </li>
       ))}
     </ul>
-    <p class="mt-6 text-muted">Homeschooling? <a href="/membership/" class="text-[#2f5fc4] underline underline-offset-4">Tracelings at Home, Personalized</a> builds a weekly plan for each child, themed on what they love.</p>
+    <p class="mt-6 text-muted" data-cta="home-tools-footer">Homeschooling? <a href="/membership/" class="text-[#2f5fc4] underline underline-offset-4">Tracelings at Home, Personalized</a> builds a weekly plan for each child, themed on what they love.</p>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-14">

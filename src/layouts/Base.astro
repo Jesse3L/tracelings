@@ -134,7 +134,7 @@ const year = new Date().getFullYear();
 
         <div class="ml-auto flex items-center gap-2">
           <a href="/account/" class="hidden sm:inline-flex nav-link">Sign in</a>
-          <a href="/membership/" class="btn-pencil hidden sm:inline-flex px-4 py-2 text-[15px]">Membership</a>
+          <a href="/program/" class="btn-pencil hidden sm:inline-flex px-4 py-2 text-[15px]">Try a free week</a>
           <button type="button" class="lg:hidden inline-flex items-center justify-center size-11 rounded-lg text-ink hover:bg-[#eef2f8]" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
             <span class="sr-only">Menu</span>
             <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" class="menu-open"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -159,7 +159,7 @@ const year = new Date().getFullYear();
             <a href="/homeschool/" class="col-span-2 rounded-lg border border-rule bg-[#eef4ff] px-4 py-3 text-center font-bold text-ink">Homeschool: Pre-K and K plans</a>
             <a href="/learn/" class="rounded-lg border border-hairline px-4 py-3 text-center font-bold text-ink">Learn</a>
             <a href="/account/" class="rounded-lg border border-hairline px-4 py-3 text-center font-bold text-ink">Sign in</a>
-            <a href="/membership/" class="btn-pencil col-span-2 px-4 py-3 text-center">Personalized program</a>
+            <a href="/program/" class="btn-pencil col-span-2 px-4 py-3 text-center">Build a free week for your child</a>
           </div>
         </div>
       </div>
@@ -205,7 +205,9 @@ const year = new Date().getFullYear();
       // Where this visit came from (ChatGPT, Google, Email...), worked out on the visit's first page. Only a fixed
       // label is kept (lib/source.ts), never the referring URL.
       import { visitSource } from '../lib/source';
+      import { startPageTracking } from '../lib/track';
       visitSource();
+      startPageTracking();
       // Header dropdowns (click, keyboard, hover on mouse devices) and the mobile menu.
       const dds = [...document.querySelectorAll<HTMLElement>('[data-dd]')];
       const setDd = (dd: HTMLElement, open: boolean) => {

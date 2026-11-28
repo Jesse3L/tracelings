@@ -16,6 +16,7 @@ import { loadLocalProgram, upsertLocalChild, newChildId } from '../../lib/progra
 import { buildSchedulePage, loadScheduleIcons, loadStickerTheme, stickerThemeWord, STICKER_THEMES, type StickerTheme } from '../../lib/schedule';
 import { Segmented } from '../Tracer';
 import EmailGate from '../EmailGate';
+import { trackEvent, trackOnce } from '../../lib/track';
 
 const link = 'text-[#2f5fc4] underline underline-offset-2';
 const AGES = [3, 4, 5, 6, 7] as const;
@@ -204,7 +205,9 @@ export default function ProgramPlacement() {
     setStep(s);
     setFurthest((f) => Math.max(f, STEPS.findIndex((x) => x.id === s)));
     persist();
-    try { (window as any).gtag?.('event', 'program_step', { step: s }); } catch { /* analytics optional */ }
+    trackOnce('program_started', 'program_started');
+    trackEvent('program_step', { step: s });
+    if (s === 'plan') trackOnce('program_plan_seen', 'program_plan_seen');
     requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
   useEffect(() => { if (step === 'plan') persist(); }, [step, name]);
@@ -215,10 +218,12 @@ export default function ProgramPlacement() {
       if (kind === 'showme') {
         await loadThemeIcons([interests[0] ?? 'dinosaurs']);
         await savePdf([showMePage(paper, interests[0] ?? 'dinosaurs')], 'tracelings-placement-check.pdf', 'Tracelings placement check', whatLabel('Personalized plan', 'placement check'));
+        trackEvent('program_showme_downloaded');
         setDone('Downloaded the placement check. Tick what your child gets right, then come back to answer the questions.');
       } else if (week1 && plan) {
         const who = slug(name);
         await savePdf(pages, `${who ? `${who}-` : ''}tracelings-week-1-${slug(THEMES[week1.theme].label)}.pdf`, `Tracelings at Home, personalized: week 1`, whatLabel('Personalized plan', 'free week 1', `${THEMES[week1.theme].label.toLowerCase()} theme`, withPotty && 'potty chart'));
+        trackEvent('program_week1_downloaded', { level: plan.level, theme: week1.theme });
         setDone(`Downloaded week 1. Print at 100% size, start with the plan page, and ${bigBook ? 'make the picture book together (cut, stack and staple)' : 'cut out the little book together'}.`);
       }
     } finally {

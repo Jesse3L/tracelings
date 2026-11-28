@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { useMember } from '../lib/member';
 import WaitlistForm from './WaitlistForm';
 import SquarePayForm from './SquarePayForm';
+import { trackEvent } from '../lib/track';
 
 type PlanKey = 'program-annual' | 'program-monthly';
 
@@ -36,9 +37,10 @@ export default function MembershipCheckout() {
   // Opens the card form right here on the page.
   function submit(e: Event) {
     e.preventDefault();
-    if (!okEmail(email)) return setState('error');
+    if (!okEmail(email)) { trackEvent('checkout_email_invalid', { plan }); return setState('error'); }
     setState('idle');
     setPaying(true);
+    trackEvent('checkout_started', { plan });
   }
 
   // Backup: Square's own hosted checkout page (used if the card form can't load, or the buyer prefers it).
@@ -74,6 +76,7 @@ export default function MembershipCheckout() {
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) {
       remember();
+      trackEvent('checkout_paid', { plan });
       window.location.href = '/account/?welcome=1';
       return { ok: true as const };
     }
@@ -91,7 +94,7 @@ export default function MembershipCheckout() {
         <div class="grid gap-2">
           {PLANS.map((p) => (
             <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === p.v ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-[#f6f8fc]' : 'border-hairline'}`}>
-              <input type="radio" name="plan" class="sr-only" checked={plan === p.v} onChange={() => setPlan(p.v)} />
+              <input type="radio" name="plan" class="sr-only" checked={plan === p.v} onChange={() => { setPlan(p.v); trackEvent('checkout_plan_picked', { plan: p.v }); }} />
               <span class="flex items-baseline justify-between gap-3">
                 <span class="font-bold text-ink">{p.label}{p.badge && <span class="ml-2 rounded-full bg-[#fff4d6] px-2 py-0.5 text-[12px] font-bold text-[#7a5a00] align-middle">{p.badge}</span>}</span>
                 <span class="font-bold text-ink whitespace-nowrap">{p.price}</span>
