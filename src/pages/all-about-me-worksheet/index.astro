@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Preview from '../../components/site/Preview.astro';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import AllAboutMeSheets from '../../components/AllAboutMeSheets.tsx';
+import { faqText } from '../../lib/seo';
+import { SITE } from '../../config';
+
+const url = new URL('/all-about-me-worksheet/', SITE.url).href;
+const title = `All About Me Worksheet: Free Printable | ${SITE.name}`;
+const description = 'Free printable All About Me worksheet for preschool and kindergarten, with your child’s name to trace. First day and end of year versions too.';
+
+const faqs = [
+  { q: 'What goes on an All About Me worksheet?', a: 'Usually a child’s name, their age, a self-portrait and a few favorites: family, food, animal or color. Ours has the name in dotted letters to trace, the age to circle or write, and four boxes to draw in. The kindergarten version adds a line under each box for a word or two.' },
+  { q: 'What age is the All About Me worksheet for?', a: 'The preschool version suits many children somewhere between 3 and 5: it asks them to trace, circle and draw, not write. The kindergarten version suits many 5 and 6 year olds who are starting to write a few words. Kids develop at different speeds, so pick the one that fits what your child can do now.' },
+  { q: 'Can I put my child’s name on it?', a: 'Yes. Type a first name and it prints in dotted letters on the name line, sized to fit. Leave it blank and the line is empty so your child can write their name on their own.' },
+  { q: 'Is there a first day of school version?', a: 'Yes. Pick First day of school for a page with the grade they are starting, their age, their teacher, a drawing of them on the first day, and what they want to learn. The End of the year version asks what they learned and their favorite day, which makes a nice pair with the first one.' },
+  { q: 'Is the All About Me worksheet free?', a: 'Yes. Every version and picture choice is free to print, one page at a time. Members can also print one page for every child on their saved list, each with its own name to trace, which helps for a class or a big family.', html: 'Yes. Every version and picture choice is free to print, one page at a time. <a href="/membership/">Members</a> can also print one page for every child on their saved list, each with its own name to trace, which helps for a class or a big family.' },
+  { q: 'Is my child’s name sent anywhere?', a: 'No. The page is drawn in your browser. The name stays on your device and is never sent to our server or put in a link.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'All About Me worksheet (free printable generator)', url, learningResourceType: 'Worksheet', educationalLevel: ['Preschool', 'Kindergarten'], teaches: 'Name writing, self-expression through drawing, early writing', isAccessibleForFree: true, inLanguage: 'en-US', description },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'All About Me worksheet', item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })) },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">All About Me worksheet</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">All About Me worksheet</span></h1>
+      <p class="mt-4 text-lg text-muted">
+        Make a free printable All About Me worksheet in a minute: type your child's first name to trace, pick preschool or kindergarten,
+        and print. There are also first day of school and end of the year versions, and you can put stars, hearts, dinosaurs, unicorns
+        or another favorite next to the title.
+      </p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <AllAboutMeSheets client:load source="all-about-me" />
+    </div>
+    <Preview k="all-about-me" caption="Example: the preschool All About Me worksheet with stars." />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <p class="text-[1.15rem]!">
+        An All About Me page is one of the first things many preschool and kindergarten classes do in the fall, and it works just as well
+        at home. Kids get to be the expert on the topic, and you get a snapshot of how they draw, hold a pencil and write their name at
+        this point in the year.
+      </p>
+
+      <h2>Four versions</h2>
+      <ul>
+        <li><strong>Preschool:</strong> trace your name, circle your age (3 to 7), then draw yourself, your family, a favorite food and a favorite animal. The last line is a big crayon to color in their favorite color. No writing beyond the name.</li>
+        <li><strong>Kindergarten:</strong> the same boxes with a line under each for a word or two, a box to write their age, and "When I grow up, I want to be" on handwriting lines.</li>
+        <li><strong>First day of school:</strong> the grade they are starting, their age and teacher, a drawing of them on the first day, what they want to learn, how they feel and what they are excited to do.</li>
+        <li><strong>End of the year:</strong> what they learned how to do, their favorite day, what they want to do next year, and something they are proud of.</li>
+      </ul>
+
+      <h2>How to do it with a preschooler</h2>
+      <p>
+        Do it together, one box at a time. Ask the question out loud first ("What food do you love most?") and let your child answer before
+        they draw. If they want to tell you a long story about the drawing, write a few of their words next to it. That is a lovely record to
+        keep, and it shows them that what they say can be written down.
+      </p>
+      <p>
+        Most preschoolers draw people as a circle with lines for arms and legs, and that is just right. Kids develop at different speeds.
+        If you have concerns about drawing or holding a pencil, ask your child's teacher or pediatrician.
+      </p>
+      <p>
+        If tracing the name is still hard, practice it on its own first with a <a href="/name-tracing/">name tracing worksheet</a>, or let your
+        child color their name in big letters on a <a href="/name-coloring-pages/">name coloring page</a>.
+      </p>
+
+      <h2>For kindergarten</h2>
+      <p>
+        Kindergartners can sound out a word or two under each picture: "pizza," "cat," "mom." Spelling it the way it sounds is fine at this age.
+        Praise the sounds they got right rather than fixing every letter. For more writing practice with whole sentences, the <a href="/word-tracing/">word and sentence tracing worksheets</a> let you
+        type anything they want to say.
+      </p>
+
+      <h2>Make it a keepsake</h2>
+      <p>
+        Print the first day of school version in the fall and the end of the year version in spring, then look at them side by side. The
+        change in their name writing alone is worth it. Date both pages and keep them in a folder with a few other pieces of their work.
+      </p>
+      <p>
+        If you are homeschooling, an All About Me page is a gentle way to start week 1. Our <a href="/homeschool/preschool/">preschool homeschool curriculum</a> starts
+        with your child's name too, and the <a href="/program/">personalized homeschool program</a> builds each week around what your child
+        loves. Week 1 is free to try.
+      </p>
+
+      <h2>A 15-minute All About Me routine</h2>
+      <ol>
+        <li><strong>3 minutes:</strong> talk first. Ask the questions on the page and let your child answer out loud.</li>
+        <li><strong>3 minutes:</strong> trace the name together. Say each letter as they trace it.</li>
+        <li><strong>8 minutes:</strong> draw the boxes, one at a time. Write down a few of their words if they want you to.</li>
+        <li><strong>1 minute:</strong> write the date on the back and hang it up where they can see it.</li>
+      </ol>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about the All About Me worksheet</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>

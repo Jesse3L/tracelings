@@ -19,6 +19,8 @@ import { FAMILY_INFO, buildFamilyPage } from '../src/lib/wordFamilies';
 import { loadThemeIcons } from '../src/lib/program/themes';
 import { buildWordProblemPage } from '../src/lib/wordProblems';
 import { buildThemeSheet } from '../src/lib/themeSheets';
+import { buildBeginningSoundsPage, BS_THEMES } from '../src/lib/beginningSounds';
+import { buildAllAboutMePage } from '../src/lib/allAboutMe';
 import { publishedThemes } from '../src/lib/pseoThemes';
 import { PRESETS, DEFAULT_SUBJECTS, buildSchedulePage, loadScheduleIcons } from '../src/lib/schedule';
 
@@ -199,6 +201,12 @@ for (const r of publishedThemes()) {
   jobs.push(render(`theme-${r.slug}`, `${r.slug}-worksheet-preschool-counting`, buildThemeSheet({ kind: 'count', theme: r.theme, level: 'pre-k', name: '', paper: 'letter', credit: true, seed: 1 }),
     `Free ${r.word} worksheet for preschool: trace a number, count the ${r.things} pictures and color that many`));
 }
+
+await loadThemeIcons(BS_THEMES(), (u) => readFile(path.join(ROOT, 'public', u), 'utf8'));
+jobs.push(render('beginning-sounds', 'beginning-sounds-worksheet-letter-b', buildBeginningSoundsPage({ kind: 'circle', letter: 'b', level: 'pre-k', paper: 'letter', credit: true, seed: 1 }),
+  'Free beginning sounds worksheet: circle the pictures that start with the letter B, like bone, bee and bus'));
+jobs.push(render('all-about-me', 'all-about-me-worksheet-preschool', buildAllAboutMePage({ kind: 'pre-k', name: '', decor: 'stars', paper: 'letter', credit: true }),
+  'Free printable All About Me worksheet for preschool: name to trace, age to circle, and boxes to draw me, my family, my favorite food and animal'));
 
 const sizes = await Promise.all(jobs);
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));

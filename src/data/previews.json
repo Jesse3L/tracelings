@@ -1,4 +1,10 @@
 {
+  "all-about-me": {
+    "src": "/previews/all-about-me-worksheet-preschool.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free printable All About Me worksheet for preschool: name to trace, age to circle, and boxes to draw me, my family, my favorite food and animal"
+  },
   "bedtime-routine-cards": {
     "src": "/previews/bedtime-routine-picture-cards.webp",
     "width": 800,
@@ -10,6 +16,12 @@
     "width": 800,
     "height": 1035,
     "alt": "Printable bedtime routine chart with pictures: bath, pajamas, potty, brush teeth, story time, hugs and kisses, and lights out, each with a box to check off"
+  },
+  "beginning-sounds": {
+    "src": "/previews/beginning-sounds-worksheet-letter-b.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free beginning sounds worksheet: circle the pictures that start with the letter B, like bone, bee and bus"
   },
   "bubble-a": {
     "src": "/previews/bubble-letter-a.webp",
