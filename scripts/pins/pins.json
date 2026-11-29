@@ -490,5 +490,81 @@
   "link": "https://tracelings.com/coloring-pages/farm-animal-coloring-pages/cow-coloring-page/",
   "title": "Cute Cow Coloring Page for Kids (Free Printable PDF)",
   "desc": "A smiling cow with spots and a bell stands in the grass by a fence, with a barn, flowers and the sun behind her. Count the spots together, then say moo once for each spot. Fact to share: a baby cow is called a calf. Free printable PDF for toddlers, preschool and kindergarten. #cowcoloringpage #farmanimalcoloringpages #preschoolactivities"
+ },
+ {
+  "id": "personalized-homeschool-week-dinosaurs",
+  "batch": "homeschool-2026-12",
+  "board": "Homeschool Preschool and Kindergarten",
+  "pill": "WEEK 1 FREE",
+  "tag": "About 15 minutes a day",
+  "head": "A Preschool Homeschool Week Built for Your Child",
+  "sub": "Their name, their level, their favorite dinosaurs",
+  "kind": "grid",
+  "images": [
+   "scripts/pins/img/program-dinosaurs-week-1-p2.png",
+   "scripts/pins/img/program-dinosaurs-week-1-p7.png",
+   "scripts/pins/img/program-dinosaurs-week-1-p11.png",
+   "scripts/pins/img/program-dinosaurs-week-1-p9.png"
+  ],
+  "link": "https://tracelings.com/program/?level=pre-k&interest=dinosaurs#placement",
+  "title": "Personalized Preschool Homeschool Curriculum: Week 1 Free to Print",
+  "desc": "A homeschool preschool week made for one child. A 5-minute placement check picks their level, then week 1 comes themed on what they love: a little picture book with your child in the story, their name in bubble letters to color, ten frames and dinosaur word problems. About 15 minutes a day. Week 1 is free to print with no card; the weeks after that are part of the membership. #homeschoolpreschool #preschoolcurriculum #homeschoolcurriculum"
+ },
+ {
+  "id": "personalized-homeschool-week-trucks",
+  "batch": "homeschool-2026-12",
+  "board": "Homeschool Preschool and Kindergarten",
+  "pill": "WEEK 1 FREE",
+  "tag": "About 15 minutes a day",
+  "head": "A Kindergarten Homeschool Week Made for Your Child",
+  "sub": "A little book starring them, plus trucks to count",
+  "kind": "grid",
+  "images": [
+   "scripts/pins/img/program-trucks-week-1-p2.png",
+   "scripts/pins/img/program-trucks-week-1-p8.png",
+   "scripts/pins/img/program-trucks-week-1-p12.png",
+   "scripts/pins/img/program-trucks-week-1-p11.png"
+  ],
+  "link": "https://tracelings.com/program/?level=kindergarten&interest=trucks#placement",
+  "title": "Personalized Kindergarten Homeschool Curriculum: Week 1 Free to Print",
+  "desc": "A kindergarten homeschool week built around one child's level and interests. Take the 5-minute placement check, pick what they love (trucks, dinosaurs, unicorns, space and more) and print week 1: a picture book where your child helps solve the problem, word problems about trucks, sight words and their name to trace and color. Week 1 is free with no card; later weeks are for members. #kindergartenhomeschool #homeschoolcurriculum #homeschoolkindergarten"
+ },
+ {
+  "id": "preschool-homeschool-curriculum",
+  "batch": "homeschool-2026-12",
+  "board": "Homeschool Preschool and Kindergarten",
+  "pill": "WEEK 1 FREE",
+  "tag": "About 15 minutes a day",
+  "head": "Preschool Homeschool Curriculum",
+  "sub": "36 weeks of letters, numbers and name practice",
+  "kind": "grid",
+  "images": [
+   "scripts/pins/img/pre-k-week-1-p1.png",
+   "scripts/pins/img/pre-k-week-1-p2.png",
+   "scripts/pins/img/pre-k-week-1-p3.png",
+   "scripts/pins/img/pre-k-week-1-p4.png"
+  ],
+  "link": "https://tracelings.com/homeschool/preschool/",
+  "title": "Preschool Homeschool Curriculum: 36 Weeks, Week 1 Free (Printable)",
+  "desc": "A 36-week homeschool preschool curriculum for ages 3 to 5, about 15 minutes a day. Week 1 starts with your child's name: a plan page with a box to tick each day, name tracing with starting dots, a find the letters page, their name in bubble letters to color and the number 1. Type a name and print week 1 free; the full 36 weeks are part of the membership. #homeschoolpreschool #preschoolcurriculum #prekhomeschool"
+ },
+ {
+  "id": "kindergarten-homeschool-curriculum",
+  "batch": "homeschool-2026-12",
+  "board": "Homeschool Preschool and Kindergarten",
+  "pill": "WEEK 1 FREE",
+  "tag": "About 15 minutes a day",
+  "head": "Kindergarten Homeschool Curriculum",
+  "sub": "36 weeks of letters, sight words and math",
+  "kind": "grid",
+  "images": [
+   "scripts/pins/img/kindergarten-week-1-p1.png",
+   "scripts/pins/img/kindergarten-week-1-p2.png",
+   "scripts/pins/img/kindergarten-week-1-p6.png",
+   "scripts/pins/img/kindergarten-week-1-p4.png"
+  ],
+  "link": "https://tracelings.com/homeschool/kindergarten/",
+  "title": "Kindergarten Homeschool Curriculum: 36 Weeks, Week 1 Free (Printable)",
+  "desc": "A 36-week kindergarten homeschool curriculum: letters, word families, Dolch sight words and adding within 10, about 15 minutes a day. Week 1 has a plan page, name tracing, a find the letters page, their name to color, the number 0 and the sight words \"a\" and \"and.\" Print week 1 free; the full year is part of the membership. #kindergartenhomeschool #homeschoolkindergarten #homeschoolcurriculum"
  }
 ]

@@ -10,6 +10,7 @@
 #
 # The script refuses to write a CSV whose first pin time is already past (Pinterest's bulk upload only
 # schedules future dates) and refuses to rewrite a batch marked uploaded, so pins are never scheduled twice.
+# Optional per pin: "pill" (the yellow label, default FREE PRINTABLE) and "tag" (the footer's right side).
 import asyncio, json, os, csv, datetime, pathlib, sys
 from zoneinfo import ZoneInfo
 
@@ -59,8 +60,8 @@ def html(p):
     stage = f'<div class="stage single" style="--top:{p.get("_top", 470)}px">{imgs}</div>' if p['kind'] == 'single' else \
             f'<div class="stage" style="--top:{p.get("_top", 470)}px"><div class="grid">{imgs}</div></div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<div class="top"><span class="pill">FREE PRINTABLE</span><h1><span>{p['head']}</span></h1><p class="sub">{p['sub']}</p></div>
-{stage}<div class="rule"></div><div class="foot">{MARK}<b>tracelings.com</b><i>Print in seconds</i></div></body></html>"""
+<div class="top"><span class="pill">{p.get('pill', 'FREE PRINTABLE')}</span><h1><span>{p['head']}</span></h1><p class="sub">{p['sub']}</p></div>
+{stage}<div class="rule"></div><div class="foot">{MARK}<b>tracelings.com</b><i>{p.get('tag', 'Print in seconds')}</i></div></body></html>"""
 
 async def render(pins):
     from playwright.async_api import async_playwright
