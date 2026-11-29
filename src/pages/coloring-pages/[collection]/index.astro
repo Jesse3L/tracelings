@@ -5,11 +5,14 @@ import { getCollections } from '../../../lib/coloring-data';
 import { fitTitle } from '../../../lib/seo';
 import extra from '../../../data/coloring-extra.json';
 import ThemeFreeWeekCard, { COLORING_THEMES } from '../../../components/site/ThemeFreeWeekCard.tsx';
+import { publishedThemes } from '../../../lib/pseoThemes';
 
 export function getStaticPaths() {
   return getCollections().map((c) => ({ params: { collection: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
+// Matching themed worksheet page (pseo/data/themes.json), when this collection's theme has one.
+const sheets = COLORING_THEMES[c.slug] && publishedThemes().find((r) => r.theme === COLORING_THEMES[c.slug].theme);
 const n = c.pages.length;
 const title = c.slug === 'simple-coloring-pages'
   ? `Simple Coloring Pages for Toddlers (Free) | ${SITE.name}`
@@ -132,6 +135,12 @@ const schema = [
       ))}
     </ul>
 
+    {sheets && (
+      <p class="mt-10 max-w-3xl text-[16px] text-muted">
+        Want some counting with it? Our free <a href={`/worksheets/${sheets.slug}/`} class="text-[#2f5fc4] underline underline-offset-2">{sheets.word} worksheets for preschool and kindergarten</a> use
+        the same kind of pictures for counting, ten frames, addition and word problems.
+      </p>
+    )}
     {COLORING_THEMES[c.slug] && <div class="mt-10"><ThemeFreeWeekCard client:load collection={c.slug} /></div>}
 
     {x && (

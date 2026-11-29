@@ -1,0 +1,90 @@
+---
+// Hub for the programmatic themed worksheet pages (pseo/data/themes.json).
+import Base from '../../layouts/Base.astro';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import { faqText, fitTitle } from '../../lib/seo';
+import { SITE } from '../../config';
+import { THEMES, coverUrl, smallIcons } from '../../lib/program/themes';
+import { publishedThemes } from '../../lib/pseoThemes';
+
+const rows = publishedThemes();
+const url = new URL('/worksheets/', SITE.url).href;
+const title = fitTitle('Themed Worksheets for Preschool and Kindergarten', ['(Free)']);
+const description = 'Free themed worksheets for preschool and kindergarten: dinosaurs, space, ocean, bugs, trucks and more. Counting, ten frames, addition and word problems.';
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const listing = (a: string[]) => `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+
+const faqs = [
+  { q: 'What is on each themed worksheet page?', a: 'Six page types, each at a Pre-K and a kindergarten level: count and color, ten frames, picture addition, more or fewer, read-aloud word problems and a sentence to trace. Every one is drawn with that theme’s pictures.' },
+  { q: 'Are the themed worksheets free?', a: 'Yes. Every theme, page type and level is free to print one page at a time. Members can also print all six pages of a theme in one PDF, or one page for every child on their list.', html: 'Yes. Every theme, page type and level is free to print one page at a time. <a href="/membership/">Members</a> can also print all six pages of a theme in one PDF, or one page for every child on their list.' },
+  { q: 'Which theme should I start with?', a: 'The one your child already talks about. A child who loves the theme usually counts longer and asks for another page. If they have no favorite, farm animals and bugs are easy places to start because the pictures are simple and familiar.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Themed worksheets for preschool and kindergarten',
+    url,
+    description,
+    hasPart: rows.map((r) => ({ '@type': 'LearningResource', name: `${cap(r.word)} worksheets`, url: `${SITE.url}/worksheets/${r.slug}/`, isAccessibleForFree: true })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Themed worksheets', item: url },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })) },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Themed worksheets</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Themed worksheets for preschool and kindergarten</span></h1>
+      <p class="mt-4 text-lg text-muted">
+        Pick the theme your child loves and print a free worksheet in a minute: counting, ten frames, picture addition, more or fewer, word
+        problems or a sentence to trace, at a Pre-K or kindergarten level. Every page is drawn with our own pictures and can carry your child's name.
+      </p>
+    </header>
+
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {rows.map((r) => (
+        <li>
+          <a href={`/worksheets/${r.slug}/`} class="flex h-full flex-col rounded-xl border border-hairline bg-white p-5 hover:border-rule">
+            <img src={coverUrl(r.theme)} alt="" width="56" height="56" loading="lazy" class="size-14" />
+            <span class="mt-3 text-lg font-bold text-ink">{cap(r.word)} worksheets</span>
+            <span class="mt-1 text-[14px] leading-snug text-muted">Count {listing(smallIcons(r.theme).slice(0, 3).map((i) => i.many))}, plus word problems with a {THEMES[r.theme].buddy.one}.</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <h2>Why a theme helps</h2>
+      <p>
+        Counting eight circles is a chore. Counting eight T-rex eggs, or eight fire trucks, is a game. A theme your child already cares about
+        gives them a reason to keep going, and it gives you something to talk about besides the numbers.
+      </p>
+      <p>
+        Each theme uses the same six page types, so you can follow one skill across themes (ten frames with bugs on Monday, ten frames with
+        rockets on Tuesday) or stay in one theme for a whole week. For number practice without pictures, use
+        the <a href="/math-worksheets/pre-k/">Pre-K math worksheets</a> or the <a href="/math-worksheets/kindergarten/">kindergarten math worksheets</a>.
+      </p>
+      <p>
+        Want the theme to run through a whole week, with the letter of the week and a story starring your child? That is what
+        our <a href="/program/">personalized homeschool program</a> does. Week 1 is free to try.
+      </p>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about themed worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>

@@ -857,6 +857,54 @@
     "height": 1035,
     "alt": "Make 10 ten frame worksheet: six ten frames with some dots, draw the rest and write how many more make 10"
   },
+  "theme-bugs": {
+    "src": "/previews/bugs-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free bug worksheet for preschool: trace a number, count the bugs pictures and color that many"
+  },
+  "theme-dinosaur": {
+    "src": "/previews/dinosaur-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free dinosaur worksheet for preschool: trace a number, count the dinosaurs pictures and color that many"
+  },
+  "theme-farm": {
+    "src": "/previews/farm-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free farm worksheet for preschool: trace a number, count the farm animals pictures and color that many"
+  },
+  "theme-ocean": {
+    "src": "/previews/ocean-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free ocean worksheet for preschool: trace a number, count the sea animals pictures and color that many"
+  },
+  "theme-space": {
+    "src": "/previews/space-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free space worksheet for preschool: trace a number, count the rockets and planets pictures and color that many"
+  },
+  "theme-train": {
+    "src": "/previews/train-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free train worksheet for preschool: trace a number, count the trains pictures and color that many"
+  },
+  "theme-transportation": {
+    "src": "/previews/transportation-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free transportation worksheet for preschool: trace a number, count the trucks and cars pictures and color that many"
+  },
+  "theme-unicorn": {
+    "src": "/previews/unicorn-worksheet-preschool-counting.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free unicorn worksheet for preschool: trace a number, count the unicorns pictures and color that many"
+  },
   "wf-ag": {
     "src": "/previews/ag-word-family-house.webp",
     "width": 800,

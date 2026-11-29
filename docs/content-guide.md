@@ -104,6 +104,8 @@ Every article links to **2 to 4 Tracelings tools**, placed naturally where the r
 | Kindergarten subtraction worksheets (pictures, cross out, number line, facts) | `/math-worksheets/kindergarten-subtraction/` | live |
 | Mixed addition and subtraction worksheets for kindergarten (pictures, number line, facts, plus or minus) | `/math-worksheets/kindergarten-addition-and-subtraction/` | live |
 | Kindergarten word problems (read-aloud addition and subtraction stories within 5 and 10, eight themes) | `/math-worksheets/kindergarten-word-problems/` | live |
+| Themed worksheets hub (Pre-K and K, six page types per theme) | `/worksheets/` | live |
+| One theme's worksheets | `/worksheets/dinosaur/`, `/space/`, `/ocean/`, `/bugs/`, `/transportation/`, `/farm/`, `/train/`, `/unicorn/` | live |
 | Word family worksheets (hub) | `/word-families/` | live |
 | Single word family | `/word-families/at/`, `/an/`, `/ap/`, `/ag/`, `/ig/`, `/it/`, `/in/`, `/ip/`, `/op/`, `/ot/`, `/og/`, `/ug/`, `/un/`, `/ut/`, `/en/`, `/et/`, `/ed/` | live |
 | Letter of the week (pages free, weekly packs for members) | `/letter-of-the-week/`, `/letter-of-the-week/a/` ... `/z/` | live |

@@ -2249,6 +2249,26 @@
       ],
       "title": "Add scripts/qa/wide-scan.cjs (every built page at 390px, all FAQs open, report anything wider than the screen) to the step 7 checks in docs/growth-playbook.md, and extend it to 360px (small Android phones) and fix anything it finds there.",
       "linkTo": []
+    },
+    {
+      "id": "pseo-themed-worksheets",
+      "status": "done",
+      "side": "free",
+      "needs": [],
+      "date": "2026-11-29",
+      "title": "Programmatic themed worksheet pages /worksheets/<theme>/ (dinosaur, space, ocean, bugs, transportation, farm, train, unicorn) plus the /worksheets/ hub. Built by the separate pSEO workflow (pseo/PLAN.md, pseo/LOG.md, data in pseo/data/themes.json). Growth runs: don't build theme worksheet pages here; add a theme by adding a row to pseo/data/themes.json.",
+      "urls": [
+        "/worksheets/",
+        "/worksheets/dinosaur/",
+        "/worksheets/space/",
+        "/worksheets/ocean/",
+        "/worksheets/bugs/",
+        "/worksheets/transportation/",
+        "/worksheets/farm/",
+        "/worksheets/train/",
+        "/worksheets/unicorn/"
+      ],
+      "linkTo": []
     }
   ]
 }

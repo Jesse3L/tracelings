@@ -18,6 +18,8 @@ import { buildMathPage } from '../src/lib/mathSheets';
 import { FAMILY_INFO, buildFamilyPage } from '../src/lib/wordFamilies';
 import { loadThemeIcons } from '../src/lib/program/themes';
 import { buildWordProblemPage } from '../src/lib/wordProblems';
+import { buildThemeSheet } from '../src/lib/themeSheets';
+import { publishedThemes } from '../src/lib/pseoThemes';
 import { PRESETS, DEFAULT_SUBJECTS, buildSchedulePage, loadScheduleIcons } from '../src/lib/schedule';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -189,6 +191,13 @@ for (const l of 'abcdefghijklmnopqrstuvwxyz') {
   const U = l.toUpperCase();
   jobs.push(render(`lotw-${l}`, `letter-of-the-week-${l}`, pack('pre-k', preKWeekForLetter(l).n)[2],
     `Letter ${U} of the week letter hunt worksheet: find and circle every capital ${U} and lowercase ${l}`));
+}
+
+// Themed worksheets (/worksheets/<theme>/): the Pre-K count and color page each maker opens with.
+for (const r of publishedThemes()) {
+  await loadThemeIcons([r.theme], (u) => readFile(path.join(ROOT, 'public', u), 'utf8'));
+  jobs.push(render(`theme-${r.slug}`, `${r.slug}-worksheet-preschool-counting`, buildThemeSheet({ kind: 'count', theme: r.theme, level: 'pre-k', name: '', paper: 'letter', credit: true, seed: 1 }),
+    `Free ${r.word} worksheet for preschool: trace a number, count the ${r.things} pictures and color that many`));
 }
 
 const sizes = await Promise.all(jobs);
