@@ -21,6 +21,7 @@ import { buildWordProblemPage } from '../src/lib/wordProblems';
 import { buildThemeSheet } from '../src/lib/themeSheets';
 import { buildBeginningSoundsPage, BS_THEMES } from '../src/lib/beginningSounds';
 import { buildAllAboutMePage } from '../src/lib/allAboutMe';
+import { buildShapePage } from '../src/lib/shapes';
 import { publishedThemes } from '../src/lib/pseoThemes';
 import { PRESETS, DEFAULT_SUBJECTS, buildSchedulePage, loadScheduleIcons } from '../src/lib/schedule';
 
@@ -207,6 +208,9 @@ jobs.push(render('beginning-sounds', 'beginning-sounds-worksheet-letter-b', buil
   'Free beginning sounds worksheet: circle the pictures that start with the letter B, like bone, bee and bus'));
 jobs.push(render('all-about-me', 'all-about-me-worksheet-preschool', buildAllAboutMePage({ kind: 'pre-k', name: '', decor: 'stars', paper: 'letter', credit: true }),
   'Free printable All About Me worksheet for preschool: name to trace, age to circle, and boxes to draw me, my family, my favorite food and animal'));
+
+jobs.push(render('shapes', 'tracing-shapes-worksheet-preschool', buildShapePage({ kind: 'trace-all', shape: 'circle', level: 'pre-k', paper: 'letter', credit: true, seed: 1 }),
+  'Free tracing shapes worksheet for preschool: dashed circle, square, triangle and rectangle to trace, with each shape name to trace'));
 
 const sizes = await Promise.all(jobs);
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));

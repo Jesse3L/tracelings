@@ -16,3 +16,7 @@
 ## 2026-11-29: Batch 2 built (2 URLs)
 - Jesse asked to keep going and chase higher-value targets found in Ubersuggest. /all-about-me-worksheet/ (head term 12,100) and /beginning-sounds-worksheets/ (2,400 + 720 K). Both single generators: per-letter and per-age splits show no volume.
 - Also measured and parked: tracing sentences worksheets 1,000 / 22 (partly covered by /word-tracing/), counting worksheets for preschool 1,000 / 28 (covered by /math-worksheets/pre-k/), shapes worksheets for preschool 1,900 / 33 (needs a shapes builder), christmas math worksheets 1,300 / 31 and winter worksheets for preschool 590 / 21 (need holiday picture sets).
+
+## 2026-11-29: Batch 3 built (1 URL)
+- /shapes-worksheets/: tracing shapes worksheets 3,600 / 21 and shapes worksheets 2,900 / 22 lead a cluster of about 15,000 monthly searches (preschool, kindergarten, match, color, sort, pattern, cutting).
+- Running total today: 12 new URLs on tracelings.com (cap is 150 a week).

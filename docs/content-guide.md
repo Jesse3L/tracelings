@@ -107,6 +107,7 @@ Every article links to **2 to 4 Tracelings tools**, placed naturally where the r
 | Themed worksheets hub (Pre-K and K, six page types per theme) | `/worksheets/` | live |
 | Beginning sounds worksheets (circle, match, write the first letter, cut and sort; 12 letters) | `/beginning-sounds-worksheets/` | live |
 | All About Me worksheet (name to trace; preschool, kindergarten, first day of school, end of the year) | `/all-about-me-worksheet/` | live |
+| Shapes worksheets (trace, color by shape, match, count, patterns, cutting; Pre-K and K) | `/shapes-worksheets/` | live |
 | One theme's worksheets | `/worksheets/dinosaur/`, `/space/`, `/ocean/`, `/bugs/`, `/transportation/`, `/farm/`, `/train/`, `/unicorn/` | live |
 | Word family worksheets (hub) | `/word-families/` | live |
 | Single word family | `/word-families/at/`, `/an/`, `/ap/`, `/ag/`, `/ig/`, `/it/`, `/in/`, `/ip/`, `/op/`, `/ot/`, `/og/`, `/ug/`, `/un/`, `/ut/`, `/en/`, `/et/`, `/ed/` | live |

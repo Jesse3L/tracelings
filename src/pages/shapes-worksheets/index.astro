@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import Preview from '../../components/site/Preview.astro';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import ShapeSheets from '../../components/ShapeSheets.tsx';
+import { faqText } from '../../lib/seo';
+import { SITE } from '../../config';
+import { SHAPES } from '../../lib/shapes';
+
+const url = new URL('/shapes-worksheets/', SITE.url).href;
+const title = `Shapes Worksheets for Preschool and Kindergarten | ${SITE.name}`;
+const description = 'Free shapes worksheets for preschool and kindergarten: tracing shapes, color by shape, match, count, shape patterns and cutting practice. Print one at a time.';
+
+const faqs = [
+  { q: 'Which shapes do the worksheets cover?', a: `Pre-K pages use the four basic shapes: circle, square, triangle and rectangle. Kindergarten pages add oval, star, heart and diamond. The trace one shape and cutting pages let you pick any of the ${SHAPES.length}.` },
+  { q: 'What shapes should a preschooler know?', a: 'Many preschoolers learn circle, square and triangle first, then rectangle. Oval, star, heart and diamond often come later. Kids develop at different speeds, so follow your child. If you have concerns, ask your child’s teacher or pediatrician.' },
+  { q: 'Is a diamond a real shape name?', a: 'In math it is called a rhombus: four sides that are all the same length. Most young kids and many classrooms call it a diamond, so that is the word on the page. You can mention rhombus too if your child likes big words.' },
+  { q: 'How do I use the cutting shapes page?', a: 'Use child-safe scissors and start with the biggest shape. Show your child how to hold the paper with the other hand and turn the paper as they cut, not the scissors. Curved shapes like circles and hearts are harder than squares, so start with a square if cutting is new.' },
+  { q: 'Are these shapes worksheets free?', a: 'Yes. All seven page types, every shape and both levels are free, one page at a time, and New page gives you a different version. Members can also print all seven page types in one PDF.', html: 'Yes. All seven page types, every shape and both levels are free, one page at a time, and New page gives you a different version. <a href="/membership/">Members</a> can also print all seven page types in one PDF.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Shapes worksheets for preschool and kindergarten (free generator)', url, learningResourceType: 'Worksheet', educationalLevel: ['Preschool', 'Kindergarten'], teaches: 'Naming and drawing 2D shapes, sorting and counting shapes, shape patterns, scissor skills', isAccessibleForFree: true, inLanguage: 'en-US', description },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Shapes worksheets', item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })) },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Shapes worksheets</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Shapes worksheets for preschool and kindergarten</span></h1>
+      <p class="mt-4 text-lg text-muted">
+        Print free shapes worksheets one page at a time: tracing shapes, color by shape, match the shapes, count the shapes, shape patterns
+        and cutting practice. Pre-K pages stick to circle, square, triangle and rectangle; kindergarten pages add oval, star, heart and diamond.
+      </p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <ShapeSheets client:load source="shapes-worksheets" />
+    </div>
+    <Preview k="shapes" caption="Example: tracing shapes worksheet, Pre-K." />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <p class="text-[1.15rem]!">
+        Shapes are one of the friendliest parts of early math. Kids already see them everywhere: round plates, square crackers, triangle
+        slices of pizza. These worksheets turn that into tracing, sorting, counting and cutting, with plain outlines that print well in black
+        and white.
+      </p>
+
+      <h2>Seven kinds of shapes worksheets</h2>
+      <ul>
+        <li><strong>Trace one shape:</strong> one shape in bold, then several to trace, with the shape's name to read and trace at the top.</li>
+        <li><strong>Trace all the shapes:</strong> every shape once, dashed, with its name under it. A good first page and a good review page.</li>
+        <li><strong>Color by shape:</strong> a key at the top (circles red, squares blue, and so on) and a page of mixed shapes to color.</li>
+        <li><strong>Match the shapes:</strong> big shapes on one side, small ones on the other. Draw a line between the ones that match.</li>
+        <li><strong>Count the shapes:</strong> mixed shapes in different sizes. Count each kind and write the number next to it.</li>
+        <li><strong>Shape patterns:</strong> rows like circle, square, circle, square. Say the pattern and draw the shape that comes next.</li>
+        <li><strong>Cutting shapes:</strong> one big shape and a few smaller ones on thick dashed lines, for scissor practice.</li>
+      </ul>
+
+      <h2>Teaching shapes at home</h2>
+      <p>
+        Start with real things. Go on a shape hunt in the kitchen: the clock is a circle, the window is a rectangle, the napkin folds into a
+        triangle. Then trace the shape in the air with a finger before tracing it on paper. Counting the sides and corners out loud ("1, 2, 3
+        corners, it's a triangle!") gives kids a way to check their answer that does not depend on how big the shape is.
+      </p>
+      <p>
+        Size and turn are the tricky part. A triangle standing on its point is still a triangle, and a tiny square is still a square. The
+        match and count pages mix sizes on purpose, so you can talk about that.
+      </p>
+      <p>
+        Shapes pair well with number practice. Our <a href="/math-worksheets/pre-k/">Pre-K math worksheets</a> and
+        the <a href="/math-worksheets/kindergarten/">kindergarten math worksheets</a> cover counting and adding, and
+        the <a href="/worksheets/">themed worksheets</a> do the same with dinosaurs, rockets and trucks.
+      </p>
+
+      <h2>Pre-K or kindergarten?</h2>
+      <p>
+        Pre-K pages use four shapes and fewer, bigger pictures. Kindergarten pages use all eight and ask for a little more on each page, like
+        an extra pattern row. Many kids name a circle, square and triangle somewhere between 3 and 4, and the rest over the next year or two,
+        but kids develop at different speeds. If you have concerns, ask your child's teacher or pediatrician.
+      </p>
+      <p>
+        If you would like shapes, letters and numbers planned out week by week, our <a href="/homeschool/preschool/">preschool homeschool curriculum</a> and
+        the <a href="/program/">personalized homeschool program</a> do that. Week 1 is free to try.
+      </p>
+
+      <h2>A 10-minute shapes routine</h2>
+      <ol>
+        <li><strong>3 minutes:</strong> shape hunt. Find three things in the room that are the shape of the day.</li>
+        <li><strong>5 minutes:</strong> one worksheet side by side. Count the sides and corners out loud.</li>
+        <li><strong>2 minutes:</strong> build the shape with sticks, crayons or play dough snakes.</li>
+      </ol>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about shapes worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>
