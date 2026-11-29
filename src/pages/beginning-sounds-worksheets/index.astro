@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Preview from '../../components/site/Preview.astro';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import BeginningSoundsSheets from '../../components/BeginningSoundsSheets.tsx';
+import { faqText } from '../../lib/seo';
+import { SITE } from '../../config';
+import { BS_LETTERS, picturesByLetter } from '../../lib/beginningSounds';
+
+const url = new URL('/beginning-sounds-worksheets/', SITE.url).href;
+const title = `Beginning Sounds Worksheets (Free) | ${SITE.name}`;
+const description = 'Free beginning sounds worksheets for preschool and kindergarten: circle the sound, match to the letter, write the first letter, and cut and sort.';
+const letters = BS_LETTERS();
+const by = picturesByLetter();
+const upper = letters.map((l) => l.toUpperCase());
+const list = `${upper.slice(0, -1).join(', ')} and ${upper.at(-1)}`;
+
+const faqs = [
+  { q: 'What are beginning sounds?', a: 'The first sound you hear in a word: the /b/ in bee, the /s/ in sun. Hearing that first sound and knowing which letter makes it is one of the first steps toward reading and spelling.' },
+  { q: 'Which letters can I make pages for?', a: `${list}. Those are the letters with enough clear pictures in our set for a full page. C pages use the hard /k/ sound, as in car and cow, and pictures with a soft c are left out.` },
+  { q: 'How do I know what each picture is called?', a: 'Every page lists the picture names in small print at the bottom, in order. Say the names with your child before they start, because a picture of a bunny is not a B picture to a child who calls it a rabbit.' },
+  { q: 'When do kids learn beginning sounds?', a: 'Many children start hearing first sounds somewhere between 3 and 5, often after they know some letter names, and many are matching sounds to letters during kindergarten. Kids develop at different speeds. If you have concerns, ask your child’s teacher or pediatrician.' },
+  { q: 'Are these beginning sounds worksheets free?', a: 'Yes. All four page types, every letter and both levels are free, one page at a time, and New page gives you different pictures. Members can also print all four pages for a letter in one PDF.', html: 'Yes. All four page types, every letter and both levels are free, one page at a time, and New page gives you different pictures. <a href="/membership/">Members</a> can also print all four pages for a letter in one PDF.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Beginning sounds worksheets (free generator)', url, learningResourceType: 'Worksheet', educationalLevel: ['Preschool', 'Kindergarten'], teaches: 'Phonemic awareness: hearing the first sound in a word and matching it to a letter', isAccessibleForFree: true, inLanguage: 'en-US', description },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Beginning sounds worksheets', item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })) },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Beginning sounds worksheets</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Beginning sounds worksheets</span></h1>
+      <p class="mt-4 text-lg text-muted">
+        Print free beginning sounds worksheets for preschool and kindergarten: circle the pictures that start with a sound, match pictures
+        to their first letter, write the first letter, or cut and sort pictures under two letters. Pick a letter and a level, tap New page
+        for different pictures, and print.
+      </p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <BeginningSoundsSheets client:load source="beginning-sounds" />
+    </div>
+    <Preview k="beginning-sounds" caption="Example: circle the pictures that start with B, Pre-K." />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <p class="text-[1.15rem]!">
+        Before a child can read "bus," they need to hear that it starts with /b/. That skill, hearing the sounds inside words, is called
+        phonemic awareness, and first sounds are the easiest place to start. These pages use our own simple line drawings, so the
+        pictures are clear and the names are printed at the bottom for you.
+      </p>
+
+      <h2>Four kinds of beginning sounds worksheets</h2>
+      <ul>
+        <li><strong>Circle the sound:</strong> a grid of pictures (9 for Pre-K, 12 for kindergarten). Your child says each name and circles the ones that start with the letter.</li>
+        <li><strong>Match to the letter:</strong> pictures on the left, letters on the right. Draw a line from each picture to its first letter.</li>
+        <li><strong>Write the first letter:</strong> say the picture, write the letter it starts with. About half start with the chosen letter, so there's a pattern to catch.</li>
+        <li><strong>Cut and sort:</strong> two letters at the top and a strip of pictures to cut out and glue under the right one. Letters that are easy to mix up, like b and d, are never paired.</li>
+      </ul>
+
+      <h2>Letters and pictures</h2>
+      <p>
+        You can make pages for {list}. B, for example, has {by.b?.slice(0, 5).map((p) => p.word).join(', ')} and more. S has {by.s?.slice(0, 5).map((p) => p.word).join(', ')} and more.
+        Vowels are left out on purpose: a, e, i, o and u make more than one sound, and short vowel pictures that a young child names the
+        same way every time are hard to find.
+      </p>
+
+      <h2>How to teach beginning sounds at home</h2>
+      <p>
+        Start with your voice, not the paper. Say a word slowly and stretch the first sound: "ssssun." Ask your child what sound they hear
+        first. Play "I spy something that starts with /m/" in the kitchen. Once they can do that out loud, the worksheet is just a way to
+        show it.
+      </p>
+      <p>
+        On the page, always say the picture names together first. Then have your child say each name and touch their throat or lips as the
+        first sound comes out. Lips together for /b/, /m/ and /p/ is a nice thing to notice.
+      </p>
+      <p>
+        If your child is still learning which letter is which, start with the letter itself: our <a href="/letter-tracing/">letter tracing worksheets</a> and
+        the <a href="/letter-of-the-week/">letter of the week</a> pages cover each one. Kindergartners who know their sounds can move on
+        to <a href="/word-families/">word family worksheets</a>, where they change the first sound to make new words.
+      </p>
+
+      <h2>Pre-K or kindergarten?</h2>
+      <p>
+        Pre-K pages have fewer, bigger pictures and fewer pictures to cut. Kindergarten pages have more pictures and more letters to choose
+        from on the match page. Many kids hear first sounds somewhere between 3 and 5 and connect them to letters during kindergarten,
+        but kids develop at different speeds. If you have concerns, ask your child's teacher or pediatrician.
+      </p>
+      <p>
+        Our <a href="/homeschool/preschool/">preschool homeschool curriculum</a> teaches letters in a phonics order, with the sound of
+        each letter, and the <a href="/program/">personalized program</a> builds each week around the things your child loves. Week 1 is free to try.
+      </p>
+
+      <h2>A 10-minute beginning sounds routine</h2>
+      <ol>
+        <li><strong>3 minutes:</strong> play I spy with the letter's sound around the room.</li>
+        <li><strong>5 minutes:</strong> one worksheet together. Say every picture name out loud first.</li>
+        <li><strong>2 minutes:</strong> your child finds one real thing in the house that starts with the same sound and brings it to you.</li>
+      </ol>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about beginning sounds worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>
