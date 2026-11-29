@@ -12,6 +12,7 @@ Which CSVs are on Pinterest and which are still waiting. This table is rebuilt f
 | launch-2026-10 | 20 | `pinterest-bulk.csv` | 2026-10-13 14:00 | 2026-10-19 18:00 | yes | uploaded |
 | pets-2026-11 | 5 | `pinterest-bulk-pets-2026-11.csv` | 2026-11-30 15:00 | 2026-12-01 19:00 | not confirmed | ready to upload |
 | themes-2026-11 | 8 | `pinterest-bulk-themes-2026-11.csv` | 2026-12-02 15:00 | 2026-12-04 19:00 | not confirmed | ready to upload |
+| homeschool-2026-12 | 4 | `pinterest-bulk-homeschool-2026-12.csv` | 2026-12-05 15:00 | 2026-12-06 15:00 | no | ready to upload |
 <!-- batches:end -->
 
 "Not confirmed" means no one has recorded the upload yet. If you already uploaded that CSV, don't upload it again; mark it uploaded instead (below), or tell the next Claude run.
@@ -30,6 +31,12 @@ Which CSVs are on Pinterest and which are still waiting. This table is rebuilt f
 1. Add the pins to `pins.json` with a new `"batch"` name (for example `spring-2027-03`). Titles stay under 100 characters and descriptions under 500; the script stops if one is longer.
 2. `PIN_BATCH=<batch> PIN_START=<YYYY-MM-DD> python3 scripts/pins/make-pins.py` renders the images to `public/pins/`, writes the CSV and adds the batch to `batches.json` as not uploaded.
 3. Look at every jpg before merging.
+
+Two optional fields change the frame: `"pill"` (the yellow label, `FREE PRINTABLE` by default; program pins use `WEEK 1 FREE`, never "free curriculum") and `"tag"` (the footer's right side, `Print in seconds` by default). A pin's board has to exist on Pinterest before its CSV is uploaded.
+
+## Homeschool pins
+
+The `homeschool-2026-12` pins show real week 1 pages. `npx -y tsx scripts/pins/render-week1.mts` renders them into `scripts/pins/img/` from the same builders as the pack maker and the personalized program (sample names Emma and Leo, typed in the script). Rerun it before `make-pins.py` when week 1 changes, and change its `PICK` list if a page moves.
 
 Pins go out 3 a day at 9am, 1pm and 7pm Central time (the CSV holds the UTC times, which shift by an hour when daylight saving time starts or ends). Without `PIN_START` the first day is two days from today.
 

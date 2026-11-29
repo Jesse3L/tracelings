@@ -55,5 +55,17 @@
     ],
     "uploaded": null,
     "note": "Ocean, bug, space and farm animal coloring pages."
+  },
+  {
+    "batch": "homeschool-2026-12",
+    "csv": "pinterest-bulk-homeschool-2026-12.csv",
+    "pins": [
+      "personalized-homeschool-week-dinosaurs",
+      "personalized-homeschool-week-trucks",
+      "preschool-homeschool-curriculum",
+      "kindergarten-homeschool-curriculum"
+    ],
+    "uploaded": false,
+    "note": "Homeschool plans and the personalized free week: Pre-K and Kindergarten 36-week plans and /program/ (dinosaur and truck themes). Board 'Homeschool Preschool and Kindergarten' has to exist on Pinterest before the upload."
   }
 ]

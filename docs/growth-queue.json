@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-29",
   "notes": "Ordered build queue for the every-other-day growth runs. See docs/growth-playbook.md. Keyword numbers are Ubersuggest US monthly volume and SD, pulled 2026-10-13. Oct 24, 2026: every item has a \"side\" (free = one-page tools and guide articles; program = member work in the plans). Items that add pages to weekly packs are program work. No new free multi-week packs or multi-page sets.",
   "items": [
     {
@@ -1378,7 +1378,7 @@
     },
     {
       "id": "homeschool-plan-pins",
-      "status": "todo",
+      "status": "done",
       "side": "free",
       "needs": [
         "pin-batch-checklist"
@@ -1388,6 +1388,81 @@
         "/homeschool/preschool/",
         "/homeschool/kindergarten/",
         "/program/"
+      ],
+      "done": "2026-11-29",
+      "urls": [
+        "/pins/personalized-homeschool-week-dinosaurs.jpg",
+        "/pins/personalized-homeschool-week-trucks.jpg",
+        "/pins/preschool-homeschool-curriculum.jpg",
+        "/pins/kindergarten-homeschool-curriculum.jpg"
+      ],
+      "keywords": {
+        "free homeschool curriculum": [
+          9900,
+          25
+        ],
+        "kindergarten homeschool curriculum": [
+          6600,
+          18
+        ],
+        "preschool homeschool curriculum": [
+          5400,
+          23
+        ],
+        "pre kindergarten homeschool curriculum": [
+          2400,
+          26
+        ],
+        "free homeschool curriculum preschool": [
+          1000,
+          35
+        ],
+        "best kindergarten homeschool curriculum": [
+          880,
+          21
+        ],
+        "best preschool homeschool curriculum": [
+          480,
+          20
+        ]
+      },
+      "result": "Batch homeschool-2026-12: 4 grid pins of real week 1 pages (personalized week for a dinosaur Pre-K child and a truck kindergartner linking /program/ with ?level and ?interest, plus the Pre-K and K 36-week plans). CSV Dec 5 to 6. Pill reads WEEK 1 FREE."
+    },
+    {
+      "id": "program-theme-pins",
+      "status": "todo",
+      "side": "free",
+      "needs": [
+        "homeschool-plan-pins"
+      ],
+      "title": "Pins for the personalized free week in the other themes: unicorns, ocean, space and farm (one grid pin each, rendered with scripts/pins/render-week1.mts: picture book sheet, bubble name, word problems, a themed math page), linking /program/?level=...&interest=<theme>#placement. Add a theme to the kids list in the script; pill WEEK 1 FREE; board 'Homeschool Preschool and Kindergarten'. Check 'homeschool preschool curriculum' variants with the theme (for example 'dinosaur preschool curriculum') first. No new site URLs.",
+      "linkTo": [
+        "/program/"
+      ]
+    },
+    {
+      "id": "christian-homeschool-pin",
+      "status": "todo",
+      "side": "free",
+      "needs": [
+        "homeschool-plan-pins"
+      ],
+      "title": "A pin for /homeschool/christian/ (faith track, week 1 free): week 1 plan, the BSB verse copywork page, name tracing and the bubble name, rendered with render-week1.mts and faith on. Keywords to check: preschool homeschool curriculum christian (590 / 42), free homeschool curriculum christian (590 / 38), kindergarten homeschool curriculum christian. Verse text exactly as the site prints it (BSB). No new site URLs.",
+      "linkTo": [
+        "/homeschool/christian/"
+      ]
+    },
+    {
+      "id": "first-grade-plan-pin",
+      "status": "todo",
+      "side": "free",
+      "needs": [
+        "homeschool-plan-pins",
+        "first-grade-plan"
+      ],
+      "title": "When /homeschool/first-grade/ is live (curriculum roadmap item 6): a pin with its week 1 pages, WEEK 1 FREE pill, linking the plan page. Check 'first grade homeschool curriculum' volume first. No new site URLs.",
+      "linkTo": [
+        "/homeschool/first-grade/"
       ]
     },
     {
