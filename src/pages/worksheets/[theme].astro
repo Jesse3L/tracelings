@@ -1,0 +1,201 @@
+---
+// /worksheets/<theme>/: one programmatic page per program theme (pseo/data/themes.json). Each page is a working
+// one-page generator built from the program's own themed page builders, plus text written from that theme's data.
+import Base from '../../layouts/Base.astro';
+import Preview from '../../components/site/Preview.astro';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import ThemeSheets from '../../components/ThemeSheets.tsx';
+import FreeWeekCard from '../../components/site/FreeWeekCard.tsx';
+import { faqText, fitTitle } from '../../lib/seo';
+import { SITE } from '../../config';
+import { THEMES, coverUrl, smallIcons } from '../../lib/program/themes';
+import { freeWeekContent } from '../../lib/program/templates';
+import { WP_THEMES } from '../../lib/wordProblems';
+import { publishedThemes, type ThemeRow } from '../../lib/pseoThemes';
+
+export function getStaticPaths() {
+  return publishedThemes().map((row) => ({ params: { theme: row.slug }, props: { row } }));
+}
+
+const { row } = Astro.props as { row: ThemeRow };
+const t = THEMES[row.theme];
+const url = new URL(`/worksheets/${row.slug}/`, SITE.url).href;
+const title = fitTitle(row.title.replace(/ \(Free\)$/, ''), ['(Free)']);
+const Word = row.word[0].toUpperCase() + row.word.slice(1);
+const pre = freeWeekContent(row.theme, 'pre-k');
+const k = freeWeekContent(row.theme, 'kindergarten');
+const you = (s: string) => s.replace(/(^|[.!?]\s+)\{\{name\}\}/g, '$1Your child').replace(/\{\{name\}\}/g, 'your child');
+const names = [...new Set(t.icons.map((i) => i.one))];
+const listing = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+const small = smallIcons(row.theme).map((i) => i.many);
+const sample = (p: typeof pre.wordProblems[number]) => p.text.replace(/\{\{name\}\}/g, 'Leo');
+const wpMaker = WP_THEMES.some((x) => x.v === row.theme);
+const neighbors = publishedThemes().filter((r) => r.slug !== row.slug);
+const L = row.letter.l.toUpperCase();
+const programHref = `/program/?${new URLSearchParams({ interest: row.theme })}#placement`;
+
+const faqs = [
+  {
+    q: `Are these ${row.word} worksheets free?`,
+    a: `Yes. All six ${row.word} page types are free at both levels, one page at a time, and the New page button gives you different numbers whenever you want another copy. Members can also print all six pages in one PDF, or one page for every child on their list, with no footer line.`,
+    html: `Yes. All six ${row.word} page types are free at both levels, one page at a time, and the New page button gives you different numbers whenever you want another copy. <a href="/membership/">Members</a> can also print all six pages in one PDF, or one page for every child on their list, with no footer line.`,
+  },
+  {
+    q: `What is the difference between the Pre-K and kindergarten ${row.word} worksheets?`,
+    a: `Pre-K pages count from 1 to 10, add within 5 and only ask which group has more. Kindergarten pages count up to 20, add within 10, ask for more and for fewer, and mix adding and taking away in the word problems. The Pre-K sentence to trace is "${pre.tracingSentence}" and the kindergarten one is "${k.tracingSentence}"`,
+  },
+  {
+    q: `What pictures are on the ${row.word} pages?`,
+    a: `Our own ${row.word} line art: ${listing(names)}. The smallest, simplest ones (${listing(small.slice(0, 4))}) are used where a page needs lots of little pictures, like ten frames, so they stay easy to count when printed.`,
+  },
+  {
+    q: `What age are ${row.word} worksheets for?`,
+    a: `The Pre-K pages suit many children somewhere between 3 and 5, and the kindergarten pages many children between 5 and 6. Kids develop at different speeds, so go by what your child can do rather than their age. If counting to 5 is still new, start with Pre-K count and color. If you have concerns, ask your child's teacher or pediatrician.`,
+  },
+  {
+    q: `Can I get a whole week of ${row.word} homeschool pages?`,
+    a: `Yes. Our personalized homeschool program builds each week around your child's interests, and ${t.short} is one of the themes. Week 1 is free: answer a few questions, tick ${t.short}, and print a week with the letter of the week, ${row.word} counting and ten frame pages, word problems and a story starring your child.`,
+    html: `Yes. Our <a href="/program/">personalized homeschool program</a> builds each week around your child's interests, and ${t.short} is one of the themes. Week 1 is free: answer a few questions, tick ${t.short}, and print a week with the letter of the week, ${row.word} counting and ten frame pages, word problems and a story starring your child.`,
+  },
+  {
+    q: 'Is my child’s name sent anywhere?',
+    a: 'No. Every page is drawn in your browser, including word problems with your child’s name in them. The name stays on your device. It is never sent to our server or put in a link.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: `${Word} worksheets for preschool and kindergarten (free generator)`,
+    url,
+    learningResourceType: 'Worksheet',
+    educationalLevel: ['Preschool', 'Kindergarten'],
+    teaches: 'Counting to 10 and 20, ten frames, picture addition within 5 and 10, comparing groups, read-aloud word problems and sentence tracing',
+    isAccessibleForFree: true,
+    inLanguage: 'en-US',
+    description: row.description,
+    keywords: row.keywords.map((x) => x.kw).join(', '),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Themed worksheets', item: SITE.url + '/worksheets/' },
+      { '@type': 'ListItem', position: 3, name: `${Word} worksheets`, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })),
+  },
+];
+---
+<Base title={title} description={row.description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/worksheets/" class="hover:text-ink">Themed worksheets</a> <span aria-hidden="true">/</span> <span aria-current="page">{Word}</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">{row.h1}</span></h1>
+      <p class="mt-4 text-lg text-muted">{row.answer}</p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <ThemeSheets client:load theme={row.theme} word={row.word} source={`worksheets-${row.slug}`} />
+    </div>
+
+    <div class="mt-10">
+      <FreeWeekCard
+        client:load
+        img={coverUrl(row.theme)}
+        alt={`${t.label} picture from the Tracelings themes`}
+        label="Free week of homeschool"
+        heading={`Get a free week of homeschool themed on ${row.things}`}
+        body={`Answer a few questions about your child (about 5 minutes), then print week 1 of our Pre-K or kindergarten plan with their name: the letter of the week, counting and ten frame pages drawn with ${row.things}, and a story starring your child. No card needed.`}
+        href={programHref}
+        cta={`Build my free ${row.word} week`}
+        dataCta={`worksheets-free-week-${row.theme}`}
+        member={{
+          heading: `Make ${row.things} one of your child's themes`,
+          body: `Members can add ${row.things} to a child's interests on the plan page (Edit answers or interests). Up to 3 themes take turns, week by week.`,
+          dataCta: `worksheets-member-${row.theme}`,
+        }}
+      />
+    </div>
+
+    <Preview k={`theme-${row.slug}`} caption={`Example: ${row.word} count and color page, Pre-K.`} />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <h2>Why {row.word} worksheets work for little kids</h2>
+      <p>{row.why}</p>
+
+      <h2>Six free {row.word} worksheets</h2>
+      <ul>
+        <li><strong>Count and color:</strong> trace a number, count a group of {small.length > 1 ? `${small[0]} or ${small[1]}` : small[0]}, then color that many. Pre-K numbers run from 1 to 10 and kindergarten from 6 to 20.</li>
+        <li><strong>Ten frames:</strong> {small.length > 1 ? `${small[0]} and ${small[1]}` : small[0]} fill the boxes. Pre-K counts one kind of picture; kindergarten has two kinds in each frame and asks how many in all.</li>
+        <li><strong>Picture addition:</strong> five rows of two groups to put together, within 5 for Pre-K and within 10 for kindergarten.</li>
+        <li><strong>More or fewer:</strong> four pairs of groups. Pre-K circles the group with more; kindergarten also gets rows that ask for fewer.</li>
+        <li><strong>Word problems:</strong> short stories to read aloud, like "{sample(pre.wordProblems[1] ?? pre.wordProblems[0])}" {wpMaker ? 'Kindergarten pages mix adding and taking away.' : `Kindergarten stories go up to 10, like "${sample(k.wordProblems[1] ?? k.wordProblems[0])}"`}</li>
+        <li><strong>Trace the sentence:</strong> "{pre.tracingSentence}" for Pre-K and "{k.tracingSentence}" for kindergarten, with a box at the bottom to draw it.</li>
+      </ul>
+
+      <h2>Pre-K or kindergarten?</h2>
+      <p>
+        Start with Pre-K if your child is still learning to count objects one by one. Move to the kindergarten pages when they can count
+        a group of 10 without losing their place and write most numbers to 10. Plenty of kids use both for a while: kindergarten counting
+        with Pre-K word problems, for example. If you have concerns about how counting is going, ask your child's teacher or pediatrician.
+      </p>
+      <p>
+        For a full set of number practice without a theme, the <a href="/math-worksheets/pre-k/">Pre-K math worksheets</a> and
+        the <a href="/math-worksheets/kindergarten/">kindergarten math worksheets</a> have every page type, and
+        the <a href="/math-worksheets/ten-frames/">ten frame printables</a> go deeper on that one skill.
+      </p>
+
+      <h2>A tip for {row.word} fans</h2>
+      <p>{row.tip}</p>
+
+      <h2>Make it a {row.word} week</h2>
+      <p>
+        One worksheet a day is plenty. Add a {row.word} page to color and a letter, and you have a themed week without much planning.
+        {row.coloring && <>{' '}Our <a href={`/coloring-pages/${row.coloring.slug}/`}>{row.coloring.label}</a> are free to print, one at a time.</>}
+        {' '}{L} is for {row.letter.word}, so the <a href={`/letter-of-the-week/${row.letter.l}/`}>letter {L} of the week</a> page and
+        the <a href={`/letter-tracing/${row.letter.l}/`}>letter {L} tracing worksheet</a> fit right in.
+      </p>
+      <p>Two things to do away from the table, taken from the {row.word} week in our program:</p>
+      <ul>
+        {[...pre.parentNote.activities.slice(0, 1), ...k.parentNote.activities.slice(0, 1)].map((a) => <li>{you(a)}</li>)}
+      </ul>
+      <p>
+        If you would like a whole week planned for you, with {row.things} on the counting pages and a story starring your child, that is
+        what our <a href={programHref}>personalized homeschool program</a> does. Week 1 is free to try.
+      </p>
+
+      <h2>A 10-minute {row.word} worksheet routine</h2>
+      <ol>
+        <li><strong>2 minutes:</strong> talk about the pictures first. Ask your child to name each {row.word} picture on the page before any counting.</li>
+        <li><strong>6 minutes:</strong> do the page side by side. Point and count together, then let your child write the number or trace the sentence.</li>
+        <li><strong>2 minutes:</strong> check one answer with real things: blocks, crayons or toys, one for each picture.</li>
+      </ol>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about {row.word} worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+
+    <nav class="mt-14 max-w-3xl" aria-labelledby="more-h">
+      <h2 id="more-h" class="text-xl font-bold">More themed worksheets</h2>
+      <ul class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {neighbors.map((n) => (
+          <li><a href={`/worksheets/${n.slug}/`} class="flex items-center gap-2 rounded-lg border border-hairline bg-white px-3 py-2.5 text-[15px] font-bold text-ink hover:border-rule">
+            <img src={coverUrl(n.theme)} alt="" width="28" height="28" loading="lazy" class="size-7 shrink-0" />
+            <span>{n.word[0].toUpperCase() + n.word.slice(1)}</span>
+          </a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</Base>

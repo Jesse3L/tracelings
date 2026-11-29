@@ -1,0 +1,398 @@
+{
+  "notes": "Source of truth for /worksheets/<slug>/. One row per program theme. Picture sets, sentences, word problems and activities come from src/lib/program/themes.ts and templates.ts (the site's own generator), so the page always matches what prints. Keyword numbers: Ubersuggest US, collected Nov 2026. A row with publish false makes no page.",
+  "rows": [
+    {
+      "slug": "dinosaur",
+      "theme": "dinosaurs",
+      "publish": true,
+      "word": "dinosaur",
+      "things": "dinosaurs",
+      "title": "Dinosaur Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Dinosaur worksheets for preschool and kindergarten",
+      "description": "Free dinosaur worksheets for preschool and kindergarten: count T-rex eggs and bones, ten frames, picture addition, word problems and a sentence to trace.",
+      "answer": "Pick a page, choose Pre-K or Kindergarten, and print a free dinosaur worksheet: counting eggs and bones, ten frames, picture addition, more or fewer, read-aloud word problems or a dinosaur sentence to trace. Every page is drawn with our own T-rex, triceratops and stegosaurus pictures, and you can type your child's name onto it.",
+      "why": "Plenty of preschoolers can name more dinosaurs than letters, and it is easy to see why. Big, loud animals that stomp, roar and hatch from eggs give a child a reason to count one more time. Eggs, footprints and bones are small and simple, so they work well in ten frames and counting groups, while the T-rex and long-neck dinosaurs make the word problems feel like a story.",
+      "tip": "If your child knows dinosaur names better than letter names, use that. Ask them to count the triceratops, not the pictures, and let them correct you when you call a stegosaurus a T-rex. A child who is the expert usually sits longer.",
+      "keywords": [
+        {
+          "kw": "dinosaur worksheets",
+          "volume": 720,
+          "sd": 29
+        },
+        {
+          "kw": "dinosaur worksheets for preschool",
+          "volume": 590,
+          "sd": 27
+        },
+        {
+          "kw": "preschool dinosaur worksheets",
+          "volume": 480,
+          "sd": 32
+        },
+        {
+          "kw": "kindergarten dinosaur worksheets",
+          "volume": 170,
+          "sd": 26
+        },
+        {
+          "kw": "dinosaur math worksheets",
+          "volume": 140,
+          "sd": 22
+        },
+        {
+          "kw": "dinosaur counting worksheets",
+          "volume": 70,
+          "sd": 18
+        }
+      ],
+      "coloring": {
+        "slug": "dinosaur-coloring-pages",
+        "label": "dinosaur coloring pages"
+      },
+      "letter": {
+        "l": "d",
+        "word": "dinosaur"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "space",
+      "theme": "space",
+      "publish": true,
+      "word": "space",
+      "things": "rockets and planets",
+      "title": "Space Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Space worksheets for preschool and kindergarten",
+      "description": "Free space worksheets for preschool and kindergarten: count planets and stars, ten frames, picture addition, rocket word problems and a sentence to trace.",
+      "answer": "Choose a page and a level, and print a free space worksheet for your preschooler or kindergartner: count the planets and stars, fill ten frames with moons, add two groups, find the group with more, solve rocket and astronaut word problems, or trace a short space sentence. The pictures are our own line art, made to print clearly in black and white.",
+      "why": "Space works well for math because counting down is already part of the fun. A child who shouts 3, 2, 1, blast off is practicing numbers backward before anyone calls it math. Stars, moons, suns and planets are simple round shapes that stay easy to count in a ten frame, and the rocket, astronaut and little alien carry the stories.",
+      "tip": "Before each page, do a countdown together from the biggest number on it. Then point and count the pictures forward. Going both ways helps a child see that numbers have an order, which matters more than reaching a high number.",
+      "keywords": [
+        {
+          "kw": "space worksheets",
+          "volume": 480,
+          "sd": 29
+        },
+        {
+          "kw": "preschool space worksheets",
+          "volume": 320,
+          "sd": 21
+        },
+        {
+          "kw": "space worksheets for preschool",
+          "volume": 260,
+          "sd": 21
+        },
+        {
+          "kw": "space worksheets kindergarten",
+          "volume": 140,
+          "sd": 25
+        },
+        {
+          "kw": "kindergarten space worksheets",
+          "volume": 110,
+          "sd": 24
+        },
+        {
+          "kw": "outer space worksheets",
+          "volume": 70,
+          "sd": 28
+        }
+      ],
+      "coloring": {
+        "slug": "space-coloring-pages",
+        "label": "space coloring pages"
+      },
+      "letter": {
+        "l": "r",
+        "word": "rocket"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "ocean",
+      "theme": "ocean",
+      "publish": true,
+      "word": "ocean",
+      "things": "sea animals",
+      "title": "Ocean Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Ocean worksheets for preschool and kindergarten",
+      "description": "Free ocean worksheets for preschool and kindergarten: count fish, crabs and shells, ten frames, addition, sea animal word problems and a sentence to trace.",
+      "answer": "Print a free ocean worksheet in under a minute: pick counting, ten frames, picture addition, more or fewer, word problems or a sentence to trace, then choose Pre-K or Kindergarten. Fish, crabs, starfish and shells fill the counting pages, and the octopus, whale and sea turtle show up in the stories.",
+      "why": "Sea animals give a child lots of different things to count without any of them being hard to tell apart. A crab, a fish and a starfish look nothing alike, which makes the two-picture ten frames in kindergarten easier to read. And the stories have built-in action: fish swim away, crabs scuttle in, shells wash up, which is exactly what adding and taking away look like.",
+      "tip": "Keep a bowl of real or paper shells next to the page. When a word problem says 2 more crabs come, your child moves 2 shells in first, then counts the pictures. Hands first, paper second.",
+      "keywords": [
+        {
+          "kw": "ocean worksheets",
+          "volume": 320,
+          "sd": 24
+        },
+        {
+          "kw": "preschool ocean worksheets",
+          "volume": 260,
+          "sd": 25
+        },
+        {
+          "kw": "ocean worksheets for preschoolers",
+          "volume": 210,
+          "sd": 24
+        },
+        {
+          "kw": "kindergarten ocean worksheets",
+          "volume": 70,
+          "sd": 25
+        },
+        {
+          "kw": "free printable ocean worksheets pdf",
+          "volume": 70,
+          "sd": 26
+        }
+      ],
+      "coloring": {
+        "slug": "ocean-animal-coloring-pages",
+        "label": "ocean animal coloring pages"
+      },
+      "letter": {
+        "l": "o",
+        "word": "octopus"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "bugs",
+      "theme": "bugs",
+      "publish": true,
+      "word": "bug",
+      "things": "bugs",
+      "title": "Bug Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Bug worksheets for preschool and kindergarten",
+      "description": "Free bug worksheets for preschool and kindergarten: count ladybugs, bees and leaves, ten frames, addition, bug word problems and a sentence to trace.",
+      "answer": "These free bug worksheets let you print one page at a time for Pre-K or Kindergarten: count ladybugs and bees, fill ten frames, add two groups, circle the group with more, solve bug word problems, or trace a short sentence about a bug. The ladybug, butterfly, caterpillar and snail pictures are our own line art.",
+      "why": "Bugs are small, so kids are used to crouching down and counting them. A row of ants, three ladybugs on a leaf, a bee landing on a flower: the theme is full of little groups, which is what early math is made of. It also pairs well with going outside, so a page about counting bugs can turn into a real bug hunt the same afternoon.",
+      "tip": "After the page, go outside or open a bug book and count real ones, stopping at the highest number on the worksheet. Counting something that moves is harder, and it shows you whether your child is touching one bug for each number.",
+      "keywords": [
+        {
+          "kw": "bug worksheets for preschool",
+          "volume": 480,
+          "sd": 23
+        },
+        {
+          "kw": "bug worksheets",
+          "volume": 170,
+          "sd": 24
+        },
+        {
+          "kw": "lady bug worksheets",
+          "volume": 140,
+          "sd": 18
+        },
+        {
+          "kw": "bug worksheets for kindergarten",
+          "volume": 70,
+          "sd": 20
+        },
+        {
+          "kw": "free printable bug worksheets",
+          "volume": 50,
+          "sd": 17
+        }
+      ],
+      "coloring": {
+        "slug": "bug-coloring-pages",
+        "label": "bug coloring pages"
+      },
+      "letter": {
+        "l": "b",
+        "word": "bee"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "transportation",
+      "theme": "trucks",
+      "publish": true,
+      "word": "transportation",
+      "things": "trucks and cars",
+      "title": "Transportation Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Transportation worksheets for preschool and kindergarten",
+      "description": "Free transportation worksheets for preschool and kindergarten: count cars and cones, ten frames, addition, truck word problems and a sentence to trace.",
+      "answer": "Pick a page, pick Pre-K or Kindergarten, and print a free transportation worksheet with dump trucks, fire trucks, buses, diggers and cars: counting, ten frames, picture addition, more or fewer, word problems, or a short sentence to trace. Type your child's name and it goes on the Name line (and into the word problems).",
+      "why": "Kids who love vehicles tend to love them a lot, and they already sort and line them up on the floor. That lining up is counting. Cars, cones and traffic lights are small and simple enough for ten frames, and stories about trucks driving in, parking or leaving the lot make adding and taking away easy to act out with toys.",
+      "tip": "Park toy cars on the ten frame boxes before your child writes the answer. Then drive one away and ask how many are left. Moving the real car makes the take away problems click much faster than crossing out pictures.",
+      "keywords": [
+        {
+          "kw": "preschool transportation worksheets",
+          "volume": 320,
+          "sd": 29
+        },
+        {
+          "kw": "transportation worksheets preschool",
+          "volume": 260,
+          "sd": 27
+        },
+        {
+          "kw": "transportation worksheets",
+          "volume": 140,
+          "sd": 23
+        },
+        {
+          "kw": "transportation worksheets for kindergarten",
+          "volume": 70,
+          "sd": 28
+        },
+        {
+          "kw": "printable transportation worksheets",
+          "volume": 50,
+          "sd": 30
+        }
+      ],
+      "coloring": {
+        "slug": "car-and-truck-coloring-pages",
+        "label": "car and truck coloring pages"
+      },
+      "letter": {
+        "l": "f",
+        "word": "fire truck"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "farm",
+      "theme": "farm",
+      "publish": true,
+      "word": "farm",
+      "things": "farm animals",
+      "title": "Farm Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Farm worksheets for preschool and kindergarten",
+      "description": "Free farm worksheets for preschool and kindergarten: count cows, pigs and hens, ten frames, picture addition, farm word problems and a sentence to trace.",
+      "answer": "Print free farm worksheets for Pre-K or Kindergarten one page at a time: count cows, pigs, hens and ducks, fill ten frames, add two groups of animals, circle the group with more, read farm word problems aloud, or trace a sentence about a pig and a hen. Each page has a Name line and room for your child's name.",
+      "why": "Farm animals are often the first animals a child can name and make the sound for, which makes them a friendly place to start. Every farm picture in our set is simple enough to count small, so the counting and ten frame pages can use cows, sheep, goats or tractors, and the stories (hens laying eggs, ducks going to the pond) are things a child can picture right away.",
+      "tip": "Let your child make the animal sound for every picture they count: moo, moo, moo, that's 3. Saying one sound per picture keeps counting matched to the objects, which is the skill most preschoolers are still building.",
+      "keywords": [
+        {
+          "kw": "preschool farm worksheets",
+          "volume": 210,
+          "sd": 28
+        },
+        {
+          "kw": "farm worksheets",
+          "volume": 170,
+          "sd": 26
+        },
+        {
+          "kw": "animal farm worksheets",
+          "volume": 90,
+          "sd": 18
+        },
+        {
+          "kw": "farm worksheets for kindergarten",
+          "volume": 70,
+          "sd": 21
+        },
+        {
+          "kw": "free printable farm worksheets for preschoolers",
+          "volume": 70,
+          "sd": 27
+        }
+      ],
+      "coloring": {
+        "slug": "farm-animal-coloring-pages",
+        "label": "farm animal coloring pages"
+      },
+      "letter": {
+        "l": "d",
+        "word": "duck"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "train",
+      "theme": "trains",
+      "publish": true,
+      "word": "train",
+      "things": "trains",
+      "title": "Train Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Train worksheets for preschool and kindergarten",
+      "description": "Free train worksheets for preschool and kindergarten: count engines and boxcars, ten frames, picture addition, train word problems and a sentence to trace.",
+      "answer": "Choose a page and print a free train worksheet for Pre-K or Kindergarten: count engines, boxcars and cabooses, fill ten frames, add two groups, circle the group with more, read train word problems together, or trace a sentence about a train. The engine, tunnel, ticket and crossing sign pictures are our own line art.",
+      "why": "A train is a line of cars in order, which is almost a number line on wheels. Kids who love trains already care about what comes first, next and last, and that sense of order is a big part of early counting. The train pictures in our set are all simple shapes, so they stay easy to count even when a page shows ten or more.",
+      "tip": "Build a train from blocks or chairs with one car for each number up to the answer, and count from the engine to the caboose. Then take the caboose off and count again. Kids remember a train that got shorter.",
+      "keywords": [
+        {
+          "kw": "train worksheets",
+          "volume": 110,
+          "sd": 20
+        },
+        {
+          "kw": "preschool train worksheets",
+          "volume": 40,
+          "sd": 25
+        }
+      ],
+      "coloring": null,
+      "letter": {
+        "l": "t",
+        "word": "train"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "unicorn",
+      "theme": "unicorns",
+      "publish": true,
+      "word": "unicorn",
+      "things": "unicorns",
+      "title": "Unicorn Worksheets for Preschool and Kindergarten (Free)",
+      "h1": "Unicorn worksheets for preschool and kindergarten",
+      "description": "Free unicorn worksheets for preschool and kindergarten: count stars, hearts and gems, ten frames, addition, unicorn word problems and a sentence to trace.",
+      "answer": "Print a free unicorn worksheet for Pre-K or Kindergarten, one page at a time: count stars, hearts, gems and flowers, fill ten frames, add two groups, circle the group with more, read unicorn word problems aloud, or trace a short unicorn sentence. Type your child's name and it prints on the page.",
+      "why": "For a child who would rather be drawing rainbows than doing math, a unicorn page changes the mood. Stars, hearts, gems, clouds and flowers are simple shapes that count cleanly in a ten frame, and stories about a little unicorn finding gems or collecting stars give adding and taking away a reason to happen.",
+      "tip": "Let your child color each picture after counting it, one color per number: all the 3s are pink, all the 5s are purple. It slows the counting down and turns checking the answer into part of the fun.",
+      "keywords": [
+        {
+          "kw": "unicorn worksheets",
+          "volume": 90,
+          "sd": 24
+        },
+        {
+          "kw": "unicorn worksheets for kindergarten",
+          "volume": 10,
+          "sd": 7
+        }
+      ],
+      "coloring": {
+        "slug": "unicorn-coloring-pages",
+        "label": "unicorn coloring pages"
+      },
+      "letter": {
+        "l": "u",
+        "word": "unicorn"
+      },
+      "verified_on": "2026-11-29"
+    },
+    {
+      "slug": "jungle",
+      "theme": "jungle",
+      "publish": false,
+      "note": "jungle animal worksheets 50 / SD 23; held until volume shows up"
+    },
+    {
+      "slug": "pets",
+      "theme": "pets",
+      "publish": false,
+      "note": "no measurable worksheet volume yet; pets coloring pages cover the theme"
+    },
+    {
+      "slug": "castle",
+      "theme": "castles",
+      "publish": false,
+      "note": "castle worksheets 40 / SD 22"
+    },
+    {
+      "slug": "sports",
+      "theme": "sports",
+      "publish": false,
+      "note": "sports worksheets preschool 30 / SD 7"
+    }
+  ]
+}
