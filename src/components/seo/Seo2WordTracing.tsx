@@ -77,7 +77,7 @@ export default function Seo2WordTracing(props: { source?: string; preset?: strin
         </div>
         <Segmented legend="Line size" name="word-size" value={size} onChange={setSize} options={[
           { v: 'large', label: 'Large', sub: 'ages 3 to 4' },
-          { v: 'medium', label: 'Medium', sub: 'ages 5 to 6' },
+          { v: 'medium', label: 'Medium', sub: 'age 5' },
           { v: 'small', label: 'Small', sub: 'ages 6+' },
         ]} />
         <Segmented legend="Practice" name="word-practice" value={practice} onChange={setPractice} options={[

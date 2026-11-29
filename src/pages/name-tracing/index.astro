@@ -11,7 +11,7 @@ const description = 'Make free name tracing worksheets with any name. Editable d
 const url = new URL('/name-tracing/', SITE.url).href;
 
 const faqs: { q: string; a: string; html?: string }[] = [
-  { q: 'Where can I make free name tracing worksheets with my child’s name?', a: 'Right on this page. Type the name in the box at the top, pick a letter style, line size and number of rows, and download a PDF for US Letter or A4. It’s free for as many names as you like, one page at a time. You add your email once before the first download, and there’s no password.' },
+  { q: 'Where can I make free name tracing worksheets with my child’s name?', a: 'Right on this page. Type the name in the box at the top, pick a letter style, line size and number of rows, and download a PDF for US Letter or A4. It’s free for up to 7 downloads a day, one page at a time. You add your email once before the first download, and there’s no password.' },
   { q: 'Can I make a cursive name tracing worksheet?', a: 'Yes. The cursive name tracing maker works the same way: type the name and print it in connected cursive on handwriting lines, free. It suits kids who already print their name well.', html: 'Yes. The <a href="/cursive-name-tracing/">cursive name tracing maker</a> works the same way: type the name and print it in connected cursive on handwriting lines, free. It suits kids who already print their name well.' },
   { q: 'Can I make a name coloring page too?', a: 'Yes. The name coloring page maker prints your child’s name in big outline letters to color, free, on the same paper sizes.', html: 'Yes. The <a href="/name-coloring-pages/">name coloring page maker</a> prints your child’s name in big outline letters to color, free, on the same paper sizes.' },
   { q: 'Are these name tracing worksheets really free?', a: 'Yes. Add your email once and every sheet on that device is free to print, up to 7 downloads a day, with no password.' },
@@ -20,11 +20,11 @@ const faqs: { q: string; a: string; html?: string }[] = [
   { q: 'Can I add a last name or a first and last name?', a: 'Yes. Type a first and last name with a space between them, up to 24 characters. Longer names shrink a little so each one still fits on a single row.' },
   { q: 'Are these name tracing sheets free with lines?', a: 'Yes. Every sheet prints on handwriting lines with a solid top line, a dashed middle line and a bottom line, and it costs nothing to download.' },
   { q: 'How do I make name tracing worksheets in Word or Google Docs?', a: 'You don’t need to. Setting up dotted fonts and guide lines in Word or Google Docs takes a while and rarely lines up. The generator here builds the dotted letters and handwriting lines for you and gives you a PDF that prints at full size.' },
-  { q: 'Can I print name tracing worksheets for my whole class?', a: 'Yes. Anyone can make one name at a time for free, for as many names as you need. Members save their kids’ names once and print every child’s sheet in one PDF.', html: 'Yes. Anyone can make one name at a time for free, for as many names as you need. <a href="/membership/">Members</a> save their kids’ names once and print every child’s sheet in one PDF.' },
+  { q: 'Can I print name tracing worksheets for my whole class?', a: 'Yes. Free downloads are up to 7 a day on each device, one name at a time. For a whole class, the 30-day unlimited pass is $4.99 one time, and members save their kids’ names once and print every child’s sheet in one PDF.', html: 'Yes. Free downloads are up to 7 a day on each device, one name at a time. For a whole class, the 30-day unlimited pass is $4.99 one time, and <a href="/membership/">members</a> save their kids’ names once and print every child’s sheet in one PDF.' },
   { q: 'Why are the letters dotted?', a: 'Dotted letters show the shape while leaving the work to your child. Their pencil follows the path, and each row builds the muscle memory needed to write the name without a guide. The green dots mark where each stroke begins.' },
   { q: 'Should my child learn lowercase or capital letters first?', a: 'Most teachers start with a capital first letter followed by lowercase, because that’s how names are written in school. ALL CAPS can be easier for very young kids. If your preschool uses one style, match it at home.' },
   { q: 'Is my child’s name stored anywhere?', a: 'No. The worksheet is built right in your browser, and the name never leaves your device. We don’t save it, send it or see it.' },
-  { q: 'Can I use these name tracing sheets in my classroom?', a: 'Yes. The worksheets are free for personal and classroom use, so print as many copies as your students need.' },
+  { q: 'Can I use these name tracing sheets in my classroom?', a: 'Yes. The worksheets are free for personal and classroom use. Download up to 7 a day for free, then print as many copies of each sheet as your students need.' },
 ];
 
 const schema = [
@@ -80,7 +80,7 @@ const schema = [
       <ol>
         <li><strong>Type the name.</strong> Enter your child's first name, or a full name if they're ready for it.</li>
         <li><strong>Choose a letter style.</strong> Pick Capital first letter (Emma), ALL CAPS (EMMA), or lowercase (emma).</li>
-        <li><strong>Set the line size and rows.</strong> Large lines suit ages 3 to 4, medium fits ages 5 to 6, and small works for kids 6 and up. Then choose trace-only rows, or tracing followed by blank rows for writing on their own.</li>
+        <li><strong>Set the line size and rows.</strong> Large lines suit ages 3 to 4, medium fits age 5, and small works for kids 6 and up. Then choose trace-only rows, or tracing followed by blank rows for writing on their own.</li>
         <li><strong>Download and print.</strong> Save the PDF and print it on regular paper. That's it.</li>
       </ol>
 
@@ -96,7 +96,7 @@ const schema = [
       <p>Pick the line size that matches where your child is now, not their age on paper.</p>
       <ul>
         <li><strong>Large (ages 3 to 4):</strong> Big letters and wide lines for preschoolers who are still building control with a crayon or chunky pencil.</li>
-        <li><strong>Medium (ages 5 to 6):</strong> A good fit for most kindergarten name tracing. Letters are still roomy but closer to the size kids use in class.</li>
+        <li><strong>Medium (age 5):</strong> A good fit for most kindergarten name tracing. Letters are still roomy but closer to the size kids use in class.</li>
         <li><strong>Small (ages 6 and up):</strong> For first graders and older kids who write comfortably and need practice with neatness and spacing.</li>
       </ul>
       <p>Not sure? Start one size larger than you think. Moving down a size later feels like a win. If you're wondering whether your preschooler is ready at all, read <a href="/learn/can-4-year-olds-write-their-name/">can 4 year olds write their name?</a></p>

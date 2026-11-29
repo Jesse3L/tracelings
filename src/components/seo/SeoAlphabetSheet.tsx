@@ -75,7 +75,7 @@ export default function SeoAlphabetSheet(props: { source?: string }) {
         ]} />
         <Segmented legend="Line size" name="abc-size" value={size} onChange={setSize} options={[
           { v: 'large', label: 'Large', sub: 'ages 3 to 4' },
-          { v: 'medium', label: 'Medium', sub: 'ages 5 to 6' },
+          { v: 'medium', label: 'Medium', sub: 'age 5' },
           { v: 'small', label: 'Small', sub: 'ages 6+' },
         ]} />
         <label class="mb-5 flex items-center gap-3 cursor-pointer text-[15px]">

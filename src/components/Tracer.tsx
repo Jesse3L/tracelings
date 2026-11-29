@@ -15,7 +15,7 @@ type Case = 'both' | 'upper' | 'lower';
 
 const SIZES: { v: LineSize; label: string; age: string }[] = [
   { v: 'large', label: 'Large', age: 'ages 3 to 4' },
-  { v: 'medium', label: 'Medium', age: 'ages 5 to 6' },
+  { v: 'medium', label: 'Medium', age: 'age 5' },
   { v: 'small', label: 'Small', age: 'ages 6+' },
 ];
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
