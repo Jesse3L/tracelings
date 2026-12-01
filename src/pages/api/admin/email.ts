@@ -10,6 +10,7 @@ import { allTemplates } from '../../../lib/email/templates';
 import { ensureInboundWebhook } from '../../../lib/server/inbound';
 import { runDigest } from '../../../lib/server/digest';
 import { isDate } from '../../../lib/server/events';
+import { approveWeekly } from '../../../lib/server/weekly';
 
 export const prerender = false;
 
@@ -108,6 +109,17 @@ export const POST: APIRoute = async ({ request }) => {
         return json(200, { templates: Object.entries(allTemplates()).map(([k, t]) => ({ key: k, subject: t.subject, preview: t.preview })) });
       case 'stats':
         return json(200, await stats());
+      case 'weekly-approve': {
+        // Jesse approved a weekly email in chat: same as pressing Send on the approve page (counts toward the 3
+        // approvals, never sends twice), optionally scheduled. Needs { date, id, confirm: "SEND", scheduled_at? }.
+        if (body.confirm !== 'SEND') return json(400, { error: 'confirm_required' });
+        if (!isDate(body.date)) return json(400, { error: 'bad_date' });
+        const id = typeof body.id === 'string' && /^[A-Za-z0-9-]{8,64}$/.test(body.id) ? body.id : '';
+        if (!id) return json(400, { error: 'id_required' });
+        const at = body.scheduled_at;
+        if (at !== undefined && !(typeof at === 'string' && !Number.isNaN(Date.parse(at)) && Date.parse(at) > Date.now())) return json(400, { error: 'bad_scheduled_at' });
+        return json(200, await approveWeekly(body.date, id, at));
+      }
       case 'segments':
         // Which Resend segment Families and Teachers resolve to (names and ids only).
         return json(200, await segmentLookup());
@@ -131,7 +143,7 @@ export const POST: APIRoute = async ({ request }) => {
       case 'inbound-webhook':
         return json(200, await ensureInboundWebhook('https://tracelings.com/api/email/inbound/'));
       default:
-        return json(400, { error: 'unknown_action', actions: ['domain-create', 'domain-status', 'domain-verify', 'setup', 'automations-enable', 'automations-disable', 'import', 'broadcast-create', 'broadcast-cancel', 'broadcast-send', 'test-send', 'templates', 'stats', 'segments', 'segment-repair', 'inbound-webhook', 'welcome-backfill', 'digest'] });
+        return json(400, { error: 'unknown_action', actions: ['domain-create', 'domain-status', 'domain-verify', 'setup', 'automations-enable', 'automations-disable', 'import', 'broadcast-create', 'broadcast-cancel', 'broadcast-send', 'test-send', 'templates', 'stats', 'segments', 'segment-repair', 'weekly-approve', 'inbound-webhook', 'welcome-backfill', 'digest'] });
     }
   } catch (e) {
     if (e instanceof ResendError) return json(e.status >= 400 && e.status < 500 ? e.status : 502, { error: 'resend', code: e.code, status: e.status, message: e.message });

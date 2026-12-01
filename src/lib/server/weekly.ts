@@ -76,10 +76,10 @@ export async function runWeekly(date = chicagoDate()): Promise<WeeklyResult> {
 }
 
 /** Jesse pressed Send on the approve page. */
-export async function approveWeekly(date: string, id: string): Promise<{ sent: boolean; already?: boolean }> {
+export async function approveWeekly(date: string, id: string, scheduledAt?: string): Promise<{ sent: boolean; already?: boolean; scheduled_at?: string | null }> {
   if (await has(`weekly/sent/${date}.json`)) return { sent: false, already: true };
-  await broadcastSend(id);
-  await mark(`weekly/sent/${date}.json`, { id, at: new Date().toISOString(), automatic: false });
+  await broadcastSend(id, scheduledAt);
+  await mark(`weekly/sent/${date}.json`, { id, at: new Date().toISOString(), automatic: false, ...(scheduledAt ? { scheduled_at: scheduledAt } : {}) });
   await mark(`weekly/approved/${date}.json`, { id, at: new Date().toISOString() });
-  return { sent: true };
+  return { sent: true, scheduled_at: scheduledAt ?? null };
 }
