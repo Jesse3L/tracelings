@@ -1,8 +1,8 @@
 // The admin actions behind /api/admin/email: domain, one-time setup (properties, segments, topic, events,
 // templates, welcome automations), broadcasts, test sends and stats. Server only.
 import { rs, listAll, enc, ResendError } from './resend';
-import { segmentIds, _resetEmailCache } from './email';
-import { SEGMENTS, PROPERTIES, TOPIC_NAME, TOPIC_DESCRIPTION, INTERESTS, welcomeEvent, type Interest, type SegmentKey } from '../email/audience';
+import { segmentIds, segmentMembership, tracelingsByProps, prop, repairSegments, _resetEmailCache, type Contact } from './email';
+import { SEGMENTS, findSegment, PROPERTIES, TOPIC_NAME, TOPIC_DESCRIPTION, INTERESTS, welcomeEvent, type Interest, type SegmentKey } from '../email/audience';
 import { allTemplates, FROM, LAUNCH, WELCOME_DAYS, withUnsubscribe, type LaunchKey } from '../email/templates';
 import { SITE } from '../../config';
 
@@ -116,8 +116,9 @@ export async function setup(opts: SetupOptions = {}) {
   }
   segs = await listAll<{ id: string; name: string }>('/segments');
   for (const k of Object.keys(SEGMENTS) as SegmentKey[]) {
-    const hit = segs.find((s) => s.name === SEGMENTS[k]);
-    if (hit) { report.segments[k] = { id: hit.id, status: 'exists' }; continue; }
+    // A renamed segment (see SEGMENT_ALIASES) counts as existing: setup never makes a duplicate next to it.
+    const hit = findSegment(k, segs);
+    if (hit) { report.segments[k] = { id: hit.id, name: hit.name, status: 'exists' }; continue; }
     const r = await rs<{ id: string }>('/segments', { body: { name: SEGMENTS[k] } });
     report.segments[k] = { id: r.id, status: 'created' };
   }
@@ -215,7 +216,7 @@ export async function broadcastCreate(template: LaunchKey, segmentOverride?: Seg
   const segment = segmentOverride ?? def.segment;
   const ids = await segmentIds(true);
   const segment_id = ids[segment];
-  if (!segment_id) throw new ResendError(400, 'setup_needed', `Segment "${SEGMENTS[segment]}" not found. Run setup first.`);
+  if (!segment_id) throw new ResendError(400, 'setup_needed', `Segment "${SEGMENTS[segment]}" (or a renamed alias) not found. Run setup first.`);
   const tid = await topicId();
   const c = def.build();
   const content = {
@@ -241,7 +242,7 @@ export async function broadcastCreate(template: LaunchKey, segmentOverride?: Seg
 export async function broadcastCreateFrom(c: { subject: string; preview: string; html: string; text: string }, name: string, segment: SegmentKey) {
   const ids = await segmentIds(true);
   const segment_id = ids[segment];
-  if (!segment_id) throw new ResendError(400, 'setup_needed', `Segment "${SEGMENTS[segment]}" not found. Run setup first.`);
+  if (!segment_id) throw new ResendError(400, 'setup_needed', `Segment "${SEGMENTS[segment]}" (or a renamed alias) not found. Run setup first.`);
   const tid = await topicId();
   const content = { name, segment_id, from: FROM, reply_to: [REPLY_TO], subject: c.subject, preview_text: c.preview, html: c.html, text: c.text, ...(tid ? { topic_id: tid } : {}) };
   const same = (await listAll<{ id: string; name: string; status: string }>('/broadcasts', 300)).filter((b) => b.name === name);
@@ -281,15 +282,27 @@ export async function testSend(templateKey: string, to: string) {
 }
 
 // ---------- stats ----------
-async function countMembers(): Promise<number | null> {
+/** Paying members among Tracelings contacts only (the account is shared with other sites). */
+async function countMembers(inSegment: Map<string, unknown>): Promise<number | null> {
   try {
-    const all = await listAll<{ properties?: Record<string, unknown> }>('/contacts', 5000);
-    return all.filter((c) => String(c.properties?.member ?? '') === 'true').length;
+    const all = await listAll<Contact>('/contacts', 20_000);
+    return all.filter((c) => (inSegment.has(c.id) || tracelingsByProps(c)) && prop(c, 'member') === 'true').length;
   } catch { return null; }
 }
 
-export async function stats() {
+/** Which Resend segment each Tracelings segment resolves to (names and ids only). */
+export async function segmentLookup() {
+  const all = await listAll<{ id: string; name: string }>('/segments');
   const ids = await segmentIds(true);
+  const resolved = Object.fromEntries((Object.keys(SEGMENTS) as SegmentKey[]).map((k) => [k, ids[k] ? { id: ids[k], name: all.find((s) => s.id === ids[k])?.name ?? null } : null]));
+  return { resolved, ok: (Object.keys(SEGMENTS) as SegmentKey[]).every((k) => Boolean(ids[k])) };
+}
+
+export { repairSegments };
+
+export async function stats() {
+  const { ids, inSegment } = await segmentMembership();
+  const listIds = new Set(Object.values(ids).filter(Boolean) as string[]);
   const segments: Record<string, { contacts: number; subscribed: number; unsubscribed: number } | null> = {};
   for (const k of Object.keys(SEGMENTS) as SegmentKey[]) {
     const id = ids[k];
@@ -298,7 +311,8 @@ export async function stats() {
     const unsub = list.filter((c) => c.unsubscribed).length;
     segments[k] = { contacts: list.length, subscribed: list.length - unsub, unsubscribed: unsub };
   }
-  const broadcasts = (await listAll<any>('/broadcasts', 300))
+  // Only broadcasts sent to a Tracelings segment (the account also holds other sites' broadcasts).
+  const broadcasts = (await listAll<any>('/broadcasts', 300)).filter((b) => listIds.has(b.segment_id))
     .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 6);
   const recent = [];
   for (const b of broadcasts) {
@@ -314,5 +328,5 @@ export async function stats() {
   const automations = Object.fromEntries(WELCOME_VARIANTS.map((v) => [v, autos.find((a) => a.name === automationName(v))?.status ?? 'missing']));
   // Every segment on the Resend account (names only), so the plan's segment limit is easy to sort out.
   const all_segments = (await listAll<{ name: string }>('/segments')).map((x) => x.name);
-  return { segments, members: await countMembers(), broadcasts: recent, automations, all_segments };
+  return { segments, segment_ids: ids, members: await countMembers(inSegment), broadcasts: recent, automations, all_segments };
 }

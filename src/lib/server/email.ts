@@ -2,18 +2,18 @@
 // for the site: callers on the download path and the member path never wait on Resend for long and never fail
 // because of it. Logs never include an email address.
 import { rs, listAll, resendConfigured, isNotFound, ResendError, enc } from './resend';
-import { SEGMENTS, type SegmentKey, segmentsFor, interestFor, isTeacher, welcomeEvent, today } from '../email/audience';
+import { SEGMENTS, INTERESTS, type SegmentKey, findSegment, segmentsFor, interestFor, isTeacher, welcomeEvent, today } from '../email/audience';
 
 export { resendConfigured };
 
-// ---------- segment ids (looked up by name, cached per instance) ----------
+// ---------- segment ids (looked up by name or alias, see SEGMENT_ALIASES; cached per instance) ----------
 let segCache: { at: number; ids: Partial<Record<SegmentKey, string>> } | null = null;
 export async function segmentIds(fresh = false): Promise<Partial<Record<SegmentKey, string>>> {
   if (!fresh && segCache && Date.now() - segCache.at < 10 * 60_000) return segCache.ids;
   const list = await listAll<{ id: string; name: string }>('/segments');
   const ids: Partial<Record<SegmentKey, string>> = {};
   for (const k of Object.keys(SEGMENTS) as SegmentKey[]) {
-    const hit = list.find((s) => s.name === SEGMENTS[k]);
+    const hit = findSegment(k, list);
     if (hit) ids[k] = hit.id;
   }
   segCache = { at: Date.now(), ids };
@@ -191,6 +191,72 @@ export async function welcomeBackfill(since: string, dryRun: boolean): Promise<B
       out.started++;
     } catch { out.failed++; }
     await new Promise((r) => setTimeout(r, 150));
+  }
+  return out;
+}
+
+// ---------- which contacts are Tracelings' (the Resend account is shared with other sites) ----------
+/**
+ * A Tracelings contact is one in a Tracelings segment, or one whose own properties were written by Tracelings:
+ * audience family or teacher, a real source, a YYYY-MM-DD signup_date and a known interest. The property test is
+ * strict on purpose: the properties are account-wide with fallbacks (audience falls back to "family"), so a contact
+ * from another site must never pass on fallback values alone. Members taken out of Families pass by properties.
+ */
+export function tracelingsByProps(c: Contact | null): 'family' | 'teacher' | null {
+  const audience = prop(c, 'audience');
+  const source = prop(c, 'source') ?? '';
+  const date = prop(c, 'signup_date') ?? '';
+  const interest = prop(c, 'interest') ?? '';
+  if (audience !== 'family' && audience !== 'teacher') return null;
+  if (!source || source === 'unknown' || !/^[a-z0-9-]{2,60}$/.test(source)) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  if (!(INTERESTS as readonly string[]).includes(interest)) return null;
+  return audience;
+}
+
+export interface ListMembership { ids: Partial<Record<SegmentKey, string>>; inSegment: Map<string, SegmentKey[]> }
+/** Contact ids in each Tracelings segment. */
+export async function segmentMembership(max = 20_000): Promise<ListMembership> {
+  const ids = await segmentIds(true);
+  const inSegment = new Map<string, SegmentKey[]>();
+  for (const k of Object.keys(SEGMENTS) as SegmentKey[]) {
+    if (!ids[k]) continue;
+    for (const c of await listAll<{ id: string }>(`/segments/${enc(ids[k]!)}/contacts`, max)) inSegment.set(c.id, [...(inSegment.get(c.id) ?? []), k]);
+  }
+  return { ids, inSegment };
+}
+
+export interface RepairResult {
+  dry_run: boolean; checked: number; tracelings_outside_segments: number;
+  to_families: number; to_teachers: number; added: number;
+  skipped_unsubscribed: number; skipped_member: number; failed: number;
+}
+/**
+ * Puts Tracelings contacts that are in no Tracelings segment back in the right one (family to Families, teacher to
+ * Teachers). Skips unsubscribed contacts and family members (members stay out of Families, see markMember).
+ * Dry run unless `apply`. Returns counts only, never addresses.
+ */
+export async function repairSegments(apply: boolean, pauseMs = 150): Promise<RepairResult> {
+  const { ids, inSegment } = await segmentMembership();
+  if (!ids.prospects || !ids.teachers) throw new ResendError(400, 'setup_needed', 'Tracelings segments not found.');
+  const all = await listAll<Contact>('/contacts', 20_000);
+  const out: RepairResult = { dry_run: !apply, checked: all.length, tracelings_outside_segments: 0, to_families: 0, to_teachers: 0, added: 0, skipped_unsubscribed: 0, skipped_member: 0, failed: 0 };
+  for (const listed of all) {
+    if (inSegment.has(listed.id)) continue;
+    const c = listed.properties ? listed : ((await rs<Contact>(`/contacts/${enc(listed.id)}`).catch(() => null)) ?? listed);
+    const kind = tracelingsByProps(c);
+    if (!kind) continue;
+    out.tracelings_outside_segments++;
+    if (c.unsubscribed) { out.skipped_unsubscribed++; continue; }
+    if (kind === 'family' && prop(c, 'member') === 'true') { out.skipped_member++; continue; }
+    const key: SegmentKey = kind === 'teacher' ? 'teachers' : 'prospects';
+    if (key === 'teachers') out.to_teachers++; else out.to_families++;
+    if (!apply) continue;
+    try {
+      await rs(`/contacts/${enc(c.id)}/segments/${enc(ids[key]!)}`, { method: 'POST' });
+      out.added++;
+    } catch { out.failed++; }
+    if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs));
   }
   return out;
 }
