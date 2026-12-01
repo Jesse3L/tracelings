@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ url }) => {
   const ok = check(url);
   if (!ok) return page('This link did not work', '<p>The approve link is missing a part or has expired. Reply to the preview email instead.</p>');
   const c = weeklyContent(ok.d);
-  return page(`Send the weekly email for ${ok.d}?`, `<p><b>${esc(c?.subject ?? '')}</b></p><p>This sends it now to every family on the Tracelings list (not teachers, not members).</p><form method="post"><input type="hidden" name="d" value="${ok.d}"><input type="hidden" name="id" value="${esc(ok.id)}"><input type="hidden" name="s" value="${esc(ok.s)}"><button style="background:#f2c14e;border:0;border-radius:8px;padding:12px 22px;font-size:17px;font-weight:bold;cursor:pointer">Send it</button></form>`);
+  return page(`Send the weekly email for ${ok.d}?`, `<p><b>${esc(c?.subject ?? '')}</b></p><p>This sends it now to everyone on the Tracelings list, families and teachers (not paying members).</p><form method="post"><input type="hidden" name="d" value="${ok.d}"><input type="hidden" name="id" value="${esc(ok.id)}"><input type="hidden" name="s" value="${esc(ok.s)}"><button style="background:#f2c14e;border:0;border-radius:8px;padding:12px 22px;font-size:17px;font-weight:bold;cursor:pointer">Send it</button></form>`);
 };
 
 export const POST: APIRoute = async ({ request, url }) => {

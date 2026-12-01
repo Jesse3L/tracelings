@@ -37,7 +37,7 @@ export function isHomeschool(source: string, role?: string): boolean {
 /** Segment names, created by the admin `setup` action. Resend segments are plain lists, so code adds contacts. */
 export const SEGMENTS = {
   teachers: 'teachers',
-  /** Families who are not members yet: everyone minus teachers minus members. Launch emails go here. */
+  /** The main list: everyone who signed up (families and teachers), minus paying members. Every broadcast goes here. */
   prospects: 'prospects',
 } as const;
 export type SegmentKey = keyof typeof SEGMENTS;
@@ -49,7 +49,7 @@ export type SegmentKey = keyof typeof SEGMENTS;
  * in each list is the one `setup` creates when none exists.
  */
 export const SEGMENT_ALIASES: Record<SegmentKey, readonly string[]> = {
-  prospects: ['prospects', 'Tracelings – Families', 'Tracelings - Families'],
+  prospects: ['prospects', 'Tracelings – Everyone', 'Tracelings - Everyone', 'Tracelings – Families', 'Tracelings - Families'],
   teachers: ['teachers', 'Tracelings – Teachers', 'Tracelings - Teachers'],
 };
 const norm = (s: string) => s.trim().toLowerCase();
@@ -68,8 +68,10 @@ export function findSegment<T extends { name: string }>(key: SegmentKey, list: T
 export function segmentsFor(email: string, source: string, role?: string): SegmentKey[] {
   // The free Resend plan allows 3 segments and Resend's own 'General' takes one, so we use prospects and teachers; members are marked with the member property. Interest lives in the contact properties.
   const out: SegmentKey[] = [];
-  const teacher = isTeacher(email, source, role);
-  if (teacher) out.push('teachers'); else out.push('prospects');
+  // Since Dec 2026 everyone gets the same emails: every sign-up joins the main list (prospects, "Tracelings – Everyone").
+  // Teachers are also tagged in the teachers segment so they can be counted or reached on their own later.
+  out.push('prospects');
+  if (isTeacher(email, source, role)) out.push('teachers');
   return out;
 }
 

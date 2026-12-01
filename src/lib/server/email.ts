@@ -228,32 +228,45 @@ export async function segmentMembership(max = 20_000): Promise<ListMembership> {
 
 export interface RepairResult {
   dry_run: boolean; checked: number; tracelings_outside_segments: number;
-  to_families: number; to_teachers: number; added: number;
+  to_families: number; to_teachers: number; teachers_to_everyone: number; added: number;
   skipped_unsubscribed: number; skipped_member: number; failed: number;
 }
 /**
- * Puts Tracelings contacts that are in no Tracelings segment back in the right one (family to Families, teacher to
- * Teachers). Skips unsubscribed contacts and family members (members stay out of Families, see markMember).
+ * Puts Tracelings contacts that are in no Tracelings segment on the main list (teachers also get the Teachers tag), and
+ * adds teachers who are only on the Teachers list to the main list. Skips unsubscribed contacts and paying members
+ * (members stay off the main list, see markMember).
  * Dry run unless `apply`. Returns counts only, never addresses.
  */
 export async function repairSegments(apply: boolean, pauseMs = 150): Promise<RepairResult> {
   const { ids, inSegment } = await segmentMembership();
   if (!ids.prospects || !ids.teachers) throw new ResendError(400, 'setup_needed', 'Tracelings segments not found.');
   const all = await listAll<Contact>('/contacts', 20_000);
-  const out: RepairResult = { dry_run: !apply, checked: all.length, tracelings_outside_segments: 0, to_families: 0, to_teachers: 0, added: 0, skipped_unsubscribed: 0, skipped_member: 0, failed: 0 };
+  const out: RepairResult = { dry_run: !apply, checked: all.length, tracelings_outside_segments: 0, to_families: 0, to_teachers: 0, teachers_to_everyone: 0, added: 0, skipped_unsubscribed: 0, skipped_member: 0, failed: 0 };
   for (const listed of all) {
-    if (inSegment.has(listed.id)) continue;
+    const segs = inSegment.get(listed.id);
+    if (segs && !segs.includes('prospects')) {
+      // A teacher on the Teachers list only: since Dec 2026 everyone gets the same emails, so add them to the main list.
+      if (listed.unsubscribed) { out.skipped_unsubscribed++; continue; }
+      const full = listed.properties ? listed : ((await rs<Contact>(`/contacts/${enc(listed.id)}`).catch(() => null)) ?? listed);
+      if (prop(full, 'member') === 'true') { out.skipped_member++; continue; }
+      out.teachers_to_everyone++;
+      if (!apply) continue;
+      try { await rs(`/contacts/${enc(listed.id)}/segments/${enc(ids.prospects)}`, { method: 'POST' }); out.added++; } catch { out.failed++; }
+      if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs));
+      continue;
+    }
+    if (segs) continue;
     const c = listed.properties ? listed : ((await rs<Contact>(`/contacts/${enc(listed.id)}`).catch(() => null)) ?? listed);
     const kind = tracelingsByProps(c);
     if (!kind) continue;
     out.tracelings_outside_segments++;
     if (c.unsubscribed) { out.skipped_unsubscribed++; continue; }
-    if (kind === 'family' && prop(c, 'member') === 'true') { out.skipped_member++; continue; }
-    const key: SegmentKey = kind === 'teacher' ? 'teachers' : 'prospects';
-    if (key === 'teachers') out.to_teachers++; else out.to_families++;
+    if (prop(c, 'member') === 'true') { out.skipped_member++; continue; }
+    const keys: SegmentKey[] = kind === 'teacher' ? ['prospects', 'teachers'] : ['prospects'];
+    if (kind === 'teacher') out.to_teachers++; else out.to_families++;
     if (!apply) continue;
     try {
-      await rs(`/contacts/${enc(c.id)}/segments/${enc(ids[key]!)}`, { method: 'POST' });
+      for (const key of keys) await rs(`/contacts/${enc(c.id)}/segments/${enc(ids[key]!)}`, { method: 'POST' });
       out.added++;
     } catch { out.failed++; }
     if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs));

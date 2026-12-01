@@ -29,7 +29,7 @@ ok(isTeacher('x@gmail.com', 'waitlist', 'classroom'), 'classroom role is teacher
 ok(isTeacher('x@gmail.com', 'class-pack'), 'class-pack is teacher');
 eq(segmentsFor('x@gmail.com', 'homeschool-prek'), ['prospects'], 'homeschool segments');
 eq(segmentsFor('x@gmail.com', 'program-week1'), ['prospects'], 'program segments');
-eq(segmentsFor('x@austinisd.org', 'name-tracing'), ['teachers'], 'teacher segments');
+eq(segmentsFor('x@austinisd.org', 'name-tracing'), ['prospects', 'teachers'], 'teacher segments');
 eq(segmentsFor('x@gmail.com', 'coloring-pages'), ['prospects'], 'family segments');
 
 // ---------- templates ----------
