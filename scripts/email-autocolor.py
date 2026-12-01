@@ -2,6 +2,7 @@
 # Usage: python3 scripts/email-autocolor.py <line-art.png> <out.png> [seed] [background hex]
 # Then shrink to 300px JPEG for the weekly strip (public/email/thumbs/<page>.jpg). Skip pages with people:
 # random colors land on faces and skin. Needs numpy, scipy and Pillow (pip install scipy).
+import sys, random
 import numpy as np
 from PIL import Image
 from scipy import ndimage
