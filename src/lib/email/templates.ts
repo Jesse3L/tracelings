@@ -516,8 +516,8 @@ export function launchC(): EmailContent {
 }
 
 // ---------- Christmas storybook broadcasts (Nov 2026) ----------
-// (a) Thanksgiving week: introduce the $5 personalized Christmas book. (b) about 9 days later: reminder with the
-// other themes and a print-by date. Families only. Drafts until Jesse approves; sent with broadcast-send.
+// (a) introduce the $5 personalized Christmas book (planned for Thanksgiving week, sent in early December after the
+// Nov 2026 segment rename held it up). (b) about 9 days later and before Dec 22: reminder with the other themes. Families only. Drafts until Jesse approves; sent with broadcast-send.
 
 export function xmasBookA(): EmailContent {
   const blocks: Block[] = [
@@ -544,7 +544,7 @@ export function xmasBookA(): EmailContent {
 export function xmasBookB(): EmailContent {
   const blocks: Block[] = [
     { p: 'Hi there,' },
-    { p: 'A quick reminder before December gets busy: you can still make a **Christmas storybook starring your child** for $5. It downloads straight away, so there is no shipping to wait on.' },
+    { p: 'A quick reminder with Christmas coming up: you can still make a **Christmas storybook starring your child** for $5. It downloads straight away, so there is no shipping to wait on.' },
     { p: 'It makes a sweet Christmas Eve read-aloud or stocking stuffer, and the pictures are line art to color in afterward.' },
     { button: { label: 'Make the Christmas book', path: '/personalized-christmas-book/' } },
     { h: 'Not into Christmas stories?' },

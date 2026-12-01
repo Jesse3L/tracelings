@@ -42,6 +42,29 @@ export const SEGMENTS = {
 } as const;
 export type SegmentKey = keyof typeof SEGMENTS;
 
+/**
+ * Every name a Tracelings segment may have in Resend. The account is shared with other sites, and on Nov 2026 the
+ * segments were renamed in the dashboard ("prospects" became "Tracelings – Families", "teachers" became
+ * "Tracelings – Teachers"), which broke exact-name lookups. Matching is case-insensitive and trimmed; the first name
+ * in each list is the one `setup` creates when none exists.
+ */
+export const SEGMENT_ALIASES: Record<SegmentKey, readonly string[]> = {
+  prospects: ['prospects', 'Tracelings – Families', 'Tracelings - Families'],
+  teachers: ['teachers', 'Tracelings – Teachers', 'Tracelings - Teachers'],
+};
+const norm = (s: string) => s.trim().toLowerCase();
+/** True when a Resend segment name is one of the names for this Tracelings segment. */
+export function segmentMatches(key: SegmentKey, name: unknown): boolean {
+  if (typeof name !== 'string') return false;
+  const n = norm(name);
+  return SEGMENT_ALIASES[key].some((a) => norm(a) === n);
+}
+/** Picks this segment from a Resend segment list. An exact current name wins over the old one if both exist. */
+export function findSegment<T extends { name: string }>(key: SegmentKey, list: T[]): T | undefined {
+  const hits = list.filter((s) => segmentMatches(key, s.name));
+  return hits.find((s) => norm(s.name) !== norm(SEGMENTS[key])) ?? hits[0];
+}
+
 export function segmentsFor(email: string, source: string, role?: string): SegmentKey[] {
   // The free Resend plan allows 3 segments and Resend's own 'General' takes one, so we use prospects and teachers; members are marked with the member property. Interest lives in the contact properties.
   const out: SegmentKey[] = [];
