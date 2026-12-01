@@ -22,6 +22,8 @@ export default function AccountPanel() {
   const [busy, setBusy] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [forgetNames, setForgetNames] = useState(true);
+  const [linkSent, setLinkSent] = useState(false);
+  const [payUrl, setPayUrl] = useState<string | null>(null);
 
   async function refresh() {
     const s = await fetchMember(true);
@@ -30,8 +32,26 @@ export default function AccountPanel() {
   }
 
   useEffect(() => {
-    const isWelcome = new URLSearchParams(location.search).has('welcome');
+    const params = new URLSearchParams(location.search);
+    const isWelcome = params.has('welcome');
     setWelcome(isWelcome);
+    const token = params.get('signin');
+    if (token) {
+      // Emailed sign-in link: take the token out of the address bar, then spend it.
+      params.delete('signin');
+      try { history.replaceState(null, '', location.pathname + (params.toString() ? `?${params}` : '') + location.hash); } catch { /* ignore */ }
+      setBusy(true);
+      post('/api/member/link/', { token }).then(async (r) => {
+        setBusy(false);
+        if (r.ok) { await refresh(); setMsg({ kind: 'ok', text: 'You’re signed in. Welcome back!' }); return; }
+        setMsg({ kind: 'error', text: r.error === 'expired' || r.error === 'used'
+          ? 'That sign-in link has expired or was already used. Enter your email below and we’ll send a fresh one.'
+          : r.error === 'not_found' ? 'We couldn’t find an active membership for that email.'
+          : 'That sign-in link didn’t work. Enter your email below and we’ll send a fresh one.' });
+        await refresh();
+      });
+      return;
+    }
     let saved = '';
     try { saved = localStorage.getItem('tl-checkout-email') ?? ''; } catch { /* storage unavailable */ }
     if (saved) setEmail(saved);
@@ -50,7 +70,7 @@ export default function AccountPanel() {
     if (r.error === 'need_last4') setAskLast4(true);
   }
 
-  async function post(url: string, body: unknown): Promise<{ ok: boolean; error?: string; checkout?: string; cancelsOn?: string | null }> {
+  async function post(url: string, body: unknown): Promise<{ ok: boolean; error?: string; checkout?: string; cancelsOn?: string | null; payUrl?: string | null }> {
     try {
       const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const data = await r.json().catch(() => ({}));
@@ -64,7 +84,25 @@ export default function AccountPanel() {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    const r = await post('/api/member/signin/', { email, last4: askLast4 ? last4 : undefined });
+    if (!askLast4) {
+      // Default: email a one-time sign-in link.
+      const l = await post('/api/member/email-link/', { email });
+      setBusy(false);
+      if (l.ok) { setLinkSent(true); return; }
+      if (l.error === 'past_due') {
+        setMsg({ kind: 'error', text: 'Your membership is paused because the last renewal payment didn’t go through. Pay it and everything switches right back on.' });
+        if (l.payUrl) setPayUrl(l.payUrl);
+        return;
+      }
+      const lt: Record<string, string> = {
+        invalid_email: 'That email doesn’t look quite right.',
+        not_found: 'We couldn’t find an active membership for that email. Use the email you entered at checkout.',
+        too_many_attempts: 'We just sent a few links. Please check your inbox (and spam), or wait 15 minutes and try again.',
+      };
+      setMsg({ kind: 'error', text: lt[l.error ?? ''] ?? 'We couldn’t send the email just now. Try again, or sign in with your card digits below.' });
+      return;
+    }
+    const r = await post('/api/member/signin/', { email, last4 });
     setBusy(false);
     if (r.ok) { await refresh(); return; }
     const text: Record<string, string> = {
@@ -110,6 +148,18 @@ export default function AccountPanel() {
 
   if (!m) return <div class="rounded-xl border border-hairline bg-white p-6 text-muted">Loading your account…</div>;
 
+  const pastDueBanner = m.pastDue ? (
+    <div class="rounded-xl border border-[#f0b8b8] bg-[#fff4f4] p-5" role="alert">
+      <p class="font-bold text-lg text-ink">{m.pastDue.locked ? 'Your membership is paused' : 'Your last payment didn’t go through'}</p>
+      <p class="mt-1 text-muted">{m.pastDue.locked
+        ? 'Your latest renewal is still unpaid, so member access is paused. Pay it and everything switches right back on, with your kids’ plans just where you left them.'
+        : `Your card was declined for this renewal. Everything stays on until ${fmt(m.pastDue.lockOn)}, so there’s time to fix it.`}</p>
+      {m.pastDue.payUrl
+        ? <a href={m.pastDue.payUrl} target="_blank" rel="noopener" class="btn-pencil mt-3 inline-block px-5 py-3 text-lg">Pay securely with Square</a>
+        : <p class="mt-2 text-muted">Email <a href="mailto:hello@tracelings.com" class={linkCls}>hello@tracelings.com</a> and we’ll send a payment link.</p>}
+    </div>
+  ) : null;
+
   const clubCard = m.club ? (
     <div class="rounded-xl border border-hairline bg-white p-6 text-[15px]">
       <h2 class="text-xl font-bold">Storybook Club</h2>
@@ -154,13 +204,14 @@ export default function AccountPanel() {
             <p class="mt-1 text-muted">Member printing is on in this browser. Pick a child below and print this week’s pack, or add a child with the placement check.</p>
           </div>
         )}
+        {pastDueBanner}
         <ProgramDashboard />
         <div class="rounded-xl border border-hairline bg-white p-6">
           <h2 class="text-xl font-bold">Your membership</h2>
           <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-[15px]">
             <dt class="text-muted">Plan</dt><dd class="text-ink font-bold">{legacy ? 'Tracelings at Home, Personalized' : m.planLabel}</dd>
             <dt class="text-muted">Email</dt><dd class="text-ink">{m.email}</dd>
-            {m.paidThrough && !m.cancelsOn && <><dt class="text-muted">Renews</dt><dd class="text-ink">{fmt(m.paidThrough)}</dd></>}
+            {m.paidThrough && !m.cancelsOn && !m.pastDue && <><dt class="text-muted">Renews</dt><dd class="text-ink">{fmt(m.paidThrough)}</dd></>}
             {m.cancelsOn && <><dt class="text-muted">Ends</dt><dd class="text-ink">{fmt(m.cancelsOn)} (canceled, no further charges)</dd></>}
             <dt class="text-muted">Kids in the program</dt><dd class="text-ink">Up to {m.maxChildren ?? 4}</dd>
           </dl>
@@ -232,9 +283,10 @@ export default function AccountPanel() {
       ) : welcome ? (
         <p class="mb-4 text-ink">Thanks for joining! Sign in once below to switch on member printing in this browser.</p>
       ) : null}
-      {m.lapsed && <p class="mb-4 text-[14px] text-[#b4232c]">Your membership has ended. <a href="/membership/" class={linkCls}>Rejoin anytime</a>.</p>}
+      {m.pastDue?.locked ? <div class="mb-4">{pastDueBanner}</div>
+        : m.lapsed && <p class="mb-4 text-[14px] text-[#b4232c]">Your membership has ended. <a href="/membership/" class={linkCls}>Rejoin anytime</a>.</p>}
       <h2 class="text-xl font-bold">Member sign in</h2>
-      <p class="mt-1 text-[15px] text-muted">No password. We look up your membership by email.</p>
+      <p class="mt-1 text-[15px] text-muted">No password. {askLast4 ? 'Enter your email and the last 4 digits of the card you paid with.' : 'We’ll email you a one-time sign-in link.'}</p>
       <label class="block mt-4">
         <span class="block text-[15px] font-bold mb-2">Email you used at checkout</span>
         <input id="signin-email" type="email" required autoComplete="email" value={email}
@@ -250,7 +302,20 @@ export default function AccountPanel() {
         </label>
       )}
       {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-[#b4232c]' : 'text-[#1f7a50]'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
-      <button type="submit" disabled={busy} class="btn-pencil mt-5 w-full px-5 py-3.5 text-lg disabled:opacity-60">{busy ? 'Checking…' : 'Sign in'}</button>
+      {payUrl && <a href={payUrl} target="_blank" rel="noopener" class="btn-pencil mt-3 inline-block px-5 py-3 text-lg">Pay securely with Square</a>}
+      {linkSent && !askLast4 ? (
+        <div class="mt-4 rounded-lg bg-[#eef8f2] p-4" role="status">
+          <p class="font-bold text-ink">Check your email! 📬</p>
+          <p class="mt-1 text-[15px] text-muted">We sent a sign-in link to {email}. Tap it on this device within 30 minutes. Not there? Check spam, or <button type="button" class={linkCls} onClick={() => setLinkSent(false)}>send another</button>.</p>
+        </div>
+      ) : (
+        <button type="submit" disabled={busy} class="btn-pencil mt-5 w-full px-5 py-3.5 text-lg disabled:opacity-60">{busy ? (askLast4 ? 'Checking…' : 'Sending…') : askLast4 ? 'Sign in' : 'Email me a sign-in link'}</button>
+      )}
+      <p class="mt-3 text-[13px] text-muted">
+        <button type="button" class={linkCls} onClick={() => { setAskLast4(!askLast4); setMsg(null); setLinkSent(false); }}>
+          {askLast4 ? 'Email me a sign-in link instead' : 'Sign in with your card’s last 4 digits instead'}
+        </button>
+      </p>
       <p class="mt-3 text-[13px] text-muted">Not a member yet? <a href="/program/" class={linkCls}>Try week 1 free</a> or <a href="/membership/" class={linkCls}>see the program</a></p>
     </form>
   );

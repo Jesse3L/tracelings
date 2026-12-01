@@ -1,8 +1,8 @@
 // Signed session cookie for members. No database: the cookie holds the Square customer ids, and membership is re-checked with Square.
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { AstroCookies } from 'astro';
 
-const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
+const env = (k: string): string | undefined => ((import.meta.env ?? {}) as Record<string, string | undefined>)[k] ?? process.env[k];
 const COOKIE = 'tl_member';
 const MAX_AGE = 60 * 60 * 24 * 60; // 60 days
 
@@ -66,6 +66,31 @@ export function readPending(cookies: AstroCookies, email: string): Pending | nul
 }
 export function clearPending(cookies: AstroCookies) {
   cookies.delete(PENDING, { path: '/' });
+}
+
+// Emailed sign-in links. The token is signed with SESSION_SECRET under its own "link:" prefix (so it can never pass
+// as a session cookie), lasts LINK_MINUTES, and carries a random nonce that /api/member/link spends once.
+export const LINK_MINUTES = 30;
+export interface LinkToken { email: string; nonce: string; exp: number }
+const linkSign = (data: string) => sign(`link:${data}`);
+export function makeLinkToken(email: string): string {
+  const body = b64(JSON.stringify({ email, nonce: randomBytes(12).toString('hex'), exp: Math.floor(Date.now() / 1000) + LINK_MINUTES * 60 } satisfies LinkToken));
+  return `${body}.${linkSign(body)}`;
+}
+/** The valid, unexpired link token, or null. 'expired' when the signature is good but the time is up. */
+export function readLinkToken(raw: unknown): LinkToken | 'expired' | null {
+  if (typeof raw !== 'string' || raw.length > 600) return null;
+  const [body, sig] = raw.split('.');
+  if (!body || !sig) return null;
+  try {
+    const good = Buffer.from(linkSign(body)), given = Buffer.from(sig);
+    if (good.length !== given.length || !timingSafeEqual(good, given)) return null;
+    const t = JSON.parse(Buffer.from(body, 'base64url').toString()) as LinkToken;
+    if (typeof t.email !== 'string' || typeof t.nonce !== 'string' || !/^[a-f0-9]{24}$/.test(t.nonce)) return null;
+    return t.exp > Date.now() / 1000 ? t : 'expired';
+  } catch {
+    return null;
+  }
 }
 
 export function clearSession(cookies: AstroCookies) {

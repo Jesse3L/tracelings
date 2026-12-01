@@ -13,6 +13,8 @@ export interface MemberState {
   paidThrough?: string | null;
   cancelsOn?: string | null;
   lapsed?: boolean;
+  /** The latest renewal charge didn't go through. Access stays on until lockOn; payUrl is Square's invoice page. */
+  pastDue?: { payUrl: string | null; lockOn: string; locked: boolean } | null;
   /** Storybook Club subscription, separate from the program. */
   club?: { status: string; paidThrough: string | null; cancelsOn: string | null } | null;
 }
