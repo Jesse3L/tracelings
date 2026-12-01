@@ -150,6 +150,182 @@ ${body}
   return { subject: e.subject, preview: e.preview, html, text };
 }
 
+// ---------- playful layout (weekly and holiday emails, from Dec 2026) ----------
+// A brighter look for the emails that sell: a picture banner, colored panels, picture cards in a grid and a sticky
+// note tip. Same rules as render(): table layout for mail apps, every picture has alt text, every link is UTM-tagged,
+// a full plain-text version, the unsubscribe link and the mailing address. Headings use Fredoka where the mail app
+// loads web fonts (Apple Mail, iOS) and fall back to Trebuchet MS / Arial elsewhere.
+
+export type Tint = 'sky' | 'mint' | 'peach' | 'butter' | 'lilac' | 'rose';
+const TINT: Record<Tint, { bg: string; edge: string; ink: string }> = {
+  sky: { bg: '#e3f1ff', edge: '#b9dafc', ink: '#1f3a8a' },
+  mint: { bg: '#dff7ef', edge: '#a9e6d2', ink: '#14604a' },
+  peach: { bg: '#ffe9df', edge: '#ffc7b0', ink: '#9a3412' },
+  butter: { bg: '#fff4d6', edge: '#f2d78a', ink: '#7a5a00' },
+  lilac: { bg: '#efe7ff', edge: '#d3c2fb', ink: '#5b21b6' },
+  rose: { bg: '#ffe4ef', edge: '#f9bcd4', ink: '#9d174d' },
+};
+const TINT_ORDER: Tint[] = ['sky', 'peach', 'mint', 'lilac', 'butter', 'rose'];
+const PLAY = { page: '#fdf7ec', navy: '#1f3a8a', ink: '#1e2a44', body: '#2c3954', muted: '#5f6b82', pencil: '#f2c14e', pencilDark: '#d9a52f' };
+const HEAD = "'Fredoka', 'Trebuchet MS', 'Segoe UI', Arial, sans-serif";
+const CONFETTI = ['#e23b3b', '#f28c28', '#f7d23e', '#8fd14f', '#5bc0eb', '#8a55d6', '#ef7fb0'];
+
+export type PlaySection =
+  | { kind: 'hero'; kicker: string; title: string; image?: { src: string; alt: string } }
+  | { kind: 'text'; paras: string[] }
+  | { kind: 'cards'; title: string; items: { title: string; path: string; blurb: string; image?: string; alt?: string; cta?: string }[] }
+  | { kind: 'spotlight'; tint: Tint; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string; width: number }; button: { label: string; path: string }; small?: string }
+  | { kind: 'offer'; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string }; button: { label: string; path: string }; small?: string }
+  | { kind: 'tip'; title: string; body: string }
+  | { kind: 'note'; body: string }
+  | { kind: 'sign' };
+interface PlayEmail { subject: string; preview: string; sections: PlaySection[]; medium: string; campaign: string; why: string }
+
+function playButton(label: string, path: string, e: PlayEmail, color = PLAY.pencil, edge = PLAY.pencilDark, ink = PLAY.ink): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px;"><tr><td align="center" bgcolor="${color}" style="border-radius:999px;border-bottom:4px solid ${edge};">`
+    + `<a href="${esc(link(path, e.medium, e.campaign))}" style="display:inline-block;padding:14px 26px;font-family:${HEAD};font-size:18px;line-height:1.2;font-weight:700;color:${ink};text-decoration:none;border-radius:999px;">${esc(label)}</a></td></tr></table>`;
+}
+const confetti = () => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;"><tr>${CONFETTI.map((c) =>
+  `<td style="padding:0 5px;"><div style="width:12px;height:12px;border-radius:6px;background:${c};font-size:0;line-height:0;">&nbsp;</div></td>`).join('')}</tr></table>`;
+const PB = (size = 17) => `margin:0 0 14px;font-family:${FONT};font-size:${size}px;line-height:1.6;color:${PLAY.body};`;
+const kick = (t: string, color: string, bg: string) => `<span style="display:inline-block;padding:5px 12px;border-radius:999px;background:${bg};font-family:${HEAD};font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${color};">${esc(t)}</span>`;
+const h2 = (t: string, color = PLAY.ink, size = 26) => `<h2 style="margin:12px 0 10px;font-family:${HEAD};font-size:${size}px;line-height:1.2;font-weight:700;color:${color};">${esc(t)}</h2>`;
+
+function sectionHtml(s: PlaySection, e: PlayEmail): string {
+  const row = (inner: string, pad = '28px 32px', bg = '#ffffff', extra = '') => `<tr><td class="sec" bgcolor="${bg}" style="background:${bg};padding:${pad};${extra}">${inner}</td></tr>`;
+  switch (s.kind) {
+    case 'hero':
+      return row(
+        `<div style="text-align:center;">${kick(s.kicker, PLAY.navy, '#f7d23e')}`
+        + `<h1 style="margin:16px 0 6px;font-family:${HEAD};font-size:34px;line-height:1.15;font-weight:700;color:#ffffff;">${esc(s.title)}</h1></div>`
+        + (s.image ? `<img src="${esc(img(s.image.src))}" width="536" alt="${esc(s.image.alt)}" style="display:block;width:100%;max-width:536px;height:auto;margin:18px auto 0;border:0;border-radius:18px;">` : ''),
+        '30px 32px 30px', PLAY.navy, 'border-radius:24px 24px 0 0;');
+    case 'text':
+      return row(s.paras.map((p) => `<p style="${PB(18)}">${inlineHtml(p, e.medium, e.campaign)}</p>`).join(''), '28px 32px 12px');
+    case 'cards': {
+      const cell = (it: (typeof s.items)[number], i: number) => {
+        const t = TINT[TINT_ORDER[i % TINT_ORDER.length]];
+        const href = esc(link(it.path, e.medium, e.campaign));
+        return `<td class="col" valign="top" width="50%" style="padding:8px;">`
+          + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="background:${t.bg};border:2px solid ${t.edge};border-radius:20px;"><tr><td style="padding:14px 14px 16px;">`
+          + (it.image ? `<a href="${href}"><img src="${esc(img(it.image))}" width="232" alt="${esc(it.alt ?? it.title)}" class="cardimg" style="display:block;width:100%;max-width:232px;height:auto;border:0;border-radius:14px;margin:0 0 12px;"></a>` : '')
+          + `<a href="${href}" style="font-family:${HEAD};font-size:19px;line-height:1.25;font-weight:700;color:${t.ink};text-decoration:none;">${esc(it.title)}</a>`
+          + `<p style="margin:6px 0 12px;font-family:${FONT};font-size:15px;line-height:1.5;color:${PLAY.body};">${inlineHtml(it.blurb, e.medium, e.campaign)}</p>`
+          + `<a href="${href}" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#ffffff;border:2px solid ${t.edge};font-family:${HEAD};font-size:15px;font-weight:700;color:${t.ink};text-decoration:none;">${esc(it.cta ?? 'Print it free')} &rarr;</a>`
+          + `</td></tr></table></td>`;
+      };
+      const rows: string[] = [];
+      for (let i = 0; i < s.items.length; i += 2) {
+        rows.push(`<tr>${cell(s.items[i], i)}${s.items[i + 1] ? cell(s.items[i + 1], i + 1) : '<td class="col" width="50%" style="padding:8px;"></td>'}</tr>`);
+      }
+      return row(`<div style="text-align:center;padding:0 0 6px;">${h2(s.title)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows.join('')}</table>`, '18px 24px 12px');
+    }
+    case 'spotlight': {
+      const t = TINT[s.tint];
+      const text = `${kick(s.kicker, '#ffffff', t.ink)}${h2(s.title, t.ink)}${s.paras.map((p) => `<p style="${PB(16)}">${inlineHtml(p, e.medium, e.campaign)}</p>`).join('')}`
+        + playButton(s.button.label, s.button.path, e)
+        + (s.small ? `<p style="margin:10px 0 0;font-family:${FONT};font-size:13px;line-height:1.5;color:${PLAY.muted};">${inlineHtml(s.small, e.medium, e.campaign)}</p>` : '');
+      const inner = s.image
+        ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>`
+          + `<td class="col" valign="middle" width="${s.image.width + 16}" style="padding:0 16px 0 0;" align="center"><img src="${esc(img(s.image.src))}" width="${s.image.width}" alt="${esc(s.image.alt)}" style="display:block;width:${s.image.width}px;max-width:100%;height:auto;border:0;"></td>`
+          + `<td class="col" valign="middle">${text}</td></tr></table>`
+        : text;
+      return row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="background:${t.bg};border:2px solid ${t.edge};border-radius:24px;"><tr><td style="padding:24px;">${inner}</td></tr></table>`, '12px 24px');
+    }
+    case 'offer':
+      return row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffaf0" style="background:#fffaf0;border:3px dashed #f28c28;border-radius:24px;"><tr><td style="padding:24px;text-align:center;">`
+        + `${kick(s.kicker, '#ffffff', '#e23b3b')}${h2(s.title)}`
+        + (s.image ? `<img src="${esc(img(s.image.src))}" width="440" alt="${esc(s.image.alt)}" style="display:block;width:100%;max-width:440px;height:auto;margin:6px auto 16px;border:0;border-radius:16px;">` : '')
+        + s.paras.map((p) => `<p style="${PB(16)}">${inlineHtml(p, e.medium, e.campaign)}</p>`).join('')
+        + `<div align="center">${playButton(s.button.label, s.button.path, e, '#e23b3b', '#b42323', '#ffffff')}</div>`
+        + (s.small ? `<p style="margin:12px 0 0;font-family:${FONT};font-size:13px;line-height:1.5;color:${PLAY.muted};">${inlineHtml(s.small, e.medium, e.campaign)}</p>` : '')
+        + `</td></tr></table>`, '12px 24px');
+    case 'tip':
+      return row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fff4a8" style="background:#fff4a8;border-radius:6px 6px 22px 6px;border-bottom:4px solid #eed85f;"><tr><td style="padding:22px 24px;">`
+        + `<p style="margin:0 0 6px;font-family:${HEAD};font-size:14px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#7a5a00;">&#9733; Try this week</p>`
+        + `<p style="margin:0 0 8px;font-family:${HEAD};font-size:21px;line-height:1.25;font-weight:700;color:${PLAY.ink};">${esc(s.title)}</p>`
+        + `<p style="margin:0;font-family:${FONT};font-size:16px;line-height:1.6;color:${PLAY.body};">${inlineHtml(s.body, e.medium, e.campaign)}</p></td></tr></table>`, '12px 24px');
+    case 'note':
+      return row(`<p style="margin:0;font-family:${FONT};font-size:14px;line-height:1.55;color:${PLAY.muted};text-align:center;">${inlineHtml(s.body, e.medium, e.campaign)}</p>`, '14px 32px');
+    case 'sign':
+      return row(`<div style="text-align:center;">${confetti()}<p style="margin:14px 0 0;font-family:${HEAD};font-size:20px;font-weight:700;color:${PLAY.ink};">Happy coloring!</p><p style="margin:4px 0 0;font-family:${FONT};font-size:16px;color:${PLAY.body};">Jesse at Tracelings</p></div>`, '18px 32px 30px', '#ffffff', 'border-radius:0 0 24px 24px;');
+  }
+}
+
+function sectionText(s: PlaySection, e: PlayEmail): string {
+  const t = (x: string) => inlineText(x, e.medium, e.campaign);
+  switch (s.kind) {
+    case 'hero': return `${s.kicker.toUpperCase()}\n${s.title}`;
+    case 'text': return s.paras.map(t).join('\n\n');
+    case 'cards': return `${s.title.toUpperCase()}\n\n${s.items.map((it) => `- ${it.title}: ${t(it.blurb)}\n  ${link(it.path, e.medium, e.campaign)}`).join('\n')}`;
+    case 'spotlight': case 'offer':
+      return [`${s.kicker.toUpperCase()}: ${s.title}`, ...s.paras.map(t), `${s.button.label}: ${link(s.button.path, e.medium, e.campaign)}`, ...(s.small ? [t(s.small)] : [])].join('\n\n');
+    case 'tip': return `TRY THIS WEEK: ${s.title}\n${t(s.body)}`;
+    case 'note': return t(s.body);
+    case 'sign': return 'Happy coloring!\nJesse at Tracelings';
+  }
+}
+
+function renderPlay(e: PlayEmail): EmailContent {
+  const body = e.sections.map((s) => sectionHtml(s, e)).join('\n');
+  const home = esc(link('/', e.medium, e.campaign));
+  const pre = `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:${PLAY.page};opacity:0;">${esc(e.preview)}${'&#847;&zwnj;&nbsp;'.repeat(40)}</div>`;
+  const html = `<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>${esc(e.subject)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:0; background:${PLAY.page}; }
+  a { color:#2f5fb8; }
+  @media (max-width: 620px) {
+    .outer { padding:0 !important; }
+    .sec { padding-left:16px !important; padding-right:16px !important; }
+    .col { display:block !important; width:100% !important; padding-left:0 !important; padding-right:0 !important; }
+    h1 { font-size:28px !important; }
+    .cardimg { max-width:100% !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:${PLAY.page};">
+${pre}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${PLAY.page}" style="background:${PLAY.page};">
+<tr><td class="outer" align="center" style="padding:20px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+    <tr><td align="center" style="padding:4px 4px 14px;">
+      <a href="${home}" style="text-decoration:none;color:${PLAY.ink};"><img src="${esc(img('/email/logo-96.png'))}" width="36" height="36" alt="Tracelings" style="display:inline-block;vertical-align:middle;border:0;border-radius:9px;"><span style="display:inline-block;vertical-align:middle;margin-left:10px;font-family:${HEAD};font-size:22px;font-weight:700;color:${PLAY.ink};">Tracelings</span></a>
+    </td></tr>
+    <tr><td>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background:#ffffff;border-radius:24px;box-shadow:0 6px 0 #efe3cc;">
+${body}
+      </table>
+    </td></tr>
+    <tr><td style="padding:22px 12px 8px;font-family:${FONT};font-size:13px;line-height:1.55;color:${PLAY.muted};text-align:center;">
+      <p style="margin:0 0 8px;">${esc(e.why)} We never ask for your child's name or details.</p>
+      <p style="margin:0 0 8px;"><a href="${UNSUB}" style="color:${PLAY.muted};text-decoration:underline;">Unsubscribe</a> anytime with one click. Questions? Just reply to this email.</p>
+      <p style="margin:0;">${esc(MAILING_ADDRESS)}</p>
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>`;
+  const text = [
+    ...e.sections.map((s) => sectionText(s, e)),
+    '',
+    '---',
+    `${e.why} We never ask for your child's name or details.`,
+    `Unsubscribe anytime: ${UNSUB}`,
+    MAILING_ADDRESS,
+  ].join('\n\n').replace(/\n{3,}/g, '\n\n');
+  return { subject: e.subject, preview: e.preview, html, text };
+}
+
 // ---------- shared copy ----------
 
 const WHY_SIGNUP = 'You are getting this because you gave your email to download a free printable on tracelings.com.';
@@ -519,40 +695,50 @@ export function launchC(): EmailContent {
 // (a) introduce the $5 personalized Christmas book (planned for Thanksgiving week, sent in early December after the
 // Nov 2026 segment rename held it up). (b) about 9 days later and before Dec 22: reminder with the other themes. Families only. Drafts until Jesse approves; sent with broadcast-send.
 
+const XMAS_BOOK_IMG = { src: '/email/christmas-friends-colored.jpg', alt: 'A little reindeer, a snowman and a polar bear cub smiling in the snow, colored in bright crayon colors' };
+const HOLIDAY_PAGES_NOTE = 'Celebrating Hanukkah too? Our new [Hanukkah and Christmas coloring pages](/coloring-pages/holiday-coloring-pages/) have a tree beside a menorah, a snowman spinning a dreidel and more, free to print.';
+
 export function xmasBookA(): EmailContent {
-  const blocks: Block[] = [
-    { p: 'Hi there,' },
-    { p: 'We made something for the Christmas season: **a printable Christmas picture book with your child in the story.**' },
-    { p: 'Pip the reindeer, Flake the snowman and Snug the polar bear cub talk to your child by name, and your child has the idea that saves the day. Type their name and you can see the cover and first page free before you buy.' },
-    { pictures: [
-      { src: '/email/christmas-open-friends.png', alt: 'Black and white line drawing of a little reindeer, a snowman and a polar bear cub smiling in the snow by a pine tree', caption: 'Pip, Flake and Snug say hi to your child on page 1.' },
-      { src: '/email/christmas-help-pip-antlers.png', alt: 'Line drawing of the little reindeer lifting a knit hat off a high pine branch with her antlers', caption: 'Later, your child spots who is tall enough to reach the hat.' },
-    ] },
-    { list: [
-      '**Two stories:** The Star in the Snow (ages 3 to 5) and The Hat in the Tree (ages 5 to 7).',
-      '**Their name on the cover and in the story,** plus who it is from if it is a gift.',
-      '**Line art pictures,** so it doubles as a Christmas coloring book.',
-      '**$5, printable PDF.** Download it right away and print it as many times as you like.',
-    ] },
-    { button: { label: 'See your child\'s Christmas book', path: '/personalized-christmas-book/' } },
-    { small: 'The name stays on your device. We never see it.' },
-    { sign: true },
-  ];
-  return render({ subject: 'A Christmas story starring your child', preview: 'A printable picture book with their name in it. See the cover free.', blocks, medium: 'broadcast', campaign: 'xmas-book-a', why: WHY_LIST });
+  return renderPlay({
+    subject: 'A Christmas story starring your child', preview: 'A printable picture book with their name in it. See the cover free.',
+    medium: 'broadcast', campaign: 'xmas-book-a', why: WHY_LIST,
+    sections: [
+      { kind: 'hero', kicker: 'New for Christmas', title: 'A Christmas story starring your child', image: { src: '/email/christmas-friends-colored.jpg', alt: XMAS_BOOK_IMG.alt } },
+      { kind: 'text', paras: [
+        'Hi there,',
+        'We made a **printable Christmas picture book with your child in the story.** Pip the reindeer, Flake the snowman and Snug the polar bear cub talk to your child by name, and your child has the idea that saves the day.',
+      ] },
+      { kind: 'cards', title: 'What is inside', items: [
+        { title: 'Two stories', path: '/personalized-christmas-book/', blurb: 'The Star in the Snow (ages 3 to 5) and The Hat in the Tree (ages 5 to 7).', image: '/email/christmas-hat-colored.jpg', alt: 'The little reindeer lifting a knit hat off a pine branch with her antlers, colored in', cta: 'See the stories' },
+        { title: 'A coloring book too', path: '/personalized-christmas-book/', blurb: 'Every picture is line art, so after the story your child gets to color every page.', image: '/email/christmas-open-friends.png', alt: 'Page 1 of the book as black and white line art: the reindeer, snowman and polar bear cub, ready to color', cta: 'Take a look' },
+      ] },
+      { kind: 'offer', kicker: '$5 printable', title: 'Their name on the cover and in the story', paras: [
+        'Type their name and see the cover and first page free before you buy. Add who it is from if it is a gift. Download it right away and print it as many times as you like.',
+      ], button: { label: "See your child's Christmas book", path: '/personalized-christmas-book/' }, small: 'The name stays on your device. We never see it.' },
+      { kind: 'note', body: HOLIDAY_PAGES_NOTE },
+      { kind: 'sign' },
+    ],
+  });
 }
 
 export function xmasBookB(): EmailContent {
-  const blocks: Block[] = [
-    { p: 'Hi there,' },
-    { p: 'A quick reminder with Christmas coming up: you can still make a **Christmas storybook starring your child** for $5. It downloads straight away, so there is no shipping to wait on.' },
-    { p: 'It makes a sweet Christmas Eve read-aloud or stocking stuffer, and the pictures are line art to color in afterward.' },
-    { button: { label: 'Make the Christmas book', path: '/personalized-christmas-book/' } },
-    { h: 'Not into Christmas stories?' },
-    { p: 'The same personalized storybook comes in 12 more themes: dinosaurs, trucks, unicorns, ocean animals, space, farm animals, bugs, castles, trains, sports, pets and jungle animals. [See them all](/personalized-storybook/).' },
-    { p: 'And as always, every one-page printable on Tracelings stays free, including the [Christmas coloring pages](/coloring-pages/christmas-coloring-pages/).' },
-    { sign: true },
-  ];
-  return render({ subject: 'Their name in a Christmas story (ready to print tonight)', preview: 'A $5 printable picture book starring your child. No shipping.', blocks, medium: 'broadcast', campaign: 'xmas-book-b', why: WHY_LIST });
+  return renderPlay({
+    subject: 'Their name in a Christmas story (ready to print tonight)', preview: 'A $5 printable picture book starring your child. No shipping.',
+    medium: 'broadcast', campaign: 'xmas-book-b', why: WHY_LIST,
+    sections: [
+      { kind: 'hero', kicker: 'Ready to print tonight', title: 'Their name in a Christmas story', image: { src: '/email/christmas-friends-colored.jpg', alt: XMAS_BOOK_IMG.alt } },
+      { kind: 'text', paras: [
+        'Hi there,',
+        'A quick reminder with Christmas coming up: you can still make a **Christmas storybook starring your child** for $5. It downloads straight away, so there is no shipping to wait on. It makes a sweet Christmas Eve read-aloud or stocking stuffer, and the pictures are line art to color in afterward.',
+      ] },
+      { kind: 'offer', kicker: 'No shipping', title: 'Make the Christmas book', paras: ['See the cover and first page free, then download the whole book for $5.'], button: { label: 'Make the Christmas book', path: '/personalized-christmas-book/' } },
+      { kind: 'spotlight', tint: 'mint', kicker: '12 more themes', title: 'Not into Christmas stories?', paras: [
+        'The same personalized storybook comes in dinosaurs, trucks, unicorns, ocean animals, space, farm animals, bugs, castles, trains, sports, pets and jungle animals.',
+      ], button: { label: 'See all the storybooks', path: '/personalized-storybook/' } },
+      { kind: 'note', body: `${HOLIDAY_PAGES_NOTE} Every one-page printable on Tracelings stays free, including the [Christmas coloring pages](/coloring-pages/christmas-coloring-pages/).` },
+      { kind: 'sign' },
+    ],
+  });
 }
 
 // ---------- weekly email (from Nov 2026) ----------
@@ -565,58 +751,64 @@ export interface WeeklyContent {
   date: string;              // the Sunday it goes out (YYYY-MM-DD, America/Chicago)
   subject: string;
   preview: string;
+  /** Optional banner: a short kicker, a big headline and an optional wide picture (under public/email/). */
+  hero?: { kicker: string; title: string; image?: { src: string; alt: string } };
   intro: string;             // 1 to 3 short sentences; [label](/path/) links and **bold** allowed
-  free: { title: string; path: string; blurb: string }[];   // 2 to 5 free printables
+  /** 2 to 5 free printables. `image` is an optional square-ish card picture under public/. */
+  free: { title: string; path: string; blurb: string; image?: string; alt?: string }[];
   picture?: { src: string; alt: string; caption: string };  // optional, a free page to show (PNG under public/)
+  /** Optional: the Color on screen panel (members color any coloring page on a tablet or phone). */
+  colorOnScreen?: { path: string; note?: string };
   feature: WeeklyFeature;
   featureNote?: string;      // optional extra line for the offer, written for this week
   tip?: { title: string; body: string };
 }
 
-const FEATURE: Record<WeeklyFeature, (c: WeeklyContent) => Block[]> = {
-  storybook: (c) => {
-    const xmas = c.date.slice(5, 7) === '11' || (c.date.slice(5, 7) === '12' && Number(c.date.slice(8)) <= 22);
-    return xmas ? [
-      { h: 'A Christmas story starring your child' },
-      { p: 'Type your child\'s name and see the cover and first page free. Pip the reindeer, Flake the snowman and Snug the bear talk to them by name, and the pictures are line art to color in. **$5 for the printable book.**' },
-      { pictures: [{ src: '/email/christmas-open-friends.png', alt: 'Line drawing of a little reindeer, a snowman and a polar bear cub smiling in the snow', caption: 'Pip, Flake and Snug say hi to your child on page 1.' }] },
-      ...(c.featureNote ? [{ p: c.featureNote }] : []),
-      { button: { label: 'See your child\'s Christmas book', path: '/personalized-christmas-book/' } },
-    ] : [
-      { h: 'A storybook starring your child' },
-      { p: 'Pick dinosaurs, trucks, unicorns, space or 9 more themes, type their name, and see the cover and first page free. The friends in the story talk to your child by name. **$5 for the printable book.**' },
-      ...(c.featureNote ? [{ p: c.featureNote }] : []),
-      { button: { label: 'Make their storybook', path: '/personalized-storybook/' } },
-    ];
-  },
-  club: (c) => [
-    { h: 'The Storybook Club' },
-    { p: 'For **$9.99 a month**, print every storybook on Tracelings with your child\'s name in it: 13 themes, new stories added every month, and a book for each of your kids. Every picture is line art, so each book is a coloring book too. Cancel anytime.' },
-    ...(c.featureNote ? [{ p: c.featureNote }] : []),
-    { button: { label: 'Join the Storybook Club', path: '/personalized-storybook/' } },
-  ],
-  program: (c) => [
-    { h: 'A homeschool week built around your child' },
-    { p: 'Tell us what your child can do and what they love. We build a week at their level, themed on their favorite things, with a picture book starring them. **Week 1 is free to print, no card needed.**' },
-    ...(c.featureNote ? [{ p: c.featureNote }] : []),
-    { button: { label: 'Build a free week', path: '/program/' } },
-    { small: 'After week 1, Tracelings at Home is $14.99 a month or $99 a year for up to 4 kids.' },
-  ],
+const inXmasWindow = (date: string) => date.slice(5, 7) === '11' || (date.slice(5, 7) === '12' && Number(date.slice(8)) <= 22);
+const FEATURE: Record<WeeklyFeature, (c: WeeklyContent) => PlaySection> = {
+  storybook: (c) => inXmasWindow(c.date)
+    ? { kind: 'offer', kicker: '$5 printable book', title: 'A Christmas story starring your child', image: { src: '/email/christmas-friends-colored.jpg', alt: 'A little reindeer, a snowman and a polar bear cub smiling in the snow, colored in bright crayon colors' },
+      paras: ['Type your child\'s name and see the cover and first page free. Pip the reindeer, Flake the snowman and Snug the bear talk to them by name, and the pictures are line art to color in.', ...(c.featureNote ? [c.featureNote] : [])],
+      button: { label: 'See your child\'s Christmas book', path: '/personalized-christmas-book/' } }
+    : { kind: 'offer', kicker: '$5 printable book', title: 'A storybook starring your child',
+      paras: ['Pick dinosaurs, trucks, unicorns, space or 9 more themes, type their name, and see the cover and first page free. The friends in the story talk to your child by name.', ...(c.featureNote ? [c.featureNote] : [])],
+      button: { label: 'Make their storybook', path: '/personalized-storybook/' } },
+  club: (c) => ({ kind: 'offer', kicker: '$9.99 a month', title: 'The Storybook Club',
+    paras: ['Print every storybook on Tracelings with your child\'s name in it: 13 themes, new stories added every month, and a book for each of your kids. Every picture is line art, so each book is a coloring book too. Cancel anytime.', ...(c.featureNote ? [c.featureNote] : [])],
+    button: { label: 'Join the Storybook Club', path: '/personalized-storybook/' } }),
+  program: (c) => ({ kind: 'offer', kicker: 'Week 1 free', title: 'A homeschool week built around your child',
+    paras: ['Tell us what your child can do and what they love. We build a week at their level, themed on their favorite things, with a picture book starring them. Print it, or teach it on a tablet. **Week 1 is free, no card needed.**', ...(c.featureNote ? [c.featureNote] : [])],
+    button: { label: 'Build a free week', path: '/program/' }, small: 'After week 1, Tracelings at Home is $14.99 a month or $99 a year for up to 4 kids.' }),
 };
 
+/** The Color on screen panel: members color any coloring page on a tablet, phone or computer. */
+function colorOnScreenSection(c: NonNullable<WeeklyContent['colorOnScreen']>): PlaySection {
+  return {
+    kind: 'spotlight', tint: 'mint', kicker: 'New for members', title: 'No printer? Color it on screen.',
+    paras: [
+      'Every coloring page on Tracelings now has a **Color on screen** button. Kids tap a space to fill it with color, or draw with a finger or stylus, on a tablet, phone or computer. Then save the picture to keep or share.',
+      ...(c.note ? [c.note] : []),
+    ],
+    image: { src: '/email/color-on-screen-phone.png', alt: 'A phone showing the snowman and dreidel page being colored on screen, with crayon colors and Fill and Crayon buttons', width: 170 },
+    button: { label: 'Try it on a holiday page', path: c.path },
+    small: 'Color on screen is part of the [Tracelings at Home membership](/membership/). The printable PDF of every page stays free for everyone.',
+  };
+}
+
 export function weeklyEmail(c: WeeklyContent): EmailContent {
-  const blocks: Block[] = [
-    { p: 'Hi there,' },
-    { p: c.intro },
-    { h: 'Free to print this week' },
-    { list: c.free.map((f) => `**[${f.title}](${f.path})** ${f.blurb}`) },
-    ...(c.picture ? [{ pictures: [c.picture] } as Block] : []),
-    ...FEATURE[c.feature](c),
-    ...(c.tip ? [{ h: c.tip.title } as Block, { p: c.tip.body } as Block] : []),
-    { small: 'Every one-page printable on Tracelings stays free, including [name tracing](/name-tracing/).' },
-    { sign: true },
+  const cards = c.free.map((f) => ({ title: f.title, path: f.path, blurb: f.blurb, image: f.image, alt: f.alt }));
+  const sections: PlaySection[] = [
+    { kind: 'hero', kicker: c.hero?.kicker ?? 'This week on Tracelings', title: c.hero?.title ?? c.subject, image: c.hero?.image },
+    { kind: 'text', paras: ['Hi there,', c.intro] },
+    { kind: 'cards', title: 'Free to print this week', items: cards },
+    ...(c.picture ? [{ kind: 'spotlight', tint: 'sky', kicker: 'Page of the week', title: c.picture.caption, paras: [], image: { src: c.picture.src, alt: c.picture.alt, width: 200 }, button: { label: 'Print it free', path: c.free[0].path } } as PlaySection] : []),
+    ...(c.colorOnScreen ? [colorOnScreenSection(c.colorOnScreen)] : []),
+    FEATURE[c.feature](c),
+    ...(c.tip ? [{ kind: 'tip', title: c.tip.title, body: c.tip.body } as PlaySection] : []),
+    { kind: 'note', body: 'Every one-page printable on Tracelings stays free to print, including [name tracing](/name-tracing/).' },
+    { kind: 'sign' },
   ];
-  return render({ subject: c.subject, preview: c.preview, blocks, medium: 'weekly', campaign: `weekly-${c.date}`, why: WHY_LIST });
+  return renderPlay({ subject: c.subject, preview: c.preview, sections, medium: 'weekly', campaign: `weekly-${c.date}`, why: WHY_LIST });
 }
 
 /** Checks a weekly content file. Returns the problems (empty when it can be sent). */

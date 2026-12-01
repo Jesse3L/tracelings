@@ -12,6 +12,9 @@ for (const f of c.free ?? []) if (!page(f.path)) bad.push(`not a built page: ${f
 const links = [...JSON.stringify(c).matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]);
 for (const l of links) if (!page(l)) bad.push(`not a built page: ${l}`);
 if (c.picture && !existsSync('public' + c.picture.src)) bad.push(`missing picture ${c.picture.src}`);
+if (c.hero?.image && !existsSync('public' + c.hero.image.src)) bad.push(`missing hero picture ${c.hero.image.src}`);
+for (const f of c.free ?? []) if (f.image && !existsSync('public' + f.image)) bad.push(`missing card picture ${f.image}`);
+if (c.colorOnScreen && !page(c.colorOnScreen.path)) bad.push(`not a built page: ${c.colorOnScreen.path}`);
 if (!bad.length) writeFileSync(`/tmp/weekly-${c.date}.html`, weeklyEmail(c).html);
 console.log(bad.length ? bad.map((b) => ' - ' + b).join('\n') : `ok, preview at /tmp/weekly-${c.date}.html`);
 process.exit(bad.length ? 1 : 0);

@@ -4,7 +4,7 @@
 // After that many approved sends, the cron sends it straight away. Records (private Blob, never deleted):
 //   weekly/approved/<date>.json  one per week Jesse approved
 //   weekly/sent/<date>.json      one per week sent (approved or automatic), so a retry never sends twice
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { weeklyEmail, weeklyProblems, withUnsubscribe, type WeeklyContent } from '../email/templates';
 import { broadcastCreateFrom, broadcastSend } from './emailAdmin';
 import { recordStore, chicagoDate } from './events';
@@ -65,7 +65,9 @@ export async function runWeekly(date = chicagoDate()): Promise<WeeklyResult> {
     const link = `${SITE.url}/api/email/weekly-approve/?d=${date}&id=${encodeURIComponent(id)}&s=${approveSig(date, id)}`;
     const banner = `<div style="font-family:Arial,sans-serif;background:#fff4d6;border:1px solid #e8c766;border-radius:10px;padding:16px;margin:12px auto;max-width:600px;color:#1e2a44"><b>Weekly email for ${date}: ready to send.</b><br>This is approval ${n + 1} of ${APPROVALS_NEEDED}. After ${APPROVALS_NEEDED} approvals, weekly emails send on their own every Sunday.<br><br><a href="${link}" style="display:inline-block;background:#f2c14e;color:#1e2a44;padding:10px 18px;border-radius:8px;font-weight:bold;text-decoration:none">Review and send to the list</a><br><span style="font-size:13px">Nothing goes out until you press Send on that page. To change it, reply to this email.</span></div>`;
     const prev = withUnsubscribe(email, `${SITE.url}/privacy/`);
-    await rs('/emails', { idempotencyKey: `weekly-approve-${date}`, body: {
+    // Keyed on the content too, so a corrected email for the same Sunday sends a fresh preview (a retry of the same one doesn't).
+    const version = createHash('sha256').update(email.subject + email.html).digest('hex').slice(0, 12);
+    await rs('/emails', { idempotencyKey: `weekly-approve-${date}-${version}`, body: {
       from: 'Tracelings reports <hello@tracelings.com>', to: [owner], subject: `[Approve] ${email.subject}`,
       html: prev.html.replace(/<body([^>]*)>/i, `<body$1>${banner}`), text: `Approve the weekly email for ${date}: ${link}\n\n${prev.text}`,
     } });
