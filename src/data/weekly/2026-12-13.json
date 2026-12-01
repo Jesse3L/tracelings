@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-13",
+  "subject": "A homeschool week built around your child (week 1 is free)",
+  "preview": "Their level, their favorite things, a little book starring them. Plus free name tracing for holiday cards.",
+  "hero": {
+    "kicker": "Homeschool, your way",
+    "title": "A week of learning built around your child",
+    "image": {
+      "src": "/email/hero-homeschool.jpg",
+      "alt": "Two sample homeschool weeks: a preschool week with dinosaurs and a kindergarten week with trucks, each with a picture book page, a name page and counting pages"
+    }
+  },
+  "intro": "You probably know us for free printables. This week we want to show you the part we are building the most: **Tracelings at Home**, a homeschool plan made for one child at a time. Week 1 is free to print, with no card needed.",
+  "free": [
+    {
+      "title": "Name tracing",
+      "path": "/name-tracing/",
+      "blurb": "Type their name and print practice pages before they sign their own holiday cards.",
+      "image": "/email/card-name-tracing.jpg",
+      "alt": "Name tracing worksheet with a sample name in dotted letters"
+    },
+    {
+      "title": "Letter tracing A to Z",
+      "path": "/letter-tracing/",
+      "blurb": "One letter a page with a picture to color, for preschool and kindergarten.",
+      "image": "/email/card-letter-tracing.jpg",
+      "alt": "Letter A tracing worksheet"
+    },
+    {
+      "title": "Themed worksheets",
+      "badge": "New",
+      "path": "/worksheets/",
+      "blurb": "Counting, ten frames and word problems with dinosaurs, space, trucks, unicorns and more.",
+      "image": "/email/card-dinosaur-worksheet.jpg",
+      "alt": "Dinosaur counting worksheet for preschool"
+    },
+    {
+      "title": "Kindergarten word problems",
+      "path": "/math-worksheets/kindergarten-word-problems/",
+      "blurb": "Short read-aloud stories to count and solve, in the theme your child loves.",
+      "image": "/email/card-word-problems.jpg",
+      "alt": "Kindergarten word problems worksheet"
+    }
+  ],
+  "colorOnScreen": {
+    "path": "/coloring-pages/winter-coloring-pages/snowman-coloring-page/",
+    "focus": "homeschool"
+  },
+  "feature": "program",
+  "tip": {
+    "title": "Five minutes of letters a day",
+    "body": "Pick one letter for the week. Trace it on a [letter tracing page](/letter-tracing/), then hunt for it on cereal boxes, signs and books. Five minutes a day is plenty for most preschoolers and kindergartners."
+  },
+  "panels": [
+    {
+      "tint": "lilac",
+      "kicker": "We are listening",
+      "title": "Tell us what to build next",
+      "body": "We are growing the homeschool section every week, and we are building first grade next. Just reply to this email and tell us what your child is learning, what you wish we had, or what would make your week easier. Members: tell us what you need and we will build it for you."
+    },
+    {
+      "tint": "sky",
+      "kicker": "For teachers",
+      "title": "Worksheets for the whole class",
+      "body": "The themed worksheets and word problems are free to print for your classroom. Members can make a name page for every child on a class list in one PDF.",
+      "button": {
+        "label": "See classroom tools",
+        "path": "/class-pack/"
+      }
+    }
+  ],
+  "chips": {
+    "title": "See the plans",
+    "items": [
+      {
+        "label": "Pre-K plan",
+        "path": "/homeschool/preschool/"
+      },
+      {
+        "label": "Kindergarten plan",
+        "path": "/homeschool/kindergarten/"
+      },
+      {
+        "label": "Membership",
+        "path": "/membership/"
+      }
+    ]
+  }
+}

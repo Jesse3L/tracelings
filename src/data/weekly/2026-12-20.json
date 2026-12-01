@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-20",
+  "subject": "Winter break pages, New Year's pages and a Christmas story starring your child",
+  "preview": "Free pages for the long days off, a New Year's countdown to color and a $5 Christmas book with no shipping.",
+  "hero": {
+    "kicker": "Winter break",
+    "title": "Pages for the long days at home"
+  },
+  "intro": "Christmas is Friday and the long days of winter break are here. Below are the pages to print for the days off and for New Year's Eve. The pictures in the strip are shown colored in, so you can picture the finished page. **Every page comes blank** to print, or to color on a tablet if you are a member.",
+  "strip": {
+    "title": "Winter break picks",
+    "items": [
+      {
+        "src": "/email/thumbs/sledding-coloring-page-color.jpg",
+        "alt": "Child sledding down a hill, colored in",
+        "path": "/coloring-pages/winter-coloring-pages/sledding-coloring-page/",
+        "label": "Sledding"
+      },
+      {
+        "src": "/email/thumbs/penguin-coloring-page-color.jpg",
+        "alt": "Penguin in a knit hat, colored in",
+        "path": "/coloring-pages/winter-coloring-pages/penguin-coloring-page/",
+        "label": "Penguin"
+      },
+      {
+        "src": "/email/thumbs/mittens-coloring-page-color.jpg",
+        "alt": "Pair of mittens, colored in",
+        "path": "/coloring-pages/winter-coloring-pages/mittens-coloring-page/",
+        "label": "Mittens"
+      },
+      {
+        "src": "/email/thumbs/countdown-rocket-coloring-page-color.jpg",
+        "alt": "Countdown rocket, colored in",
+        "path": "/coloring-pages/new-years-coloring-pages/countdown-rocket-coloring-page/",
+        "label": "Countdown rocket"
+      },
+      {
+        "src": "/email/thumbs/new-year-balloons-coloring-page-color.jpg",
+        "alt": "New Year's balloons, colored in",
+        "path": "/coloring-pages/new-years-coloring-pages/new-year-balloons-coloring-page/",
+        "label": "Balloons"
+      },
+      {
+        "src": "/email/thumbs/party-hats-coloring-page-color.jpg",
+        "alt": "Party hats, colored in",
+        "path": "/coloring-pages/new-years-coloring-pages/party-hats-coloring-page/",
+        "label": "Party hats"
+      }
+    ]
+  },
+  "free": [
+    {
+      "title": "New Year's coloring pages",
+      "badge": "8 pages",
+      "path": "/coloring-pages/new-years-coloring-pages/",
+      "blurb": "Fireworks, a midnight clock, party hats and a 2027 page to color before the countdown.",
+      "image": "/email/thumbs/new-year-bear-coloring-page.jpg",
+      "alt": "Blank New Year's bear coloring page"
+    },
+    {
+      "title": "Winter coloring pages",
+      "badge": "8 pages",
+      "path": "/coloring-pages/winter-coloring-pages/",
+      "blurb": "Hot cocoa, an igloo, a polar bear and a snowman for the snowy days off.",
+      "image": "/email/thumbs/hot-cocoa-coloring-page.jpg",
+      "alt": "Blank hot cocoa coloring page"
+    },
+    {
+      "title": "Christmas coloring pages",
+      "badge": "20 pages",
+      "path": "/coloring-pages/christmas-coloring-pages/",
+      "blurb": "Cookies for Santa, a stocking, a toy train and more for Christmas Eve.",
+      "image": "/email/thumbs/christmas-wreath-coloring-page.jpg",
+      "alt": "Blank Christmas wreath coloring page"
+    },
+    {
+      "title": "Name coloring pages",
+      "path": "/name-coloring-pages/",
+      "blurb": "Their name in big outline letters with stars, hearts, flowers or bubbles, for gift tags and place cards.",
+      "image": "/email/card-name-coloring.jpg",
+      "alt": "Name coloring page sample with a name in big outline letters"
+    }
+  ],
+  "colorOnScreen": {
+    "path": "/coloring-pages/winter-coloring-pages/sledding-coloring-page/",
+    "focus": "coloring",
+    "note": "On a long car ride or at Grandma's, a tablet and a stack of pages to color can go anywhere."
+  },
+  "feature": "storybook",
+  "featureNote": "There is still time before Christmas: it downloads right away and prints at home.",
+  "tip": {
+    "title": "A New Year's countdown",
+    "body": "Print the [countdown rocket](/coloring-pages/new-years-coloring-pages/countdown-rocket-coloring-page/) and the [midnight clock](/coloring-pages/new-years-coloring-pages/midnight-clock-coloring-page/) pages. Color one part each day between Christmas and New Year's Eve, and finish the last bit right before the countdown."
+  },
+  "panels": [
+    {
+      "tint": "lilac",
+      "kicker": "Coming in January",
+      "title": "Starting homeschool in the new year?",
+      "body": "Week 1 of a homeschool plan built for your child is free to print, and it only takes about 5 minutes to set up. Reply to this email if there is something you want us to add before January."
+    }
+  ],
+  "chips": {
+    "title": "More to print",
+    "items": [
+      {
+        "label": "Holiday",
+        "path": "/coloring-pages/holiday-coloring-pages/"
+      },
+      {
+        "label": "Hanukkah",
+        "path": "/coloring-pages/hanukkah-coloring-pages/"
+      },
+      {
+        "label": "Name tracing",
+        "path": "/name-tracing/"
+      }
+    ]
+  }
+}
