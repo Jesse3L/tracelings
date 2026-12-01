@@ -771,6 +771,74 @@
       ]
     },
     {
+      "slug": "holiday-coloring-pages",
+      "title": "Holiday Coloring Pages: Hanukkah and Christmas",
+      "primaryKeyword": "holiday coloring pages",
+      "volume": 6600,
+      "sd": 25,
+      "season": "christmas",
+      "publishBy": "2026-12-03",
+      "intro": "These free holiday coloring pages bring Hanukkah and Christmas together on the same page: a Christmas tree beside a menorah, a snowman spinning a dreidel, a plate of holiday cookies, a house with a menorah in one window and a tree in the other, a stack of gifts, a polar bear cub with a jelly doughnut and a candy cane, two penguins sharing a present and a dreidel, and a festive window on a snowy night. They suit families who celebrate both holidays, classrooms with a winter holidays unit, and any kid who likes cozy winter scenes. Every page has thick outlines and big shapes for preschoolers, with patterns and small details for older kids. Hanukkah 2026 begins at sundown on December 4, and each page is a free PDF to print.",
+      "pages": [
+        {
+          "slug": "christmas-tree-and-menorah-coloring-page",
+          "title": "Christmas Tree and Menorah Coloring Page",
+          "prompt": "children's coloring book page, a Christmas tree with round ornaments and a star on top standing next to a table with a Hanukkah menorah with nine candles (the middle candle raised higher), wrapped presents under the tree, a window with snowflakes behind, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Christmas tree with ornaments and presents next to a Hanukkah menorah on a table, holiday coloring page",
+          "description": "A Christmas tree full of round ornaments stands beside a table holding a Hanukkah menorah, with presents underneath and snow falling outside. It is a page for families who light candles and trim a tree in the same month. Count the ornaments, then count the nine candles on the menorah."
+        },
+        {
+          "slug": "snowman-dreidel-coloring-page",
+          "title": "Snowman and Dreidel Coloring Page",
+          "prompt": "children's coloring book page, a happy cartoon snowman with a scarf and a knit hat spinning a big dreidel with blank sides on the snowy ground, a small pine tree and falling snowflakes, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Smiling snowman in a knit hat and scarf spinning a big dreidel in the snow, holiday coloring page",
+          "description": "A grinning snowman in a knit hat gives a big dreidel a spin in the snow. The dreidel's sides are blank, so older kids can add the Hebrew letters nun, gimel, hey and shin. Younger kids can give the scarf and hat matching stripes."
+        },
+        {
+          "slug": "holiday-cookies-coloring-page",
+          "title": "Holiday Cookies Coloring Page",
+          "prompt": "children's coloring book page, a big round plate of holiday cookies: a gingerbread man, a star cookie, a dreidel shaped cookie, a Christmas tree cookie, a candy cane cookie and a six pointed star cookie, with a glass of milk beside the plate, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Plate of holiday cookies shaped like a gingerbread man, star, dreidel, tree, candy cane and Star of David, coloring page",
+          "description": "A plate of cookies waits next to a glass of milk: a gingerbread man, a star, a dreidel, a little tree, a candy cane and a six-pointed Star of David. Color them like frosting, then bake a batch together and see whose cookies match the page."
+        },
+        {
+          "slug": "holiday-house-coloring-page",
+          "title": "Holiday House Coloring Page",
+          "prompt": "children's coloring book page, a cozy house in the snow decorated with a string of round holiday lights along the roof, in the left window a Hanukkah menorah with exactly nine candles (four candles on the left, four on the right, and a taller middle candle), in the right window a decorated Christmas tree, a wreath on the front door, a snowy path and two small pine trees, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Snowy house with holiday lights on the roof, a menorah in one window and a Christmas tree in the other, coloring page",
+          "description": "A snowy house glows with a string of lights along the roof, a menorah in one window and a Christmas tree in the other, and a wreath on the door. Color every light bulb a different color, or make a pattern like red, green, blue and repeat."
+        },
+        {
+          "slug": "holiday-gifts-coloring-page",
+          "title": "Holiday Gifts Coloring Page",
+          "prompt": "children's coloring book page, a stack of wrapped holiday gifts with big bows, one box with a pattern of little dreidels, one with a pattern of little Christmas trees, one with stripes and one with polka dots, blank gift tags, a few sparkles, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Stack of wrapped gifts with big bows, dreidel, tree, striped and polka dot paper and blank tags, coloring page",
+          "description": "A tall stack of presents is wrapped in dreidel paper, tree paper, stripes and polka dots, each with a big bow and a blank gift tag. Kids can write a name on each tag, then decide which present goes to whom."
+        },
+        {
+          "slug": "polar-bear-holiday-coloring-page",
+          "title": "Polar Bear Holiday Coloring Page",
+          "prompt": "children's coloring book page, a cute cartoon polar bear cub wearing a striped scarf and mittens, holding a jelly doughnut in one paw and a candy cane in the other, sitting in the snow with snowflakes, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Smiling polar bear cub in a striped scarf holding a jelly doughnut and a candy cane in the snow, coloring page",
+          "description": "A happy polar bear cub in a striped scarf holds a jelly doughnut, a Hanukkah treat called sufganiyah, in one paw and a candy cane in the other. The big round shapes are easy for toddlers, and the scarf stripes are a good pattern practice for older kids."
+        },
+        {
+          "slug": "penguins-holiday-coloring-page",
+          "title": "Penguins Holiday Coloring Page",
+          "prompt": "children's coloring book page, two cute cartoon penguins in a snowy scene, one wearing a Santa hat and holding a small wrapped present, the other wearing a knit hat and holding a dreidel, a little igloo and snowflakes behind them, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Two penguins in the snow, one in a Santa hat with a present and one in a knit hat with a dreidel, coloring page",
+          "description": "Two penguin friends stand in front of an igloo: one in a Santa hat holding a present, the other in a knit hat holding a dreidel. It is a sweet way to talk about friends and family who celebrate different holidays and share them with each other."
+        },
+        {
+          "slug": "holiday-window-coloring-page",
+          "title": "Holiday Window Coloring Page",
+          "prompt": "children's coloring book page, a festive winter window seen from inside: on the windowsill a Hanukkah menorah with nine candles, a small potted Christmas tree and a stocking hanging below, through the window snowy rooftops, a crescent moon and stars, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Window at night with a menorah and a small Christmas tree on the sill, a stocking below and snowy rooftops outside, coloring page",
+          "description": "A windowsill holds a menorah and a little potted Christmas tree, with a stocking hanging below and snowy rooftops, a crescent moon and stars outside. Color the sky a deep blue and leave the stars and moon bright."
+        }
+      ]
+    },
+    {
       "slug": "simple-coloring-pages",
       "title": "Simple Coloring Pages for Toddlers and Preschool",
       "primaryKeyword": "simple coloring pages",

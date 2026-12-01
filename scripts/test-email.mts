@@ -61,9 +61,12 @@ for (const [key, t] of Object.entries(all)) {
   ok(Buffer.byteLength(t.html) < 90_000, `${key}: html under Gmail clip size (${Buffer.byteLength(t.html)})`);
   ok(!/\{\{|\}\}/.test((t.html + t.text).split(UNSUB).join('')), `${key}: no stray template braces`);
   ok(!/\bname\}|\{name|childName|\{\{name/i.test(t.html), `${key}: no child-name placeholder`);
-  const buttons = (t.html.match(/border-bottom:3px solid/g) ?? []).length;
-  eq(buttons, 1, `${key}: exactly one button`);
-  const hrefs = [...t.html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  // Classic emails have exactly one button; the playful layout (Fredoka headings) allows one or two big buttons.
+  const playful = t.html.includes('family=Fredoka');
+  const buttons = (t.html.match(playful ? /border-bottom:4px solid/g : /border-bottom:3px solid/g) ?? []).length;
+  if (playful) ok(buttons >= 1 && buttons <= 2, `${key}: one or two buttons (${buttons})`); else eq(buttons, 1, `${key}: exactly one button`);
+  if (playful) ok((t.html.match(/<link [^>]*href="([^"]+)"/g) ?? []).every((l) => l.includes('https://fonts.googleapis.com/css2?family=Fredoka')), `${key}: only the font stylesheet is linked in head`);
+  const hrefs = [...t.html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
   for (const h of hrefs) {
     if (h === UNSUB) continue;
     ok(h.startsWith(SITE_URL + '/'), `${key}: link on tracelings.com ${h}`);

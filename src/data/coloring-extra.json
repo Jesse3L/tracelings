@@ -556,6 +556,37 @@
           "a": "Yes. Our free placement check builds week 1 of a preschool or kindergarten plan for your child, and if you pick pets as their theme, the counting and ten frame pages are drawn with puppies, kittens and other pets, and a short story stars your child. It takes about 5 minutes and needs no card. These coloring pages stay free either way."
         }
       ]
+    },
+    "holiday-coloring-pages": {
+      "skills": [
+        "Counting candles, ornaments, cookies, presents and light bulbs",
+        "Making color patterns on scarves, gift wrap and strings of lights",
+        "Talking about how different families celebrate Hanukkah and Christmas"
+      ],
+      "ideas": [
+        "Color the Christmas tree and menorah page together, then point out what each family in your life puts in their window this time of year.",
+        "Bake cookies after coloring the cookie plate, and try to make one in each shape on the page.",
+        "Use the gifts page as a gift tag plan: write a family member's name on each tag, then color the paper you would pick for them.",
+        "Color one page each night of Hanukkah, then keep going with a page a night until Christmas."
+      ],
+      "faq": [
+        {
+          "q": "What is on these holiday coloring pages?",
+          "a": "Eight pages that mix Hanukkah and Christmas: a Christmas tree beside a menorah, a snowman spinning a dreidel, a plate of holiday cookies, a house with a menorah in one window and a tree in the other, a stack of gifts, a polar bear cub with a jelly doughnut and a candy cane, two penguins sharing a present and a dreidel, and a festive window on a snowy night."
+        },
+        {
+          "q": "What age are they for?",
+          "a": "Most pages suit ages 3 to 8. The polar bear, the snowman and the penguins have the biggest open shapes for toddlers and preschoolers. The house, the window and the gifts have more small parts, like light bulbs and patterned paper, for kids who like detail."
+        },
+        {
+          "q": "Can my child color these on a tablet instead of printing?",
+          "a": "Yes, if you are a Tracelings at Home member. Every coloring page has a Color on screen button: tap a space to fill it with color or draw with a finger, then save the picture. The free PDF is always there to print."
+        },
+        {
+          "q": "Do you have pages for just Hanukkah or just Christmas?",
+          "a": "Yes. Our Hanukkah coloring pages (in the Coloring menu) have a menorah, a dreidel, latkes, jelly doughnuts and gelt, and our Christmas coloring pages have a tree, Santa, a reindeer, stockings and more."
+        }
+      ]
     }
   },
   "pages": {
@@ -1318,6 +1349,46 @@
       "talkAbout": "Cats are curious and like to watch anything that moves. Pet goldfish do best in a roomy tank with clean water. Ask your child which pet they would like, and what it would need.",
       "colorTips": "Goldfish are usually orange or gold. Color the water light blue, the plant green and each pebble a different color. The table can be brown or white.",
       "learning": "Fish starts with F. Count the bubbles coming from the fish, then count the pebbles at the bottom of the bowl."
+    },
+    "christmas-tree-and-menorah-coloring-page": {
+      "talkAbout": "Some families celebrate both Hanukkah and Christmas, and some have friends or relatives who celebrate the other one. Hanukkah lasts eight nights, with one more candle lit on the menorah each night, and Christmas is on December 25.",
+      "colorTips": "Try gold or silver for the menorah, a bright star on top of the tree and a different color for every ornament. The snowy window looks great with a pale blue sky.",
+      "learning": "Count the ornaments on the tree, then count the candles on the menorah, and ask which has more."
+    },
+    "snowman-dreidel-coloring-page": {
+      "talkAbout": "A dreidel is a four-sided spinning top played with during Hanukkah. Each side has a Hebrew letter, and where it lands decides whether you take from the pot, add to it or pass.",
+      "colorTips": "Give the hat and scarf matching stripes, and color each side of the dreidel a different color so it looks like it is spinning.",
+      "learning": "Spin a real top or a coin together and count how long it spins before it falls."
+    },
+    "holiday-cookies-coloring-page": {
+      "talkAbout": "Lots of families bake cookies in December, in all kinds of shapes: gingerbread people, stars, trees and dreidels. Cookie cutters turn the same dough into many shapes.",
+      "colorTips": "Color the cookies like frosting: white snow on the tree, red and white stripes on the candy cane, blue and white on the dreidel, and brown for the gingerbread man.",
+      "learning": "Name the shapes on the plate: a star, a triangle on the tree, a square on the dreidel and a circle for the plate."
+    },
+    "holiday-house-coloring-page": {
+      "talkAbout": "In December, many homes put lights on the roof, a menorah in the window during Hanukkah, or a Christmas tree where people passing by can see it.",
+      "colorTips": "Color each light bulb a different color, or make a pattern like red, green, blue and repeat. Leave the snow white and color the house any color your child likes.",
+      "learning": "Count the light bulbs along the roof, then count again by twos."
+    },
+    "holiday-gifts-coloring-page": {
+      "talkAbout": "Giving gifts is part of both holidays. Some families give a small gift on each night of Hanukkah, and many give presents on Christmas morning.",
+      "colorTips": "Pick a different color for each wrapping paper and a bright color for each bow. The blank tags are for writing names.",
+      "learning": "Find the biggest and the smallest present, then put them in order from biggest to smallest."
+    },
+    "polar-bear-holiday-coloring-page": {
+      "talkAbout": "A jelly doughnut, called a sufganiyah, is a fried treat many families eat during Hanukkah, because foods cooked in oil are part of the holiday. Candy canes are a common Christmas treat.",
+      "colorTips": "Leave the bear white or a pale cream, give the scarf bold stripes, and color the jelly peeking out of the doughnut red or purple.",
+      "learning": "Practice a pattern on the scarf: two colors that repeat, then try three."
+    },
+    "penguins-holiday-coloring-page": {
+      "talkAbout": "Friends do not have to celebrate the same holidays to share them. These two penguins are trading a present and a dreidel, so each one learns something new.",
+      "colorTips": "Penguins are black and white, but the hats can be any color. Try a red Santa hat and a blue and white knit hat, and a light blue igloo.",
+      "learning": "Count the snowflakes, then count the blocks on the igloo."
+    },
+    "holiday-window-coloring-page": {
+      "talkAbout": "At night in December, windows often show a menorah's candles or a tree's lights. A menorah is placed where it can be seen so the lights can be shared.",
+      "colorTips": "Color the night sky deep blue or purple, leave the moon and stars light, and use gold or silver for the menorah.",
+      "learning": "Find shapes in the window: rectangles in the panes, a crescent moon, stars and the triangle tree."
     }
   }
 }
