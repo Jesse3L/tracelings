@@ -17,6 +17,9 @@ for (const f of c.free ?? []) if (f.image && !existsSync('public' + f.image)) ba
 for (const it of c.strip?.items ?? []) { if (!existsSync('public' + it.src)) bad.push(`missing strip picture ${it.src}`); if (!page(it.path)) bad.push(`not a built page: ${it.path}`); }
 if (c.strip && ![3, 6].includes(c.strip.items.length)) bad.push('strip: 3 or 6 pictures');
 for (const it of c.chips?.items ?? []) if (!page(it.path)) bad.push(`not a built page: ${it.path}`);
+if (c.blank && !existsSync(`public/email/thumbs/${String(c.blank.page).split('/')[1]}.jpg`)) bad.push(`missing blank page picture for ${c.blank.page} (node scripts/email-thumbs.mjs ${c.blank.page})`);
+for (const pn of c.panels ?? []) if (pn.button && !page(pn.button.path)) bad.push(`not a built page: ${pn.button.path}`);
+if ((c.panels ?? []).length > 2) bad.push('panels: at most 2');
 if (c.colorOnScreen && !page(c.colorOnScreen.path)) bad.push(`not a built page: ${c.colorOnScreen.path}`);
 if (!bad.length) writeFileSync(`/tmp/weekly-${c.date}.html`, weeklyEmail(c).html);
 console.log(bad.length ? bad.map((b) => ' - ' + b).join('\n') : `ok, preview at /tmp/weekly-${c.date}.html`);

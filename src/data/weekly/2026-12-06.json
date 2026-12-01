@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-06",
+  "subject": "A stack of free holiday pages for the weeks before break",
+  "preview": "Blank pages to print or color on a tablet: 20 for Christmas, 16 for Hanukkah and 8 winter favorites.",
+  "hero": {
+    "kicker": "Free to print",
+    "title": "A stack of holiday pages for the weeks ahead",
+    "image": {
+      "src": "/email/hero-blank-holiday.jpg",
+      "alt": "Three blank black and white coloring pages: a snow globe, a Christmas wreath and a row of nine Hanukkah candles"
+    }
+  },
+  "intro": "Hanukkah is underway and Christmas is less than three weeks out. Here are the pages families and classrooms are printing right now. **Every page comes blank**, ready for crayons, markers or paint.",
+  "free": [
+    {
+      "title": "Christmas coloring pages",
+      "badge": "20 pages",
+      "path": "/coloring-pages/christmas-coloring-pages/",
+      "blurb": "Santa, a wreath, a snow globe, an elf, a toy train, cookies for Santa and a nativity scene.",
+      "image": "/email/thumbs/snow-globe-coloring-page.jpg",
+      "alt": "Blank snow globe coloring page"
+    },
+    {
+      "title": "Hanukkah coloring pages",
+      "badge": "16 pages",
+      "path": "/coloring-pages/hanukkah-coloring-pages/",
+      "blurb": "A family lighting the menorah, the dreidel game, latkes and nine candles to color one night at a time.",
+      "image": "/email/thumbs/family-menorah-coloring-page.jpg",
+      "alt": "Blank coloring page of a family watching a menorah"
+    },
+    {
+      "title": "Winter coloring pages",
+      "badge": "8 pages",
+      "path": "/coloring-pages/winter-coloring-pages/",
+      "blurb": "A snowman, hot cocoa, mittens, a penguin and sledding, for snowy days at home or school.",
+      "image": "/email/thumbs/snowman-coloring-page.jpg",
+      "alt": "Blank snowman coloring page"
+    },
+    {
+      "title": "Cookies for Santa",
+      "badge": "New",
+      "path": "/coloring-pages/christmas-coloring-pages/cookies-for-santa-coloring-page/",
+      "blurb": "Cookies, milk and a blank note card by the fireplace, so kids can write their own note.",
+      "image": "/email/thumbs/cookies-for-santa-coloring-page.jpg",
+      "alt": "Blank coloring page of cookies and milk by a fireplace"
+    }
+  ],
+  "blank": {
+    "page": "christmas-coloring-pages/christmas-wreath-coloring-page"
+  },
+  "colorOnScreen": {
+    "path": "/coloring-pages/christmas-coloring-pages/snow-globe-coloring-page/",
+    "focus": "unlimited"
+  },
+  "feature": "storybook",
+  "featureNote": "It downloads right away, so there is no shipping to wait on before Christmas.",
+  "tip": {
+    "title": "Set up a coloring station",
+    "body": "Print five or six pages, set out crayons and a cup of markers, and leave it on the table for the week. Kids drift over on their own, and older siblings can help little ones choose. The [winter pages](/coloring-pages/winter-coloring-pages/) keep working after the holidays."
+  },
+  "panels": [
+    {
+      "tint": "sky",
+      "kicker": "For teachers",
+      "title": "A coloring station for the last week before break",
+      "body": "Every page is free to print for your classroom, on US Letter or A4. Members can print without the daily limit, download a whole set in one PDF, and make a name tracing sheet and name coloring page for every child on a class list.",
+      "button": {
+        "label": "See classroom tools",
+        "path": "/class-pack/"
+      }
+    }
+  ],
+  "chips": {
+    "title": "More for the season",
+    "items": [
+      {
+        "label": "Holiday",
+        "path": "/coloring-pages/holiday-coloring-pages/"
+      },
+      {
+        "label": "New Year's",
+        "path": "/coloring-pages/new-years-coloring-pages/"
+      },
+      {
+        "label": "Name coloring",
+        "path": "/name-coloring-pages/"
+      }
+    ]
+  }
+}

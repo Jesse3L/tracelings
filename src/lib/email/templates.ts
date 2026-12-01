@@ -174,13 +174,14 @@ export type PlaySection =
   | { kind: 'hero'; kicker: string; title: string; image?: { src: string; alt: string } }
   | { kind: 'text'; paras: string[] }
   | { kind: 'cards'; title: string; items: { title: string; path: string; blurb: string; image?: string; alt?: string; cta?: string; badge?: string }[] }
-  | { kind: 'spotlight'; tint: Tint; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string; width: number }; button: { label: string; path: string }; small?: string }
+  | { kind: 'spotlight'; tint: Tint; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string; width: number }; button?: { label: string; path: string }; small?: string }
   | { kind: 'offer'; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string }; button: { label: string; path: string }; small?: string }
   | { kind: 'tip'; title: string; body: string }
   | { kind: 'strip'; title: string; items: { src: string; alt: string; path: string; label: string }[] }
   | { kind: 'chips'; title: string; items: { label: string; path: string }[] }
   | { kind: 'members'; kicker: string; title: string; image?: { src: string; alt: string; width: number }; perks: { icon: string; title: string; body: string }[]; button: { label: string; path: string }; small?: string }
   | { kind: 'forward' }
+  | { kind: 'blank'; title: string; blank: { src: string; alt: string; caption: string }; phone: { src: string; alt: string; caption: string }; steps: { icon: string; title: string; body: string }[] }
   | { kind: 'note'; body: string }
   | { kind: 'sign' };
 interface PlayEmail { subject: string; preview: string; sections: PlaySection[]; medium: string; campaign: string; why: string }
@@ -228,7 +229,7 @@ function sectionHtml(s: PlaySection, e: PlayEmail): string {
     case 'spotlight': {
       const t = TINT[s.tint];
       const text = `${kick(s.kicker, '#ffffff', t.ink)}${h2(s.title, t.ink)}${s.paras.map((p) => `<p style="${PB(16)}">${inlineHtml(p, e.medium, e.campaign)}</p>`).join('')}`
-        + playButton(s.button.label, s.button.path, e)
+        + (s.button ? playButton(s.button.label, s.button.path, e) : '')
         + (s.small ? `<p style="margin:10px 0 0;font-family:${FONT};font-size:13px;line-height:1.5;color:${PLAY.muted};">${inlineHtml(s.small, e.medium, e.campaign)}</p>` : '');
       const inner = s.image
         ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>`
@@ -277,6 +278,15 @@ function sectionHtml(s: PlaySection, e: PlayEmail): string {
         : text;
       return row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="background:${t.bg};border:2px solid ${t.edge};border-radius:24px;"><tr><td style="padding:24px;">${inner}</td></tr></table>`, '12px 24px');
     }
+    case 'blank': {
+      const pic = (x: { src: string; alt: string; caption: string }, w: number) => `<td class="blankcell" valign="bottom" width="50%" style="padding:6px;text-align:center;"><img src="${esc(img(x.src))}" width="${w}" alt="${esc(x.alt)}" style="display:block;width:100%;max-width:${w}px;height:auto;margin:0 auto;border:0;"><p style="margin:8px 0 0;font-family:${HEAD};font-size:15px;line-height:1.3;font-weight:700;color:${PLAY.ink};">${esc(x.caption)}</p></td>`;
+      const steps = s.steps.map((st, i) => { const t = TINT[TINT_ORDER[i % TINT_ORDER.length]]; return `<td class="col" valign="top" width="${Math.floor(100 / s.steps.length)}%" style="padding:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="background:${t.bg};border:2px solid ${t.edge};border-radius:18px;"><tr><td style="padding:14px;text-align:center;">`
+        + `<div style="font-size:26px;line-height:1.1;">${st.icon}</div><p style="margin:6px 0 4px;font-family:${HEAD};font-size:16px;line-height:1.25;font-weight:700;color:${t.ink};">${esc(st.title)}</p>`
+        + `<p style="margin:0;font-family:${FONT};font-size:14px;line-height:1.45;color:${PLAY.body};">${inlineHtml(st.body, e.medium, e.campaign)}</p></td></tr></table></td>`; }).join('');
+      return row(`<div style="text-align:center;">${h2(s.title)}</div>`
+        + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${pic(s.blank, 220)}${pic(s.phone, 150)}</tr></table>`
+        + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>${steps}</tr></table>`, '18px 24px 12px');
+    }
     case 'forward':
       return row(`<p style="margin:0;font-family:${FONT};font-size:15px;line-height:1.55;color:${PLAY.body};text-align:center;">&#128140; Know a family who would like these? <strong>Forward this email</strong> or send them to <a href="${esc(link('/coloring-pages/', e.medium, e.campaign))}" style="color:#2f5fb8;">tracelings.com</a>. Every page is free to print.</p>`, '8px 32px 4px');
     case 'note':
@@ -293,11 +303,12 @@ function sectionText(s: PlaySection, e: PlayEmail): string {
     case 'text': return s.paras.map(t).join('\n\n');
     case 'cards': return `${s.title.toUpperCase()}\n\n${s.items.map((it) => `- ${it.title}: ${t(it.blurb)}\n  ${link(it.path, e.medium, e.campaign)}`).join('\n')}`;
     case 'spotlight': case 'offer':
-      return [`${s.kicker.toUpperCase()}: ${s.title}`, ...s.paras.map(t), `${s.button.label}: ${link(s.button.path, e.medium, e.campaign)}`, ...(s.small ? [t(s.small)] : [])].join('\n\n');
+      return [`${s.kicker.toUpperCase()}: ${s.title}`, ...s.paras.map(t), ...(s.button ? [`${s.button.label}: ${link(s.button.path, e.medium, e.campaign)}`] : []), ...(s.small ? [t(s.small)] : [])].join('\n\n');
     case 'tip': return `TRY THIS WEEK: ${s.title}\n${t(s.body)}`;
     case 'strip': return `${s.title.toUpperCase()}\n${s.items.map((it) => `- ${it.label}: ${link(it.path, e.medium, e.campaign)}`).join('\n')}`;
     case 'chips': return `${s.title}\n${s.items.map((c) => `- ${c.label}: ${link(c.path, e.medium, e.campaign)}`).join('\n')}`;
     case 'members': return [`${s.kicker.toUpperCase()}: ${s.title}`, ...s.perks.map((pk) => `- ${pk.title}: ${t(pk.body)}`), `${s.button.label}: ${link(s.button.path, e.medium, e.campaign)}`, ...(s.small ? [t(s.small)] : [])].join('\n');
+    case 'blank': return [s.title.toUpperCase(), ...s.steps.map((st) => `- ${st.title}: ${t(st.body)}`)].join('\n');
     case 'forward': return `Know a family who would like these? Forward this email or send them to ${link('/coloring-pages/', e.medium, e.campaign)}. Every page is free to print.`;
     case 'note': return t(s.body);
     case 'sign': return 'Happy coloring!\nJesse at Tracelings';
@@ -331,6 +342,7 @@ function renderPlay(e: PlayEmail): EmailContent {
     .cardtitle { font-size:16px !important; }
     .cardblurb { font-size:13px !important; }
     .stripcell { padding:4px !important; }
+    .blankcell { padding:4px !important; }
   }
 </style>
 </head>
@@ -805,7 +817,15 @@ export interface WeeklyContent {
   picture?: { src: string; alt: string; caption: string };  // optional, a free page to show (PNG under public/)
   /** Optional: the members panel (Color on screen, Download all, unlimited downloads, the homeschool weeks). `path` is the
    *  page the phone picture is from. With feature 'program' the panel replaces the separate program offer. */
-  colorOnScreen?: { path: string; note?: string };
+  colorOnScreen?: { path: string; note?: string; focus?: 'coloring' | 'homeschool' | 'unlimited' };
+  /** Optional "Every page comes blank" panel: a blank page beside the same page colored on a tablet, then how to use it
+   *  (print free, color on a tablet as a member, download the whole set). `page` is <collection>/<page> of a coloring page
+   *  whose plain line-art JPEG is at public/email/thumbs/<page>.jpg (scripts/email-thumbs.mjs). */
+  blank?: { page: string };
+  /** Optional extra panels, 0 to 2: a classroom note, a request for feedback, homeschool news. */
+  panels?: { tint: 'sky' | 'mint' | 'peach' | 'butter' | 'lilac' | 'rose'; kicker: string; title: string; body: string; button?: { label: string; path: string } }[];
+  /** Also send to the Teachers list (default true). */
+  teachers?: boolean;
   feature: WeeklyFeature;
   featureNote?: string;      // optional extra line for the offer, written for this week
   tip?: { title: string; body: string };
@@ -830,17 +850,33 @@ const FEATURE: Record<WeeklyFeature, (c: WeeklyContent) => PlaySection> = {
 
 /** The members panel: what Tracelings at Home members get, with one button (week 1 free). */
 function membersSection(c: NonNullable<WeeklyContent['colorOnScreen']>): PlaySection {
+  const P = {
+    color: { icon: '&#127912;', title: 'Color on screen', body: `Every page comes blank. Members can also tap to fill or draw with a finger on a tablet or phone, then save the picture. [Try it on a page](${c.path}).` },
+    unlimited: { icon: '&#8734;', title: 'Unlimited downloads', body: 'Free visitors can print 7 pages a day. Members print as many as they like, and get every page of a collection in one PDF.' },
+    homeschool: { icon: '&#127891;', title: 'A homeschool week built for your child', body: 'At their level, themed on what they love, printed or taught on a tablet. Pre-K and kindergarten now, and we are building first grade next.' },
+  };
+  const order = c.focus === 'homeschool' ? [P.homeschool, P.unlimited, P.color] : c.focus === 'unlimited' ? [P.unlimited, P.color, P.homeschool] : [P.color, P.unlimited, P.homeschool];
+  const titles = { coloring: 'No printer? No problem.', unlimited: 'Print as much as you like', homeschool: 'Homeschool, made for your child' };
   return {
-    kind: 'members', kicker: 'For members', title: 'No printer? No problem.',
+    kind: 'members', kicker: 'For members', title: titles[c.focus ?? 'coloring'],
     image: { src: '/email/color-on-screen-phone.png', alt: 'A phone showing the snowman and dreidel page being colored on screen, with crayon colors and Fill and Crayon buttons', width: 160 },
-    perks: [
-      { icon: '&#127912;', title: 'Color on screen', body: `Tap to fill or draw with a finger on a tablet or phone, then save the picture. [Try it on a page](${c.path}).` },
-      { icon: '&#128218;', title: 'Download a whole set', body: 'Every page of a collection in one PDF, with no daily download limit.' },
-      { icon: '&#127891;', title: 'A homeschool week built for your child', body: 'At their level, themed on what they love, printed or taught on a tablet.' },
-      ...(c.note ? [{ icon: '&#11088;', title: 'This week', body: c.note }] : []),
-    ],
+    perks: [...order, ...(c.note ? [{ icon: '&#11088;', title: 'This week', body: c.note }] : [])],
     button: { label: 'Try week 1 free', path: '/program/' },
-    small: 'Then $14.99 a month or $99 a year for up to 4 kids, through the [Tracelings at Home membership](/membership/). Every page stays free to print one at a time.',
+    small: 'Then $14.99 a month or $99 a year for up to 4 kids, through the [Tracelings at Home membership](/membership/). Every page stays free to print, up to 7 a day.',
+  };
+}
+
+function blankSection(page: string): PlaySection {
+  const slug = page.split('/')[1];
+  return {
+    kind: 'blank', title: 'Every page comes blank',
+    blank: { src: `/email/thumbs/${slug}.jpg`, alt: 'A blank black and white coloring page, ready to print', caption: 'Print it free' },
+    phone: { src: '/email/color-on-screen-phone.png', alt: 'The same kind of page being colored on a phone with a finger', caption: 'Or color it on a tablet' },
+    steps: [
+      { icon: '&#128424;', title: 'Print it', body: 'Black and white line art on US Letter or A4, free for everyone, up to 7 pages a day.' },
+      { icon: '&#128241;', title: 'Color on screen', body: 'Members tap to fill or draw with a finger on an iPad, tablet or phone. No printer needed.' },
+      { icon: '&#128218;', title: 'Get the whole set', body: 'Members download every page of a collection in one PDF, as many as they like.' },
+    ],
   };
 }
 
@@ -853,10 +889,12 @@ export function weeklyEmail(c: WeeklyContent): EmailContent {
     ...(c.strip?.items.length ? [{ kind: 'strip', title: c.strip.title ?? 'New this week', items: c.strip.items } as PlaySection] : []),
     { kind: 'cards', title: 'Free to print this week', items: cards },
     ...(c.picture ? [{ kind: 'spotlight', tint: 'sky', kicker: 'Page of the week', title: c.picture.caption, paras: [], image: { src: c.picture.src, alt: c.picture.alt, width: 200 }, button: { label: 'Print it free', path: c.free[0].path } } as PlaySection] : []),
+    ...(c.blank ? [blankSection(c.blank.page)] : []),
     ...(c.tip ? [{ kind: 'tip', title: c.tip.title, body: c.tip.body } as PlaySection] : []),
     ...(members ? [members] : []),
     // The members panel already offers the homeschool week, so the program offer would repeat it.
     ...(members && c.feature === 'program' ? [] : [FEATURE[c.feature](c)]),
+    ...(c.panels ?? []).map((pn) => ({ kind: 'spotlight', tint: pn.tint, kicker: pn.kicker, title: pn.title, paras: [pn.body], button: pn.button } as PlaySection)),
     ...(c.chips?.items.length ? [{ kind: 'chips', title: c.chips.title ?? 'More to print', items: c.chips.items } as PlaySection] : []),
     { kind: 'forward' },
     { kind: 'sign' },
