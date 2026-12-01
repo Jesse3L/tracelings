@@ -83,7 +83,7 @@ export interface ThemeScenes {
 }
 
 /** Shared style for every scene picture. */
-export const SCENE_STYLE = 'Simple clean black and white coloring book line art for young children, bold even outlines, no shading, no text, white background, one scene filling a 4:3 landscape frame. Friendly and calm: soft closed-mouth smiles, no teeth showing, nothing scary. Characters face the viewer or each other. Draw only the characters and things in the scene; no other people and no child. Vehicles and trains have no faces. Character names are for reference only and never appear in the picture.';
+export const SCENE_STYLE = 'Simple clean black and white coloring book line art for young children, bold even outlines, no shading, no text, white background, one scene filling a 4:3 landscape frame. Friendly and calm: soft closed-mouth smiles, no teeth showing, nothing scary. Characters face the viewer or each other. Draw only the characters and things in the scene; no other people and no child. Vehicles and trains have no faces. Character names are for reference only and never appear in the picture. Anatomy must be correct: every animal has its real number of legs (four for a reindeer, deer, bear, dog, cat, horse or dinosaur on four legs; two for a bird or penguin), never an extra leg, arm, tail, ear or eye; an animal that waves or lifts a leg stands on its remaining legs, so the total stays the same; a snowman has exactly two stick arms.';
 
 // ---------- builders ----------
 

@@ -32,7 +32,7 @@ export const CHRISTMAS_SCENES: BookScene[] = [
   D('solve-star-top', 'Pip stretches her neck up tall beside a big pine tree and sets a big five-pointed star on the very top of the tree with her antlers, while Snug and Flake watch and smile.', ['Pip', 'Snug', 'Flake']),
   D('cel-dance', 'Pip, Flake and Snug dance in a circle in the snow around a big pine tree that has a five-pointed star on top.', ['Pip', 'Flake', 'Snug']),
   D('rest-night', 'At night, Pip, Flake and Snug sit close together in the snow beside a big pine tree with a five-pointed star on top. A round moon and small stars are in the sky. They look sleepy and happy.', ['Pip', 'Flake', 'Snug']),
-  D('end-wave', 'Pip, Flake and Snug stand in a row in the snow and wave goodbye toward the viewer.', ['Pip', 'Flake', 'Snug']),
+  D('end-wave', 'Pip, Flake and Snug stand in a row in the snow and wave goodbye toward the viewer. Pip stands on three legs and lifts one front leg to wave (four legs in all), Flake waves one stick arm, and Snug waves one front paw.', ['Pip', 'Flake', 'Snug']),
   D('find-wind', 'A gust of wind lifts Flake\'s knit hat up off his head into the air. Flake looks up at the hat with wide eyes. Swirly wind lines and snowflakes fill the air.', ['Flake']),
   D('prob-hat-tree', 'Flake\'s knit hat hangs on a high branch of a big pine tree, far above Flake, who stands below without his hat and looks up at it.', ['Flake']),
   D('try-snowball', 'Snug throws a snowball up toward a knit hat that hangs on a high branch of a big pine tree, and the snowball flies past the hat.', ['Snug']),
