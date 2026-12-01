@@ -438,7 +438,7 @@
       "sd": 31,
       "season": "christmas",
       "publishBy": "2026-10-20",
-      "intro": "Our free Christmas coloring pages are made for small hands and busy December days. You'll find Santa, reindeer, gingerbread cookies, stockings and a quiet nativity scene, all drawn with thick lines and roomy shapes that toddlers and early elementary kids can actually finish. Print them for a classroom party, slip a few into an advent activity calendar, or keep a pile on the kitchen table while cookies bake. Every page is a free PDF sized for standard letter paper.",
+      "intro": "Our free Christmas coloring pages are made for small hands and busy December days. There are 20 pages: Santa, a reindeer, a gingerbread man, stockings, a wreath, candy canes, a snow globe, a kitten in a Santa hat, a puppy in a present, an elf, a toy train, cookies for Santa, an angel and a quiet nativity scene, all drawn with thick lines and roomy shapes that toddlers and early elementary kids can actually finish. Print them for a classroom party, slip a few into an advent activity calendar, or keep a pile on the kitchen table while cookies bake. Every page is a free PDF for US Letter or A4.",
       "pages": [
         {
           "slug": "santa-claus-coloring-page",
@@ -495,6 +495,90 @@
           "prompt": "children's coloring book page, a simple nativity scene in a wooden stable with Mary, Joseph, baby Jesus in a manger, a sheep, a donkey and a bright star above, thick clean black outlines, no shading, no grayscale, white background, simple shapes, large areas to color, portrait 8.5x11",
           "alt": "Simple nativity scene with Mary, Joseph and baby Jesus in a stable to color",
           "description": "A gentle nativity scene shows Mary, Joseph and baby Jesus in a stable under a bright star. It pairs well with a Sunday school lesson or a family reading of the Christmas story. Soft blues and browns keep it peaceful."
+        },
+        {
+          "slug": "christmas-cat-coloring-page",
+          "title": "Christmas Cat Coloring Page",
+          "prompt": "children's coloring book page, a cute cartoon kitten wearing a Santa hat sitting next to a small decorated Christmas tree, playing with a ball ornament, a few presents, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Kitten in a Santa hat batting an ornament on a small Christmas tree with presents, coloring page",
+          "description": "A kitten in a Santa hat reaches up to bat a round ornament on a little Christmas tree, with presents stacked below. Anyone who has a cat knows this scene. Give the kitten stripes, spots or a coat like your own pet's."
+        },
+        {
+          "slug": "christmas-puppy-coloring-page",
+          "title": "Christmas Puppy Coloring Page",
+          "prompt": "children's coloring book page, a cute cartoon puppy with floppy ears peeking out of an open wrapped present box with a big bow, a few small presents and holly around it, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Smiling puppy with floppy ears peeking out of an open present box with a big bow, coloring page",
+          "description": "A happy puppy pops out of an open present box, paws on the edge and a big bow on the lid, with holly and small gifts all around. It is one of the easiest pages in the set, with big shapes for little hands."
+        },
+        {
+          "slug": "christmas-wreath-coloring-page",
+          "title": "Christmas Wreath Coloring Page",
+          "prompt": "children's coloring book page, a big round Christmas wreath with pine branches, holly leaves and berries, pinecones, a few round ornaments and a large bow at the bottom, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Round Christmas wreath with pine branches, holly, pinecones, ornaments and a big bow, coloring page",
+          "description": "A big round wreath is full of pine branches, holly leaves and berries, pinecones and a few ornaments, with a large bow at the bottom. Hang the finished page on a door or a window just like a real wreath."
+        },
+        {
+          "slug": "candy-cane-coloring-page",
+          "title": "Candy Cane Coloring Page",
+          "prompt": "children's coloring book page, three big striped candy canes tied together with a ribbon bow and holly leaves, a few peppermint candies around them, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Three striped candy canes tied with a ribbon bow and holly, with peppermint candies, coloring page",
+          "description": "Three striped candy canes are tied together with a ribbon bow and a sprig of holly, with round peppermints scattered around them. The stripes make it a good page for practicing a pattern."
+        },
+        {
+          "slug": "snow-globe-coloring-page",
+          "title": "Snow Globe Coloring Page",
+          "prompt": "children's coloring book page, a big snow globe on a round base, inside it a little house with a snowy roof, two pine trees and a small snowman, snowflakes inside the globe, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Snow globe with a little snowy house, two pine trees and a snowman inside, coloring page",
+          "description": "A big snow globe holds a tiny winter world: a little house with a snowy roof, two pine trees and a snowman, with snowflakes floating inside the glass. The round shape and small details make it a favorite for older kids."
+        },
+        {
+          "slug": "santa-sleigh-coloring-page",
+          "title": "Santa's Sleigh Coloring Page",
+          "prompt": "children's coloring book page, Santa's empty wooden sleigh piled high with wrapped presents and a big toy sack, parked in the snow beside a pine tree, no animals, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Santa's wooden sleigh piled high with wrapped presents and a toy sack beside a pine tree, coloring page",
+          "description": "Santa's sleigh sits parked in the snow, piled high with wrapped presents and a big toy sack, next to a snowy pine tree. Kids can color every present a different way and decide who each one is for."
+        },
+        {
+          "slug": "christmas-elf-coloring-page",
+          "title": "Christmas Elf Coloring Page",
+          "prompt": "children's coloring book page, a cheerful cartoon Christmas elf child with pointy ears, a pointy hat with a bell and curly shoes, wrapping a present at a small table, ribbon and a roll of paper, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Smiling elf in a pointy hat with a bell wrapping a polka dot present at a small table, coloring page",
+          "description": "A cheerful elf in a pointy hat with a bell ties a bow on a polka dot present, with a roll of wrapping paper and ribbon on the table. Pointy ears, curly shoes and striped stockings give kids lots to color."
+        },
+        {
+          "slug": "christmas-bells-coloring-page",
+          "title": "Christmas Bells Coloring Page",
+          "prompt": "children's coloring book page, two big Christmas bells tied together with a ribbon bow, holly leaves and berries above them, small stars around, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Two Christmas bells tied with a ribbon bow under holly leaves and berries, with stars, coloring page",
+          "description": "Two big bells hang together from a ribbon bow, topped with holly leaves and berries and surrounded by little stars. The large shapes work well for toddlers, and the holly adds detail for older kids."
+        },
+        {
+          "slug": "cookies-for-santa-coloring-page",
+          "title": "Cookies for Santa Coloring Page",
+          "prompt": "children's coloring book page, a plate of cookies and a glass of milk on a small table next to a fireplace with two hanging stockings, a note card with no writing, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Plate of cookies, a glass of milk and a blank note on a table by a fireplace with two stockings, coloring page",
+          "description": "A plate of cookies and a glass of milk wait on a little table by the fireplace, with two stockings hanging from the mantel and a blank note card. Kids can write their own note to Santa on the card."
+        },
+        {
+          "slug": "christmas-angel-coloring-page",
+          "title": "Christmas Angel Coloring Page",
+          "prompt": "children's coloring book page, a sweet simple cartoon Christmas angel girl with small feathered wings, a long dress, a halo, holding a star in both hands, with clouds and stars, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Smiling angel with small feathered wings and a halo holding a star among clouds and stars, coloring page",
+          "description": "A sweet angel with small feathered wings and a halo holds a star in both hands, with clouds and stars all around. It is a gentle page for families who tell the Christmas story at home."
+        },
+        {
+          "slug": "christmas-teddy-bear-coloring-page",
+          "title": "Christmas Teddy Bear Coloring Page",
+          "prompt": "children's coloring book page, a cute teddy bear sitting and wearing a Santa hat and a scarf, holding a candy cane, presents beside it, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Teddy bear in a Santa hat and striped scarf holding a candy cane next to presents, coloring page",
+          "description": "A cuddly teddy bear in a Santa hat and a striped scarf sits beside a pile of presents, holding a candy cane. The big round shapes are perfect for toddlers and preschoolers."
+        },
+        {
+          "slug": "christmas-train-coloring-page",
+          "title": "Christmas Train Coloring Page",
+          "prompt": "children's coloring book page, a toy train with an engine and two cars carrying wrapped presents and a small Christmas tree, on a track, the train has no face, snowflakes, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Toy train with an engine and two cars carrying presents and a small Christmas tree on a track, coloring page",
+          "description": "A toy train chugs along a track with an engine and two cars full of wrapped presents and a little Christmas tree, while snow falls. It is a fun page for kids who love trains."
         }
       ]
     },
@@ -710,7 +794,7 @@
       "sd": 22,
       "season": "hanukkah",
       "publishBy": "2026-11-01",
-      "intro": "Celebrate the Festival of Lights with these free Hanukkah coloring pages. The set includes a menorah with all nine candles, a spinning dreidel, latkes, jelly doughnuts and chocolate gelt, each drawn simply enough for preschoolers and still fun for older kids. Use them to explain the holiday's story, keep little ones busy before candle lighting, or decorate a classroom for a winter holidays unit. Hanukkah 2026 begins at sundown on December 4. Every page is a free PDF.",
+      "intro": "Celebrate the Festival of Lights with these 16 free Hanukkah coloring pages. The set includes a menorah with all nine candles, a family watching the candles, a spinning dreidel and the dreidel game, latkes, jelly doughnuts, chocolate gelt, a holiday dinner table, the little oil lamp from the Hanukkah story, a row of candles to color one night at a time, presents, a kitten and a teddy bear. Each is drawn simply enough for preschoolers and still fun for older kids. Use them to explain the holiday's story, keep little ones busy before candle lighting, or decorate a classroom for a winter holidays unit. Hanukkah 2026 begins at sundown on December 4. Every page is a free PDF.",
       "pages": [
         {
           "slug": "menorah-coloring-page",
@@ -767,6 +851,62 @@
           "prompt": "children's coloring book page, the words HAPPY HANUKKAH in big rounded bubble letters with a small menorah and a dreidel below, thick clean black outlines, no shading, no grayscale, white background, simple shapes, large areas to color, portrait 8.5x11",
           "alt": "Happy Hanukkah bubble letters with menorah and dreidel to color",
           "description": "Big bubble letters spell Happy Hanukkah above a small menorah and dreidel. This page makes an easy homemade card, so fold it in half after coloring. Kids just learning letters can trace each one before filling it in."
+        },
+        {
+          "slug": "family-menorah-coloring-page",
+          "title": "Family Menorah Coloring Page",
+          "prompt": "children's coloring book page, a cozy family scene: a smiling grown-up and a young child standing side by side watching a Hanukkah menorah with nine candles (four left, four right, a taller middle candle) on a table by a window, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "A grown-up and a young child side by side watching a nine-candle menorah on a table by a window, coloring page",
+          "description": "A grown-up and a young child stand side by side, smiling at a menorah with nine candles on a table by the window. It is a warm page for talking about lighting candles together each night of Hanukkah."
+        },
+        {
+          "slug": "dreidel-game-coloring-page",
+          "title": "Dreidel Game Coloring Page",
+          "prompt": "children's coloring book page, two smiling children sitting on the floor playing the dreidel game, a spinning dreidel between them and a pile of round coins, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Two children sitting on the floor spinning a dreidel with a pile of coins between them, coloring page",
+          "description": "Two children sit on the floor playing the dreidel game, with a spinning dreidel and a pile of coins between them. Print two copies and color them while you play a real round."
+        },
+        {
+          "slug": "hanukkah-presents-coloring-page",
+          "title": "Hanukkah Presents Coloring Page",
+          "prompt": "children's coloring book page, a stack of wrapped Hanukkah presents with bows, the wrapping paper has patterns of little dreidels and six-pointed stars, blank gift tags, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Stack of wrapped presents with dreidel and six-pointed star wrapping paper and blank tags, coloring page",
+          "description": "A stack of presents is wrapped in paper covered with little dreidels and six-pointed stars, with bows and blank gift tags. Kids can write a name on each tag."
+        },
+        {
+          "slug": "hanukkah-dinner-coloring-page",
+          "title": "Hanukkah Dinner Coloring Page",
+          "prompt": "children's coloring book page, a holiday table with a plate of latkes, a bowl of applesauce, a bowl of sour cream, jelly doughnuts on a plate and a menorah with nine candles (four left, four right, a taller middle candle), thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Holiday table with latkes, applesauce, sour cream, jelly doughnuts and a nine-candle menorah, coloring page",
+          "description": "A holiday table is set with a plate of latkes, a bowl of applesauce, a bowl of sour cream, jelly doughnuts and a menorah. It is a page for talking about Hanukkah foods before a family dinner."
+        },
+        {
+          "slug": "hanukkah-cat-coloring-page",
+          "title": "Hanukkah Cat Coloring Page",
+          "prompt": "children's coloring book page, a cute cartoon kitten batting at a spinning dreidel on a rug, a few round chocolate coins nearby, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Kitten batting a spinning dreidel on a rug with chocolate coins nearby, coloring page",
+          "description": "A playful kitten bats at a spinning dreidel on a rug, with a few chocolate coins nearby. Big simple shapes make it a good page for younger kids."
+        },
+        {
+          "slug": "hanukkah-candles-coloring-page",
+          "title": "Hanukkah Candles Coloring Page",
+          "prompt": "children's coloring book page, a close-up row of nine tall candles with flames, the middle candle taller, each candle decorated with a different simple pattern such as stripes, dots, zigzags and stars, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Row of nine tall candles with flames, the middle one taller, each with a different pattern, coloring page",
+          "description": "Nine tall candles stand in a row with the middle one taller, each decorated with its own pattern of stripes, dots, zigzags or stars. Color one candle each night of Hanukkah as a countdown."
+        },
+        {
+          "slug": "hanukkah-oil-lamp-coloring-page",
+          "title": "Hanukkah Oil Lamp Coloring Page",
+          "prompt": "children's coloring book page, a small old-fashioned clay oil lamp with a single flame, sitting on a stone, a jug of olive oil and olive branches beside it, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Small clay oil lamp with one flame beside a jug of olive oil and olive branches, coloring page",
+          "description": "A small clay oil lamp burns with a single flame beside a jug of olive oil and a few olive branches. It is a good page for telling the Hanukkah story about the little bit of oil that lasted eight nights."
+        },
+        {
+          "slug": "hanukkah-teddy-bear-coloring-page",
+          "title": "Hanukkah Teddy Bear Coloring Page",
+          "prompt": "children's coloring book page, a cute teddy bear sitting and holding a dreidel in one paw and a bag of chocolate coins in the other, a menorah with nine candles beside it, thick clean black outlines, no shading, no grayscale, no text, white background, simple shapes, large areas to color, portrait",
+          "alt": "Teddy bear holding a dreidel and a bag of chocolate coins next to a nine-candle menorah, coloring page",
+          "description": "A cuddly teddy bear holds a dreidel in one paw and a bag of chocolate coins in the other, sitting next to a menorah. The big round shapes are easy for toddlers."
         }
       ]
     },

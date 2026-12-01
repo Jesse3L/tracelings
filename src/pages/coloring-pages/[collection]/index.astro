@@ -4,6 +4,7 @@ import { SITE } from '../../../config';
 import { getCollections } from '../../../lib/coloring-data';
 import { fitTitle } from '../../../lib/seo';
 import extra from '../../../data/coloring-extra.json';
+import CollectionDownloadAll from '../../../components/CollectionDownloadAll.tsx';
 import ThemeFreeWeekCard, { COLORING_THEMES } from '../../../components/site/ThemeFreeWeekCard.tsx';
 import { publishedThemes } from '../../../lib/pseoThemes';
 
@@ -127,6 +128,10 @@ const schema = [
       <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">{c.title}</span></h1>
       <p class="mt-4 text-lg text-muted leading-relaxed">{c.intro}</p>
     </header>
+
+    {c.pages.length >= 4 && (
+      <div class="mb-8 max-w-4xl"><CollectionDownloadAll client:visible slug={c.slug} title={c.title} pages={c.pages.map((p) => ({ src: p.src, title: p.title }))} /></div>
+    )}
 
     <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
       {c.pages.map((p, i) => (
