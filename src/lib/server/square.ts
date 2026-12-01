@@ -1,7 +1,7 @@
 // Minimal Square REST client (server only). Needs SQUARE_ACCESS_TOKEN; optional SQUARE_ENV=sandbox, SQUARE_LOCATION_ID, SQUARE_VERSION.
 import { createHmac } from 'node:crypto';
 
-const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
+const env = (k: string): string | undefined => ((import.meta.env ?? {}) as Record<string, string | undefined>)[k] ?? process.env[k];
 
 export const squareConfigured = () => Boolean(env('SQUARE_ACCESS_TOKEN'));
 
@@ -121,8 +121,57 @@ export async function clubVariation(): Promise<Variation | undefined> {
   return (await planVariations()).find((v) => v.cents === CLUB.cents && v.cadence === CLUB.cadence);
 }
 
+// ---------- Failed renewals ----------
+// When a renewal charge is declined, Square leaves the subscription ACTIVE and the renewal invoice UNPAID. So an
+// ACTIVE status alone is not proof of payment: a subscription whose renewal invoice is still unpaid more than
+// GRACE_DAYS after its due date loses access until it is paid. Inside the grace period the member keeps access and
+// the account page shows the invoice's pay link.
+export const GRACE_DAYS = Number(env('BILLING_GRACE_DAYS') ?? '') || 5;
+const UNPAID = new Set(['UNPAID', 'PARTIALLY_PAID', 'FAILED']);
+
+export interface PastDue { invoiceId: string; dueDate: string; lockOn: string; payUrl: string | null; locked: boolean }
+
+/** YYYY-MM-DD plus n days (calendar arithmetic, no time zone). */
+export const addDaysYmd = (ymd: string, n: number) => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+
+/** Decides from a subscription's invoices (newest first) whether its latest renewal is unpaid and past due. Pure, for tests. */
+export function pastDueFrom(invoices: any[], subId: string, today: string, graceDays = GRACE_DAYS): PastDue | undefined {
+  const mine = invoices.filter((i) => i?.subscription_id === subId && i?.status !== 'DRAFT' && i?.status !== 'CANCELED');
+  const latest = mine[0];
+  if (!latest || !UNPAID.has(latest.status)) return undefined;
+  const due: string | undefined = latest.payment_requests?.[0]?.due_date ?? latest.scheduled_at?.slice(0, 10) ?? latest.created_at?.slice(0, 10);
+  if (!due || !/^\d{4}-\d{2}-\d{2}$/.test(due) || due >= today) return undefined; // not due yet, or due today (Square may still be charging)
+  const lockOn = addDaysYmd(due, graceDays);
+  return { invoiceId: String(latest.id), dueDate: due, lockOn, payUrl: latest.public_url ?? null, locked: today >= lockOn };
+}
+
+const invoiceCache = new Map<string, { at: number; v: PastDue | undefined }>();
+let invoiceReadWarned = false;
+
+/** The past-due renewal of one subscription, if any. Fails open (undefined) when Square can't be asked. */
+export async function pastDueFor(sub: Sub): Promise<PastDue | undefined> {
+  const hit = invoiceCache.get(sub.id);
+  if (hit && Date.now() - hit.at < 10 * 60_000) return hit.v;
+  try {
+    const r = await sq<any>('/v2/invoices/search', { body: {
+      query: { filter: { location_ids: [await locationId()], customer_ids: [sub.customer_id] }, sort: { field: 'INVOICE_SORT_DATE', order: 'DESC' } },
+      limit: 20,
+    } });
+    const v = pastDueFrom(r.invoices ?? [], sub.id, chicagoToday());
+    invoiceCache.set(sub.id, { at: Date.now(), v });
+    if (invoiceCache.size > 2000) invoiceCache.clear();
+    return v;
+  } catch (e) {
+    // Never lock a paying member out because Square is slow or the token can't read invoices.
+    const status = (e as SquareError).status;
+    if (!invoiceReadWarned || status !== 403) console.error('square invoice check failed', status ?? (e as Error).message, status === 401 || status === 403 ? '(token needs INVOICES_READ)' : '');
+    if (status === 403) invoiceReadWarned = true;
+    return undefined;
+  }
+}
+
 /** The best current subscription of one kind: 'program' (default; every plan except the club) or 'club'. */
-export async function activeMembership(customerIds: string[], kind: MembershipKind = 'program'): Promise<(Sub & { plan?: PlanKey }) | undefined> {
+export async function activeMembership(customerIds: string[], kind: MembershipKind = 'program'): Promise<(Sub & { plan?: PlanKey; pastDue?: PastDue }) | undefined> {
   // In-page checkouts pay the first period up front and start the subscription at the end of it, so a member can be
   // PENDING for that first period, or CANCELED before it starts after canceling: both still have paid access.
   const today = chicagoToday();
@@ -138,8 +187,40 @@ export async function activeMembership(customerIds: string[], kind: MembershipKi
   const withPlan = await Promise.all(subs.map(async (s) => ({ ...s, plan: await planForVariation(s.plan_variation_id) })));
   const known = kind === 'club' ? withPlan : withPlan.filter((s) => s.plan !== undefined);
   if (!known.length) return undefined;
-  known.sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''));
-  return known[0];
+  // An ACTIVE subscription whose renewal went unpaid past the grace period no longer counts.
+  const checked = await Promise.all(known.map(async (s) => ({ ...s, pastDue: s.status === 'ACTIVE' ? await pastDueFor(s) : undefined })));
+  const usable = checked.filter((s) => !s.pastDue?.locked);
+  if (!usable.length) return undefined;
+  usable.sort((a, b) => (b.created_at ?? '').localeCompare(a.created_at ?? ''));
+  return usable[0];
+}
+
+/** A renewal that locked these customers out (ACTIVE in Square, unpaid past the grace period), for the account page. */
+export async function lockedRenewal(customerIds: string[]): Promise<PastDue | undefined> {
+  const subs = (await subscriptionsFor(customerIds)).filter((s) => s.status === 'ACTIVE');
+  for (const s of subs) {
+    const p = await pastDueFor(s);
+    if (p?.locked) return p;
+  }
+  return undefined;
+}
+
+/** Every ACTIVE subscription at this location (for the daily billing check). */
+export async function allActiveSubscriptions(): Promise<Sub[]> {
+  const out: Sub[] = [];
+  let cursor: string | undefined;
+  do {
+    const r = await sq<any>('/v2/subscriptions/search', { body: { cursor, limit: 200, query: { filter: { location_ids: [await locationId()] } } } });
+    for (const s of r.subscriptions ?? []) if (s.status === 'ACTIVE') out.push(s);
+    cursor = r.cursor;
+  } while (cursor);
+  return out;
+}
+
+export async function customerEmail(customerId: string): Promise<string | undefined> {
+  const r = await sq<any>(`/v2/customers/${encodeURIComponent(customerId)}`);
+  const e = r.customer?.email_address;
+  return typeof e === 'string' && e.includes('@') ? e.trim().toLowerCase() : undefined;
 }
 
 export async function cardLast4s(customerId: string): Promise<string[]> {

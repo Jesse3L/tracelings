@@ -47,6 +47,7 @@ const subs: any[] = [
   { id: 'S_TWO_new', customer_id: 'C_TWO_B', plan: 'program-annual', status: 'ACTIVE', charged_through_date: '2027-10-01', created_at: ago(3) },
   { id: 'S_PEND', customer_id: 'C_PEND', plan: 'program-monthly', status: 'PENDING', created_at: ago(0.01) },
 ];
+const invoices: any[] = [];
 const orders: Record<string, any> = {};
 let orderN = 0;
 const cards: Record<string, string[]> = { C_M1: ['4242'], C_M2: ['1111'], C_LAP: ['4242'], C_CXL: ['4242'], C_FAM: ['5555'], C_CLS: ['5555'], C_FND: ['5555'], C_FRESH: ['9999'], C_TWO_A: ['1234'], C_TWO_B: ['5678'], C_PEND: ['2222'] };
@@ -103,9 +104,22 @@ http.createServer(async (req, res) => {
     return send(res, 200, { customers: (people[email]?.cids ?? []).map((id) => ({ id })) });
   }
   if (u.pathname === '/v2/subscriptions/search') {
-    const ids: string[] = JSON.parse(b).query.filter.customer_ids;
-    return send(res, 200, { subscriptions: subs.filter((s) => ids.includes(s.customer_id)).map((s) => ({ ...s, plan_variation_id: s.variation ?? varIdFor(s.plan) })) });
+    const ids: string[] | undefined = JSON.parse(b).query.filter.customer_ids;
+    return send(res, 200, { subscriptions: subs.filter((s) => !ids || ids.includes(s.customer_id)).map((s) => ({ ...s, plan_variation_id: s.variation ?? varIdFor(s.plan) })) });
   }
+  // Renewal invoices. Test hook: POST /__invoice {"sub","status","due"} adds one (newest first).
+  if (u.pathname === '/__invoice') {
+    const j = JSON.parse(b); const s = subs.find((x) => x.id === j.sub);
+    if (!s) return send(res, 404, {});
+    invoices.unshift({ id: `INV_${invoices.length + 1}`, subscription_id: s.id, customer_id: s.customer_id, status: j.status ?? 'UNPAID', public_url: 'https://squareup.com/pay-invoice/mock', payment_requests: [{ due_date: j.due }] });
+    return send(res, 200, { ok: true });
+  }
+  if (u.pathname === '/v2/invoices/search') {
+    const cid: string = JSON.parse(b).query.filter.customer_ids?.[0];
+    return send(res, 200, { invoices: invoices.filter((i) => i.customer_id === cid) });
+  }
+  const cust = u.pathname.match(/^\/v2\/customers\/([^/]+)$/);
+  if (cust) { const id = decodeURIComponent(cust[1]); const email = Object.entries(people).find(([, p]) => p.cids.includes(id))?.[0]; return email ? send(res, 200, { customer: { id, email_address: email } }) : send(res, 404, { errors: [{ code: 'NOT_FOUND' }] }); }
   const m = u.pathname.match(/^\/v2\/subscriptions\/([^/]+)\/cancel$/);
   if (m) { const s = subs.find((x) => x.id === decodeURIComponent(m[1])); if (!s) return send(res, 404, { errors: [{ code: 'NOT_FOUND' }] }); s.canceled_date = s.charged_through_date ?? '2026-11-16'; return send(res, 200, { subscription: { ...s, plan_variation_id: s.variation ?? varIdFor(s.plan) } }); }
   if (u.pathname === '/v2/cards') return send(res, 200, { cards: (cards[u.searchParams.get('customer_id') ?? ''] ?? []).map((l) => ({ last_4: l, enabled: true })) });

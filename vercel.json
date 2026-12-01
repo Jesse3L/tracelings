@@ -8,6 +8,10 @@
     {
       "path": "/api/cron/weekly-email/",
       "schedule": "0 23 * * 0"
+    },
+    {
+      "path": "/api/cron/billing-check/",
+      "schedule": "20 15 * * *"
     }
   ]
 }
