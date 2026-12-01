@@ -1,21 +1,117 @@
 {
   "date": "2026-11-29",
-  "subject": "Hanukkah and Christmas pages to color, on paper or on screen",
-  "preview": "8 new pages with menorahs, trees, dreidels and snowmen, plus coloring on a tablet or phone for members.",
+  "subject": "28 new Hanukkah and Christmas pages to color, on paper or on screen",
+  "preview": "Menorahs, trees, dreidels, snow globes and a kitten in a Santa hat. Hanukkah starts Friday.",
   "hero": {
     "kicker": "Hanukkah starts Friday",
     "title": "Hanukkah and Christmas, ready to color",
-    "image": { "src": "/email/holiday-hero.jpg", "alt": "Four new holiday coloring pages colored in bright colors: a snowman spinning a dreidel, a Christmas tree beside a menorah, two penguins with a present and a dreidel, and a house with a menorah and a tree in its windows" }
+    "image": {
+      "src": "/email/holiday-hero.jpg",
+      "alt": "Three new holiday coloring pages colored in bright colors: a snowman spinning a dreidel, a house with a menorah and a Christmas tree in its windows, and two penguins with a present and a dreidel"
+    }
   },
-  "intro": "Hanukkah begins at sundown this Friday, December 4, and Christmas is about three weeks away. We drew **8 new pages that bring both holidays together**, and every coloring page on Tracelings can now be colored on a tablet or phone too.",
+  "intro": "Hanukkah begins at sundown this Friday, December 4, and Christmas is about three weeks away. We just drew **28 new holiday pages**, from a family lighting the menorah to a kitten in a Santa hat, and every coloring page can now be colored on a tablet or phone too.",
+  "strip": {
+    "title": "New this week",
+    "items": [
+      {
+        "src": "/email/thumbs/christmas-cat-coloring-page.jpg",
+        "alt": "Kitten in a Santa hat batting an ornament, colored in",
+        "path": "/coloring-pages/christmas-coloring-pages/christmas-cat-coloring-page/",
+        "label": "Christmas kitten"
+      },
+      {
+        "src": "/email/thumbs/hanukkah-cat-coloring-page.jpg",
+        "alt": "Kitten batting a spinning dreidel, colored in",
+        "path": "/coloring-pages/hanukkah-coloring-pages/hanukkah-cat-coloring-page/",
+        "label": "Hanukkah kitten"
+      },
+      {
+        "src": "/email/thumbs/snow-globe-coloring-page.jpg",
+        "alt": "Snow globe with a little house and snowman, colored in",
+        "path": "/coloring-pages/christmas-coloring-pages/snow-globe-coloring-page/",
+        "label": "Snow globe"
+      },
+      {
+        "src": "/email/thumbs/hanukkah-candles-coloring-page.jpg",
+        "alt": "Row of nine patterned candles, colored in",
+        "path": "/coloring-pages/hanukkah-coloring-pages/hanukkah-candles-coloring-page/",
+        "label": "Nine candles"
+      },
+      {
+        "src": "/email/thumbs/candy-cane-coloring-page.jpg",
+        "alt": "Three striped candy canes with a bow, colored in",
+        "path": "/coloring-pages/christmas-coloring-pages/candy-cane-coloring-page/",
+        "label": "Candy canes"
+      },
+      {
+        "src": "/email/thumbs/hanukkah-teddy-bear-coloring-page.jpg",
+        "alt": "Teddy bear with a dreidel and gelt beside a menorah, colored in",
+        "path": "/coloring-pages/hanukkah-coloring-pages/hanukkah-teddy-bear-coloring-page/",
+        "label": "Hanukkah bear"
+      }
+    ]
+  },
   "free": [
-    { "title": "Hanukkah and Christmas pages", "path": "/coloring-pages/holiday-coloring-pages/", "blurb": "New: a tree beside a menorah, a snowman spinning a dreidel, a cookie plate, penguins and a cozy holiday house.", "image": "/email/card-holiday.jpg", "alt": "Holiday house coloring page with a menorah and a tree in the windows, colored in" },
-    { "title": "Hanukkah coloring pages", "path": "/coloring-pages/hanukkah-coloring-pages/", "blurb": "A menorah to color one more flame each night, plus a dreidel, latkes, jelly doughnuts and gelt.", "image": "/email/card-hanukkah.jpg", "alt": "Menorah coloring page with nine candles, colored in" },
-    { "title": "Christmas coloring pages", "path": "/coloring-pages/christmas-coloring-pages/", "blurb": "A tree to decorate, Santa, a reindeer, a stocking, a gingerbread man and a pile of presents.", "image": "/email/card-christmas.jpg", "alt": "Christmas tree coloring page with ornaments, colored in" },
-    { "title": "Name tracing", "path": "/name-tracing/", "blurb": "Type your child's name and print a page of practice before they sign their own holiday cards.", "image": "/email/card-name-tracing.jpg", "alt": "Name tracing worksheet with a sample name in dotted letters" }
+    {
+      "title": "Hanukkah and Christmas together",
+      "badge": "New",
+      "path": "/coloring-pages/holiday-coloring-pages/",
+      "blurb": "A tree beside a menorah, a snowman with a dreidel, penguins and a cozy holiday house.",
+      "image": "/email/card-holiday.jpg",
+      "alt": "Holiday house coloring page with a menorah and a tree in the windows, colored in"
+    },
+    {
+      "title": "Hanukkah coloring pages",
+      "badge": "16 pages",
+      "path": "/coloring-pages/hanukkah-coloring-pages/",
+      "blurb": "A menorah to color one flame a night, the dreidel game, latkes, gelt and the oil lamp story.",
+      "image": "/email/card-hanukkah.jpg",
+      "alt": "Menorah coloring page with nine candles, colored in"
+    },
+    {
+      "title": "Christmas coloring pages",
+      "badge": "20 pages",
+      "path": "/coloring-pages/christmas-coloring-pages/",
+      "blurb": "Santa, a wreath, candy canes, an elf, a toy train, cookies for Santa and more.",
+      "image": "/email/card-christmas.jpg",
+      "alt": "Christmas tree coloring page with ornaments, colored in"
+    },
+    {
+      "title": "Name tracing",
+      "path": "/name-tracing/",
+      "blurb": "Type their name and print a practice page before they sign their own holiday cards.",
+      "image": "/email/card-name-tracing.jpg",
+      "alt": "Name tracing worksheet with a sample name in dotted letters"
+    }
   ],
-  "colorOnScreen": { "path": "/coloring-pages/holiday-coloring-pages/snowman-dreidel-coloring-page/" },
+  "colorOnScreen": {
+    "path": "/coloring-pages/holiday-coloring-pages/snowman-dreidel-coloring-page/"
+  },
   "feature": "program",
-  "featureNote": "Members also get Color on screen for every coloring page on the site.",
-  "tip": { "title": "A countdown they can color", "body": "Print the [menorah page](/coloring-pages/hanukkah-coloring-pages/menorah-coloring-page/) and color one more flame each night of Hanukkah. Celebrating Christmas? Print the [tree page](/coloring-pages/christmas-coloring-pages/christmas-tree-coloring-page/) and color one ornament a day until Christmas Eve." }
+  "tip": {
+    "title": "A countdown they can color",
+    "body": "Print the [nine candles page](/coloring-pages/hanukkah-coloring-pages/hanukkah-candles-coloring-page/) and color one more candle each night of Hanukkah. Celebrating Christmas? Print the [tree page](/coloring-pages/christmas-coloring-pages/christmas-tree-coloring-page/) and color one ornament a day until Christmas Eve."
+  },
+  "chips": {
+    "title": "More for the season",
+    "items": [
+      {
+        "label": "Winter",
+        "path": "/coloring-pages/winter-coloring-pages/"
+      },
+      {
+        "label": "New Year's",
+        "path": "/coloring-pages/new-years-coloring-pages/"
+      },
+      {
+        "label": "Christmas book",
+        "path": "/personalized-christmas-book/"
+      },
+      {
+        "label": "Name coloring",
+        "path": "/name-coloring-pages/"
+      }
+    ]
+  }
 }

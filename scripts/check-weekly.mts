@@ -14,6 +14,9 @@ for (const l of links) if (!page(l)) bad.push(`not a built page: ${l}`);
 if (c.picture && !existsSync('public' + c.picture.src)) bad.push(`missing picture ${c.picture.src}`);
 if (c.hero?.image && !existsSync('public' + c.hero.image.src)) bad.push(`missing hero picture ${c.hero.image.src}`);
 for (const f of c.free ?? []) if (f.image && !existsSync('public' + f.image)) bad.push(`missing card picture ${f.image}`);
+for (const it of c.strip?.items ?? []) { if (!existsSync('public' + it.src)) bad.push(`missing strip picture ${it.src}`); if (!page(it.path)) bad.push(`not a built page: ${it.path}`); }
+if (c.strip && ![3, 6].includes(c.strip.items.length)) bad.push('strip: 3 or 6 pictures');
+for (const it of c.chips?.items ?? []) if (!page(it.path)) bad.push(`not a built page: ${it.path}`);
 if (c.colorOnScreen && !page(c.colorOnScreen.path)) bad.push(`not a built page: ${c.colorOnScreen.path}`);
 if (!bad.length) writeFileSync(`/tmp/weekly-${c.date}.html`, weeklyEmail(c).html);
 console.log(bad.length ? bad.map((b) => ' - ' + b).join('\n') : `ok, preview at /tmp/weekly-${c.date}.html`);
