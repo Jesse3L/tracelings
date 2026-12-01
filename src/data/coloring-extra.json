@@ -51,6 +51,10 @@
         {
           "q": "Can I use these for a classroom holiday party?",
           "a": "Yes. They are free to print for home and classroom use. Many teachers set out a mix of pages at a coloring station so kids can pick their favorite. Printing on cardstock makes the pages sturdy enough to hang as party decorations afterward."
+        },
+        {
+          "q": "Can I print the whole set at once?",
+          "a": "Every page is free to print one at a time. Tracelings at Home members can also download all the Christmas pages as one PDF with a single button, and color any page on a tablet or phone."
         }
       ]
     },
@@ -167,6 +171,10 @@
         {
           "q": "What age are these Hanukkah coloring pages for?",
           "a": "Most pages suit ages 3 to 8. The Star of David and dreidel have simple shapes for younger kids, and the gelt bag and latkes have more detail for older kids. Younger kids can color one candle or one doughnut at a time over several days."
+        },
+        {
+          "q": "Can I print all 16 pages at once?",
+          "a": "Every page is free to print one at a time. Tracelings at Home members can also download the whole set as one PDF with a single button, and color any page on a tablet or phone."
         }
       ]
     },
@@ -1389,6 +1397,106 @@
       "talkAbout": "At night in December, windows often show a menorah's candles or a tree's lights. A menorah is placed where it can be seen so the lights can be shared.",
       "colorTips": "Color the night sky deep blue or purple, leave the moon and stars light, and use gold or silver for the menorah.",
       "learning": "Find shapes in the window: rectangles in the panes, a crescent moon, stars and the triangle tree."
+    },
+    "christmas-cat-coloring-page": {
+      "talkAbout": "Cats love to bat at things that dangle and swing, which is why ornaments near the bottom of a tree are so tempting. Many families hang unbreakable ornaments low when a kitten or a toddler is around.",
+      "colorTips": "Color the kitten like a real cat you know, orange, gray, black or calico, and give each ornament its own bright color.",
+      "learning": "Count the presents and the ornaments, then find the shapes: circles for ornaments, squares for presents and a triangle tree."
+    },
+    "christmas-puppy-coloring-page": {
+      "talkAbout": "Puppies need a lot of care: food, water, walks, play and a warm place to sleep. Talk about what a puppy would need on its first day in a new home.",
+      "colorTips": "Give the puppy brown, gold or spotted fur, and pick a bright wrapping color for the box. Holly leaves are green with red berries.",
+      "learning": "Point to the puppy's ears, eyes, nose and paws and count them together: two ears, two eyes, one nose."
+    },
+    "christmas-wreath-coloring-page": {
+      "talkAbout": "Wreaths are circles of evergreen branches that many families hang on the front door in December. Evergreens stay green all winter, even when other trees lose their leaves.",
+      "colorTips": "Use a few different greens for the branches, red for the berries and the bow, brown for the pinecones and gold or silver for the ornaments.",
+      "learning": "A wreath is a circle. Trace the circle with a finger, then find other circles on the page, like the ornaments and berries."
+    },
+    "candy-cane-coloring-page": {
+      "talkAbout": "Candy canes are shaped like the letter J when you hold them one way. Turn the page upside down and they look like hooks for hanging on a tree.",
+      "colorTips": "Classic candy canes are red and white, but kids can try their own stripes, like green and white or a rainbow pattern.",
+      "learning": "Make an AB pattern on one candy cane (red, white, red, white), then try an ABC pattern on the next one."
+    },
+    "snow-globe-coloring-page": {
+      "talkAbout": "A snow globe is a glass ball filled with water and little flakes. When you shake it, the flakes swirl and fall slowly, like a tiny snowstorm.",
+      "colorTips": "Leave the snow white and color the sky inside the globe a soft blue. The base looks great in gold, red or wood brown.",
+      "learning": "Talk about small, smaller and smallest: the house, the snowman and the snowflakes."
+    },
+    "santa-sleigh-coloring-page": {
+      "talkAbout": "In many Christmas stories, Santa travels by sleigh on Christmas Eve to bring presents. Ask your child what they think is inside the biggest present.",
+      "colorTips": "Red is the classic sleigh color, with gold trim on the curly runners. Give each present its own wrapping paper.",
+      "learning": "Count the presents, then sort them by size: big, medium and small."
+    },
+    "christmas-elf-coloring-page": {
+      "talkAbout": "In Christmas stories, elves help Santa make and wrap toys at the North Pole. Wrapping a present takes paper, tape and a bow, just like on the page.",
+      "colorTips": "Green and red are classic elf colors, but stripes on the stockings can be any colors your child likes.",
+      "learning": "Find the patterns: polka dots on the present, stripes on the stockings, and the zigzag edge on the elf's collar."
+    },
+    "christmas-bells-coloring-page": {
+      "talkAbout": "Bells ring at many holiday times, from church bells to jingle bells on a sleigh. Ring a real bell or jingle some keys and listen to the sound.",
+      "colorTips": "Gold or silver bells look bright and shiny. Color the bow red and the holly leaves green with red berries.",
+      "learning": "Count the stars around the bells, then count the holly berries."
+    },
+    "cookies-for-santa-coloring-page": {
+      "talkAbout": "Many families leave cookies and milk out on Christmas Eve. Some also leave carrots for the reindeer.",
+      "colorTips": "Color the fire orange, red and yellow, the bricks red or gray, and give the two stockings different patterns.",
+      "learning": "The blank note card is a great place to practice writing a name or a short message like Thank you."
+    },
+    "christmas-angel-coloring-page": {
+      "talkAbout": "In the Christmas story, angels bring the news of baby Jesus' birth to the shepherds. Many families put an angel or a star on top of their tree.",
+      "colorTips": "Try gold or yellow for the halo and the star, a soft color for the dress, and light blue or white for the clouds.",
+      "learning": "Count the stars on the page and find the biggest one."
+    },
+    "christmas-teddy-bear-coloring-page": {
+      "talkAbout": "A teddy bear is a classic toy to find under the tree. Ask your child to name their favorite stuffed animal and what it would wear for Christmas.",
+      "colorTips": "Brown or honey colors work for the bear, with a red hat and a scarf in any stripes. Don't forget the paw pads.",
+      "learning": "Find the pairs: two ears, two eyes, two arms and two feet with paw pads."
+    },
+    "christmas-train-coloring-page": {
+      "talkAbout": "Toy trains often circle around Christmas trees in homes and store windows. An engine pulls the cars behind it.",
+      "colorTips": "Give the engine one bright color and each car its own color, then add colorful wrapping paper on the presents.",
+      "learning": "Count the wheels on the whole train, then count the cars, including the engine."
+    },
+    "family-menorah-coloring-page": {
+      "talkAbout": "Each night of Hanukkah, families light one more candle on the menorah, using the helper candle, the shamash, to light the others. Many families place the menorah in a window so others can see the lights.",
+      "colorTips": "Color the menorah gold or silver and each flame yellow and orange. Kids can color the people to look like their own family.",
+      "learning": "Count the candles together, then count how many would be lit on the third night: three plus the shamash."
+    },
+    "dreidel-game-coloring-page": {
+      "talkAbout": "The dreidel game is a Hanukkah tradition. Each player puts a coin in the pot and spins, and the letter it lands on says whether you take some, take all, add one or do nothing.",
+      "colorTips": "Color the coins gold like chocolate gelt and give the dreidel a different color on each side.",
+      "learning": "Count the coins in the pile, then play a round with real coins or buttons and count again."
+    },
+    "hanukkah-presents-coloring-page": {
+      "talkAbout": "Some families give a small gift on each night of Hanukkah, and some give gifts on just one or two nights. Every family does it a little differently.",
+      "colorTips": "Blue and white are classic Hanukkah colors, with gold or silver bows. Each present can have its own color.",
+      "learning": "Count the dreidels on the wrapping paper, then count the stars."
+    },
+    "hanukkah-dinner-coloring-page": {
+      "talkAbout": "Latkes are crispy potato pancakes and sufganiyot are jelly doughnuts. Both are fried in oil, a reminder of the Hanukkah story about oil that lasted eight nights.",
+      "colorTips": "Golden brown latkes, a pale yellow applesauce and white sour cream look just like the real food. Color the menorah gold.",
+      "learning": "Count the latkes and the doughnuts, and ask which plate has more."
+    },
+    "hanukkah-cat-coloring-page": {
+      "talkAbout": "A dreidel spins on a point, and a cat loves anything that moves. Spin a real dreidel or a top and see how long it keeps going.",
+      "colorTips": "Give the kitten the colors of a real cat, then make the dreidel bright blue or any color, with gold coins.",
+      "learning": "Count the coins, then count again after taking one away."
+    },
+    "hanukkah-candles-coloring-page": {
+      "talkAbout": "Hanukkah lasts eight nights. Eight candles are for the nights, and the ninth, the shamash, lights the others.",
+      "colorTips": "Use a different color for each candle's pattern, and yellow and orange for every flame.",
+      "learning": "Count to nine, then point to the middle candle and say how many candles are on each side."
+    },
+    "hanukkah-oil-lamp-coloring-page": {
+      "talkAbout": "The Hanukkah story tells of a small jar of oil that was only enough for one night but kept the lamp burning for eight. That is why Hanukkah lasts eight nights and why foods fried in oil are part of the holiday.",
+      "colorTips": "Clay is brown or orange, olive oil is golden yellow, and olive leaves are a silvery green.",
+      "learning": "Count the leaves on the olive branches, then count the eight nights on your fingers."
+    },
+    "hanukkah-teddy-bear-coloring-page": {
+      "talkAbout": "Chocolate coins, called gelt, are a Hanukkah treat, and they are often used to play the dreidel game.",
+      "colorTips": "Brown or honey for the bear, gold for the coins and the menorah, and any bright color for the dreidel.",
+      "learning": "Find the pairs on the bear, two ears, two eyes, two arms and two feet, then count the candles on the menorah."
     }
   }
 }
