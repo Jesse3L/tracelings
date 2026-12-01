@@ -824,8 +824,6 @@ export interface WeeklyContent {
   blank?: { page: string };
   /** Optional extra panels, 0 to 2: a classroom note, a request for feedback, homeschool news. */
   panels?: { tint: 'sky' | 'mint' | 'peach' | 'butter' | 'lilac' | 'rose'; kicker: string; title: string; body: string; button?: { label: string; path: string } }[];
-  /** Also send to the Teachers list (default true). */
-  teachers?: boolean;
   feature: WeeklyFeature;
   featureNote?: string;      // optional extra line for the offer, written for this week
   tip?: { title: string; body: string };

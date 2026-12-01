@@ -327,3 +327,6 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 - New `WeeklyContent` fields: `blank` (blank page beside the phone with three step tiles), `panels` (up to 2 callouts, e.g. teachers, feedback), `colorOnScreen.focus` (`coloring`, `homeschool`, `unlimited`) to change the members panel lead.
 - Teachers copy: the weekly cron now creates a second draft for the Tracelings – Teachers segment alongside the families draft, and approving the week schedules both. Banner text names both lists.
 - Checks: build passes; test-email 1289 passed; check-weekly ok for 2026-12-06, 12-13 and 12-20; all three screenshotted at 680 and 390 with no broken images.
+
+## 2026-12-01: One email list for everyone
+- Jesse: families and teachers get the same emails. Sign-ups all join the main list (renamed "Tracelings – Everyone"), teachers keep a Teachers tag; the weekly teachers copy is gone; segment-repair moves Teachers-only contacts onto the main list. Scheduled teachers copies of Dec 6, 13 and 20 cancelled. test-email 1289 passed; build passes.
