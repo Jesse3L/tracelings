@@ -330,3 +330,9 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 
 ## 2026-12-01: One email list for everyone
 - Jesse: families and teachers get the same emails. Sign-ups all join the main list (renamed "Tracelings – Everyone"), teachers keep a Teachers tag; the weekly teachers copy is gone; segment-repair moves Teachers-only contacts onto the main list. Scheduled teachers copies of Dec 6, 13 and 20 cancelled. test-email 1289 passed; build passes.
+
+## 2026-12-02: Storybook Club, 2 new storybooks for December
+- First monthly extras in `src/lib/storybook/extra.ts` (also sold at $5 on /personalized-storybook/, "New" badge for 45 days):
+  - **Stomp's Big Dig** (`dinosaurs/big-dig`), Kindergarten, 11 pages: Stomp digs up a bone too big to move, pushes it a bit, {{name}} says Dot can carry it, and the friends bring it home to the den, dance and watch the stars. Repeated line "Big bone, big bone, how will you go?". A new, longer path from the open-den, exp-ferns, find-bone and rest-stars scenes (the existing big-bone path is a 6-page Pre-K book).
+  - **Drip, Drop, Flowers!** (`unicorns/rain-garden`), Pre-K, 8 pages: Bun sniffs a flower, the garden droops, the leaky bucket drips, {{name}} has the idea that Fluff can make rain, the flowers stand tall and Puff and Bun dance. Repeated line "Drip, drop, drip!". Cover set to `cel-crowns` so a daytime flower story doesn't get the night-sky cover.
+- Checks: `check-storybooks` 0 problems (53 books); both books rendered with `render-storybooks` and every page read next to its picture (words match what is drawn, text fits, nothing overlaps); build passes.
