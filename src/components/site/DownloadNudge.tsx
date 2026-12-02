@@ -153,7 +153,7 @@ export default function DownloadNudge() {
             </div>
           </div>
           <div class="mt-4 flex items-center gap-3">
-            <a href="/program/" onClick={() => { snoozeProgram(7); track('program_nudge_clicked'); }} class="btn-pencil px-4 py-2.5 text-[15px]">Build my free week</a>
+            <a href="/program/#placement" onClick={() => { snoozeProgram(7); track('program_nudge_clicked'); }} class="btn-pencil px-4 py-2.5 text-[15px]">Try a free week</a>
             <button type="button" onClick={closeProgram} class="text-[13px] text-muted underline underline-offset-2">Maybe later</button>
           </div>
         </div>
