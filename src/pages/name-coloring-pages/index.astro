@@ -5,12 +5,13 @@ import Base from '../../layouts/Base.astro';
 import FontTool from '../../components/FontTool.tsx';
 import { SITE } from '../../config';
 
-const title = `Name Coloring Pages: Free Custom Name Maker | ${SITE.name}`;
-const description = 'Make free name coloring pages with any name in big bubble letters, with stars, hearts or flowers to color. Personalized and printable, free with your email.';
+const title = `Name Coloring Pages: Free Name Coloring Sheet Maker | ${SITE.name}`;
+const description = 'Free name coloring pages and name coloring sheets: any name in big outline letters, with stars, hearts or flowers to color. Personalized and printable.';
 const url = new URL('/name-coloring-pages/', SITE.url).href;
 const faqs: { q: string; a: string; html?: string }[] = [
   { q: 'Where can I make a free name coloring page with my kid’s name?', a: 'Right on this page. Type your child’s name, pick stars, hearts, flowers or bubbles to fill the page, and download a free PDF for US Letter or A4. The name prints in big outline letters to color. You add your email once before the first download, and the name never leaves your browser.' },
   { q: 'Is it free?', a: 'Yes. Every name coloring page is free to download as a PDF, one name at a time, for as many names as you like. We ask for an email once per device before the first download.' },
+  { q: 'Can I make a coloring page with a word instead of a name?', a: 'Yes. Type any word or short phrase up to 24 characters, like MOM, Grandpa, Happy Birthday or a pet’s name. Letters, numbers, spaces, hyphens and apostrophes print; other symbols are left out.' },
   { q: 'Can I add a last name?', a: 'Yes. You can type up to 24 characters, so most first and last names fit. Longer names break onto two or three lines between words, so the letters stay big enough to color.' },
   { q: 'Can I make name coloring pages for a whole class?', a: 'Yes. Anyone can make pages one name at a time for free, for as many names as you need. Members save their kids’ names once and print a page for each child in one PDF.', html: 'Yes. Anyone can make pages one name at a time for free, for as many names as you need. <a href="/membership/">Members</a> save their kids’ names once and print a page for each child in one PDF.' },
   { q: 'Is my child’s name stored anywhere?', a: 'No. The page is built in your browser and the name never leaves your device.' },
@@ -39,7 +40,7 @@ const schema = [
 
     <article class="prose-tl max-w-[68ch] mt-12">
       <p class="text-[1.15rem]!">
-        This free name coloring page maker puts your child's name in big outlined letters, then fills the page with stars, hearts,
+        Coloring names is one of the easiest ways to get a preschooler interested in letters. This free name coloring page maker puts your child's name in big outlined letters, then fills the page with stars, hearts,
         flowers or bubbles to color. Each name coloring page is personalized and printable, long names split onto two lines automatically,
         and every page prints on Letter or A4.
       </p>
@@ -51,6 +52,16 @@ const schema = [
         <li><strong>A quiet-time activity.</strong> Pair it with a <a href="/name-tracing/">name tracing worksheet</a> for a short practice session.</li>
         <li><strong>Part of a weekly routine.</strong> <a href="/program/">Week 1 of the homeschool plan is free</a>, with name practice every day and pages themed on what your child likes.</li>
       </ul>
+      <h2>Coloring names beyond their own</h2>
+      <p>Once your child has colored their own name, the same maker turns any name or short word into a coloring sheet. A few that kids enjoy:</p>
+      <ul>
+        <li><strong>Brothers, sisters and friends.</strong> Coloring someone else's name is a gentle way to spot letters they share with their own.</li>
+        <li><strong>Family words for gifts.</strong> MOM, DAD, NANA or GRANDPA, colored and folded into a card.</li>
+        <li><strong>Pets and stuffed animals.</strong> Print the dog's name and tape it to the food bowl.</li>
+        <li><strong>Party words.</strong> Happy Birthday or a guest's name for a place card.</li>
+      </ul>
+      <p>Pair each page with the matching <a href="/bubble-letters/">bubble letters</a> if your child wants to color one big letter at a time.</p>
+
       <h2>Tips for little colorers</h2>
       <ul>
         <li>Chunky crayons are easier for ages 2 to 4 than thin colored pencils.</li>
