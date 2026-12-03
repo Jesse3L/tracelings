@@ -6,12 +6,13 @@ import Base from '../../layouts/Base.astro';
 import Tracer from '../../components/Tracer.tsx';
 import { SITE } from '../../config';
 
-const title = `Name Tracing Worksheets: Free Generator | ${SITE.name}`;
-const description = 'Make free name tracing worksheets with any name. Editable dotted letters on handwriting lines for preschool and kindergarten. Free PDF, no password needed.';
+const title = `Name Tracing Worksheets: Free Traceable Name Maker | ${SITE.name}`;
+const description = 'Free name tracing worksheets: type any name and get a traceable name in dotted letters on handwriting lines. Trace your name sheets for preschool and K.';
 const url = new URL('/name-tracing/', SITE.url).href;
 
 const faqs: { q: string; a: string; html?: string }[] = [
   { q: 'Where can I make free name tracing worksheets with my child’s name?', a: 'Right on this page. Type the name in the box at the top, pick a letter style, line size and number of rows, and download a PDF for US Letter or A4. It’s free for as many names as you like, one page at a time. You add your email once before the first download, and there’s no password.' },
+  { q: 'What is a traceable name?', a: 'A traceable name is a child’s name printed in dotted or light letters on handwriting lines, so they can go over each letter with a crayon or pencil. Tracing lets them feel the shape and order of their own letters before they write the name from memory. Type a name above to make one.' },
   { q: 'Can I make a cursive name tracing worksheet?', a: 'Yes. The cursive name tracing maker works the same way: type the name and print it in connected cursive on handwriting lines, free. It suits kids who already print their name well.', html: 'Yes. The <a href="/cursive-name-tracing/">cursive name tracing maker</a> works the same way: type the name and print it in connected cursive on handwriting lines, free. It suits kids who already print their name well.' },
   { q: 'Can I make a name coloring page too?', a: 'Yes. The name coloring page maker prints your child’s name in big outline letters to color, free, on the same paper sizes.', html: 'Yes. The <a href="/name-coloring-pages/">name coloring page maker</a> prints your child’s name in big outline letters to color, free, on the same paper sizes.' },
   { q: 'Are these name tracing worksheets really free?', a: 'Yes. Add your email once and every sheet on that device is free to print, up to 7 downloads a day, with no password.' },
@@ -61,8 +62,8 @@ const schema = [
       <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Name tracing</span>
     </nav>
     <header class="pt-6 pb-8 max-w-3xl">
-      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Free name tracing worksheets: type a name, print in seconds</span></h1>
-      <p class="mt-4 text-lg text-muted">Type your child's name and print a free page of dotted letters on handwriting lines, with green starting dots, in US Letter or A4. Choose capital first letter, ALL CAPS or lowercase and a line size for ages 3 to 6 and up. The name never leaves your browser.</p>
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Free name tracing worksheets: type a name, trace it today</span></h1>
+      <p class="mt-4 text-lg text-muted">Type your child's name to make a traceable name worksheet: a free page of dotted letters on handwriting lines, with green starting dots, in US Letter or A4. Choose capital first letter, ALL CAPS or lowercase and a line size for ages 3 to 6 and up. The name never leaves your browser.</p>
     </header>
 
     <Tracer client:load mode="name" source="name-tracing" />
@@ -83,6 +84,17 @@ const schema = [
         <li><strong>Set the line size and rows.</strong> Large lines suit ages 3 to 4, medium fits ages 5 to 6, and small works for kids 6 and up. Then choose trace-only rows, or tracing followed by blank rows for writing on their own.</li>
         <li><strong>Download and print.</strong> Save the PDF and print it on regular paper. That's it.</li>
       </ol>
+
+      <h2>Trace your name worksheets that grow with your child</h2>
+      <p>The same name sheet can get a little harder each week, so your child keeps moving from tracing to writing on their own. Change one setting at a time:</p>
+      <ol>
+        <li><strong>Every row dotted.</strong> Start with Trace only and the starting dots on. Each row is the same traceable name, so there is nothing to get wrong.</li>
+        <li><strong>Trace, then write.</strong> Switch to Trace, then write. The dotted rows come first and the blank rows at the bottom are for copying the name on their own.</li>
+        <li><strong>Fewer hints.</strong> Turn off the starting dots once your child starts each letter in the right place without them.</li>
+        <li><strong>Smaller lines.</strong> Drop from large to medium lines when their letters fit comfortably inside the bigger ones.</li>
+        <li><strong>First and last name.</strong> Add the last name with a space, often around kindergarten, when the first name feels easy.</li>
+      </ol>
+      <p>Keep the old sheets. Putting the first wobbly page next to this week's is a quick way to show a child how far they have come.</p>
 
       <h2>Name writing practice tips</h2>
       <p><strong>Start with the capital letter.</strong> A name has one capital at the front, and it's usually the letter kids recognize first. Let them master that one, then add the lowercase letters that follow.</p>
