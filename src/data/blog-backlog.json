@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-13",
+  "updated": "2026-12-05",
   "items": [
     {
       "id": 2,
@@ -858,6 +858,56 @@
       ],
       "slug": "best-kindergarten-homeschool-curriculum",
       "publishedOn": "2026-10-13"
+    },
+    {
+      "id": 55,
+      "status": "merged",
+      "publishAfter": "2026-12-05",
+      "primaryKeyword": "handprint christmas craft",
+      "volume": 3600,
+      "sd": 30,
+      "workingTitle": "Handprint Christmas crafts",
+      "angle": "Served by a new handprint section in the existing Christmas crafts article (peak search month is December).",
+      "linkTo": [
+        "/name-tracing/"
+      ],
+      "season": "christmas",
+      "source": "ubersuggest",
+      "mergedInto": "/learn/christmas-crafts-for-preschoolers/"
+    },
+    {
+      "id": 56,
+      "status": "todo",
+      "publishAfter": "2027-02-16",
+      "primaryKeyword": "easter crafts for preschoolers",
+      "volume": 3600,
+      "sd": 26,
+      "workingTitle": "Easter Crafts for Preschoolers With Their Name on Them",
+      "angle": "Simple Easter crafts (paper egg name banner, handprint bunny, torn paper chick) each with a trace-the-name step; supplies and 3 vs 5 year old notes.",
+      "linkTo": [
+        "/name-tracing/",
+        "/coloring-pages/easter-coloring-pages/",
+        "/name-coloring-pages/"
+      ],
+      "season": "easter",
+      "source": "ubersuggest"
+    },
+    {
+      "id": 57,
+      "status": "todo",
+      "publishAfter": "2027-03-09",
+      "primaryKeyword": "mothers day crafts preschool",
+      "volume": 4400,
+      "sd": 27,
+      "workingTitle": "Mother's Day Crafts for Preschoolers a Child Can Sign",
+      "angle": "Low-prep keepsakes preschoolers can mostly make themselves, each ending with a traced name or message; notes for families where 'mom' is a grandparent or other caregiver.",
+      "linkTo": [
+        "/name-tracing/",
+        "/name-coloring-pages/",
+        "/coloring-pages/"
+      ],
+      "season": "mothers-day",
+      "source": "ubersuggest"
     }
   ]
 }

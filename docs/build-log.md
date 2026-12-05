@@ -352,3 +352,4 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 - **New pages:** none. Every tracked keyword with demand already has a page.
 - **Could not do:** no tracked keyword sits in positions 4 to 30 except tracing alphabet letters (#17, /letter-tracing/, covered above); most tracked terms are still pending their first rank check (next update Dec 9), so impact shows after that.
 - Checks: build passes; the 6 edited pages at 390px have no sideways scroll, no page errors and valid JSON-LD; no dashes or banned words in the new copy.
+- 2026-12-05: UPDATE (no new article) | Christmas Crafts for Preschoolers | https://tracelings.com/learn/christmas-crafts-for-preschoolers/ | handprint christmas craft (3,600/mo, Dec peak) | ubersuggest. Added handprint section; backlog +2 seasonal ideas (easter crafts, mothers day crafts).

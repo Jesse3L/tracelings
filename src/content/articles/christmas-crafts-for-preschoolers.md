@@ -1,15 +1,16 @@
 ---
 title: "Christmas Crafts for Preschoolers (Plus a Name Ornament Kids Trace)"
 seoTitle: "Christmas Crafts for Preschoolers | Tracelings"
-description: "Six easy Christmas crafts for preschoolers they can mostly do on their own, from a traced name ornament to a signed handprint card, with supplies and age tips."
+description: "Easy Christmas crafts for preschoolers, including four handprint Christmas crafts and a traced name ornament, with supplies and tips for 3 to 5 year olds."
 primaryKeyword: "christmas crafts for preschoolers"
 published: 2026-10-20
-readingMinutes: 6
+readingMinutes: 7
+updated: 2026-12-05
 ---
 
 The best Christmas crafts for preschoolers use big pieces, a few simple steps, and give kids a job they can mostly handle on their own. Six that work well are a traced name ornament, a signed handprint card, a paper chain countdown, a torn paper tree, a name stocking, and a snowman with a name scarf. Each one includes a step where your child traces or writes their name, so a little handwriting practice comes along with the glue.
 
-Below you'll find one shared supply list, the steps for each craft, and how to adjust them for a 3 year old versus a 5 year old.
+Below you'll find one shared supply list, the steps for each craft, a set of handprint Christmas crafts, and how to adjust everything for a 3 year old versus a 5 year old.
 
 ## Supplies for these Christmas crafts for preschoolers
 
@@ -108,6 +109,17 @@ This snowman works well for families and classrooms that want a winter craft wit
 4. Cut a long strip of red paper for the scarf. Write your child's name on it in dotted letters.
 5. Your child traces the name, then glues the scarf across the snowman's neck.
 
+## More handprint Christmas crafts
+
+Handprint crafts are the most searched Christmas craft for a reason: they take one sheet of paper, a little paint, and a few minutes. If you like the signed handprint card above, here are four more ways to use the same hand. Keep baby wipes and a bowl of soapy water next to the table.
+
+- **Reindeer:** Paint the palm and fingers brown and press the hand with fingers pointing up as antlers. Add two googly eyes or dots and a red pom-pom or paint dot for the nose.
+- **Wreath:** Cut a paper plate ring, then press green handprints in a circle around it, overlapping the fingers. Add a red paper bow and small red dots for berries.
+- **Santa:** Paint the palm and fingers white and press the hand pointing down for the beard. Add a red paper hat above it, a pink nose and white cotton for the hat trim.
+- **Angel or snowflake:** Press two white handprints thumb to thumb, fingers fanning out as wings, on blue paper. Draw a face and halo above them.
+
+Write the year and your child's age on the back of each one. Then your child can trace their name along the bottom with a [name tracing sheet](/name-tracing/) cut to size, so every handprint doubles as a keepsake. Many 3 year olds do best with one painted hand and a quick wipe, while many 4 and 5 year olds can add the faces and details themselves.
+
 ## What to expect at 3, 4 and 5
 
 Children grow at their own pace, so treat these as loose ranges, not targets:
@@ -123,7 +135,6 @@ Backward letters and wobbly lines are very common in early writers. If you have 
 - **Prep the hard parts.** Cut circles and strips and write the dotted names before you call your child over.
 - **Trace before paint.** Do the name step first, while hands are clean and attention is fresh.
 - **Use short, thick tools.** Chunky crayons and markers are easier for small hands to control.
-- **Keep sessions short.** Ten to fifteen minutes is plenty. Any craft here can be finished the next day.
 - **Have a quiet backup.** A stack of [Christmas coloring pages](/coloring-pages/christmas-coloring-pages/) is perfect for days when energy is low or a craft is drying.
 
 Our [Thanksgiving crafts for preschoolers](/learn/thanksgiving-crafts-for-preschoolers/) use the same trace-then-decorate idea.
