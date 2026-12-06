@@ -67,7 +67,7 @@ const faqSchema = {
       <h2 id="included" class="text-[1.6rem] font-bold">What's included every week</h2>
       <ul class="mt-5 grid gap-4 sm:grid-cols-2">
         {included.map((i) => (
-          <li class="rounded-xl border border-hairline bg-white p-5">
+          <li class="rounded-xl border border-hairline bg-white p-5 sm:odd:last:col-span-2">
             <p class="font-bold text-ink">{i.t}</p>
             <p class="mt-1 text-[15px] text-muted leading-relaxed">{i.d}</p>
           </li>

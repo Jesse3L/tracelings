@@ -17,6 +17,10 @@ AI assistants are the biggest traffic source (Oct 2026). A separate Monday routi
 
 This is **build on what we have**, not "find random new keywords." Keyword data is only used to decide *which* piece of the programs to build next and what to call it.
 
+## Design
+
+The site's look is defined in `docs/design.md` (Dec 2026 refresh: real sheets on the kitchen table). New pages reuse its pieces: `WeekShelf`, `NextSteps`, `Preview` on the table band, `.tab-label`, `.fan`. Rendering checks compare against `docs/screens/`.
+
 ## Rules that never change
 
 - **One-page tools stay free.** Never move an existing free one-page tool behind the paywall and never remove a free feature from one. (The homeschool plans moved into the membership on Oct 24, 2026, by Jesse's decision. That was a one-time owner call, not something a growth run does.)
