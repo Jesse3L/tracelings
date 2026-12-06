@@ -3,6 +3,7 @@ import { faqText } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import ProgramPlacement from '../../components/program/ProgramPlacement.tsx';
 import Faqs from '../../components/homeschool/Faqs.astro';
+import WeekShelf from '../../components/site/WeekShelf.astro';
 import { SITE } from '../../config';
 import { THEMES, THEME_IDS, coverUrl, iconUrl } from '../../lib/program/themes';
 
@@ -89,33 +90,36 @@ const strip = ['dinosaurs', 'unicorns', 'trucks', 'ocean', 'space', 'farm'] as c
         </div>
         <p class="mt-3 text-[14px] text-muted">About 5 minutes. No card needed. Names stay on your device.</p>
       </div>
-      <div class="relative rounded-2xl border border-hairline bg-white p-5 shadow-[0_18px_40px_-28px_rgba(30,42,68,.45)]" aria-hidden="true">
-        <div class="grid grid-cols-3 gap-3">
-          {strip.map((t) => (
-            <div class="flex flex-col items-center rounded-xl bg-[#f6f8fb] p-3">
-              <img src={coverUrl(t)} alt="" width={88} height={88} class="size-16 sm:size-20" />
-              <span class="mt-1 text-[13px] font-bold text-muted">{THEMES[t].label}</span>
-            </div>
-          ))}
+      <div class="table-band -mx-4 sm:mx-0 sm:rounded-3xl px-6 py-8 sm:p-10" aria-hidden="true">
+        <div class="fan is-open mx-auto max-w-[520px]" style="aspect-ratio: 1 / .95">
+          <div class="fan-sheet" style="top:0; left:2%; width:46%; transform: rotate(-6deg)"><span class="fan-tab">Counting</span><img src="/previews/dinosaur-worksheet-preschool-counting.webp" alt="" width="800" height="1035" class="block w-full h-auto" /></div>
+          <div class="fan-sheet" style="top:4%; right:0; width:46%; transform: rotate(5deg)"><span class="fan-tab">Word problems</span><img src="/previews/kindergarten-word-problems-worksheet.webp" alt="" width="800" height="1035" class="block w-full h-auto" /></div>
+          <div class="fan-sheet p-2.5" style="bottom:0; left:16%; width:68%; transform: rotate(-1deg)"><span class="fan-tab is-paid">Picture book</span><img src="/program/scenes/dinosaurs/find-egg-thumb.webp" alt="" width="480" height="360" class="block w-full h-auto rounded-sm" /></div>
         </div>
-        <p class="mt-4 text-center text-[14px] text-muted">12 themes. Pick up to 3, and the weeks take turns.</p>
+        <ul class="mt-6 flex justify-center gap-2">
+          {strip.map((t) => (<li class="grid size-11 place-items-center rounded-full bg-white/80"><img src={coverUrl(t)} alt="" width={28} height={28} class="size-7" /></li>))}
+        </ul>
+        <p class="mt-2 text-center text-[14px] text-muted">12 themes. Pick up to 3, and the weeks take turns.</p>
       </div>
     </header>
+  </div>
+  <WeekShelf spot="program-shelf" heading="See what week 1 looks like" intro="Real pages from a week, shown here with dinosaurs. Your child's week uses their theme, their level and their name." cta={{ href: '#placement', label: 'Start the free placement check' }} id="program-shelf" />
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
-    <section aria-labelledby="how-h" class="pb-4">
+    <section aria-labelledby="how-h" class="pt-14 pb-4">
       <h2 id="how-h" class="text-[1.6rem] font-bold">How it works</h2>
-      <ol class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {how.map((s) => (
-          <li class="rounded-xl border border-hairline bg-white p-5">
-            <span class="grid size-8 place-items-center rounded-full bg-[#e4ecf9] font-bold text-ink">{s.n}</span>
-            <span class="mt-3 block text-lg font-bold text-ink">{s.t}</span>
+          <li class="relative border-t-2 border-rule pt-5">
+            <span class="absolute -top-[17px] left-0 grid size-8 place-items-center rounded-full bg-pencil font-bold text-ink shadow-[inset_0_-2px_0_var(--color-pencil-dark)]">{s.n}</span>
+            <span class="block text-lg font-bold text-ink">{s.t}</span>
             <span class="mt-1 block text-[15px] text-muted leading-relaxed">{s.p}</span>
           </li>
         ))}
       </ol>
     </section>
 
-    <section id="placement" class="mt-12 scroll-mt-20 rounded-2xl bg-[#eef2f8] p-4 sm:p-8" aria-labelledby="placement-h">
+    <section id="placement" class="mt-12 scroll-mt-20 rounded-[20px] bg-white p-4 ring-1 ring-hairline shadow-[0_30px_60px_-40px_rgba(60,45,20,.45)] sm:p-8" aria-labelledby="placement-h">
       <h2 id="placement-h" class="text-[1.6rem] sm:text-[1.9rem] font-bold">Free placement check</h2>
       <p class="mt-1 mb-6 text-muted">Answer a few questions and see your child's whole plan, with week 1 ready to print.</p>
       <ProgramPlacement client:load />

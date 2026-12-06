@@ -1,0 +1,37 @@
+---
+// "What comes next" after a free tool: the example sheet on the table, beside a short ladder from this free sheet
+// to the next free tools and the free program week. Links only; no names or data travel in them.
+import previews from '../../data/previews.json';
+interface Step { href: string; t: string; p: string; tag: string; week?: boolean }
+interface Props { preview?: string; caption?: string; heading?: string; steps: Step[]; spot: string }
+const { steps, spot } = Astro.props;
+const heading = Astro.props.heading ?? 'After this sheet';
+const p = Astro.props.preview ? (previews as Record<string, { src: string; width: number; height: number; alt: string }>)[Astro.props.preview] : undefined;
+---
+<section class={`mt-12 grid gap-8 ${p ? 'md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]' : ''} items-center`} data-cta={spot} aria-labelledby={`${spot}-h`}>
+  {p && (
+    <figure class="table-band hidden md:block rounded-3xl p-6 sm:p-8">
+      <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" class="block w-full h-auto -rotate-2 rounded-sm border border-[#e3dccd] bg-white shadow-[0_22px_40px_-24px_rgba(60,45,20,.5)]" />
+      <figcaption class="mt-4 text-[14px] text-muted">{Astro.props.caption ?? 'Example of the free printable worksheet.'}</figcaption>
+    </figure>
+  )}
+  <div>
+    <h2 id={`${spot}-h`} class="text-[1.5rem] sm:text-[1.75rem] font-bold">{heading}</h2>
+    <ol class="mt-5 grid gap-3">
+      {steps.map((s, i) => (
+        <li>
+          <a href={s.href} class={`group flex items-start gap-4 rounded-2xl p-4 ring-1 transition-colors ${s.week ? 'bg-ink text-[#d7deea] ring-ink hover:bg-[#26355a]' : 'bg-white ring-hairline hover:ring-rule'}`}>
+            <span class={`grid size-9 shrink-0 place-items-center rounded-full font-bold ${s.week ? 'bg-pencil text-ink' : 'border-2 border-rule text-ink'}`} aria-hidden="true">{i + 1}</span>
+            <span class="min-w-0">
+              <span class="flex flex-wrap items-center gap-2">
+                <span class={`font-bold text-lg ${s.week ? 'text-white' : 'text-ink'}`}>{s.t}</span>
+                <span class={`rounded px-1.5 py-0.5 text-[12px] font-bold ${s.week ? 'bg-pencil text-ink' : 'bg-[#eaf6ef] text-leaf'}`}>{s.tag}</span>
+              </span>
+              <span class={`mt-1 block text-[15px] leading-relaxed ${s.week ? '' : 'text-muted'}`}>{s.p}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -100,8 +100,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .fan { position: relative; aspect-ratio: 1 / .92; }
 .fan-sheet { position: absolute; background: #fff; border: 1px solid #e3dccd; border-radius: 4px;
   box-shadow: 0 1px 0 #ece5d6, 0 22px 40px -24px rgba(60, 45, 20, .45);
-  transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .2s; overflow: hidden; }
-.fan-sheet .fan-tab { position: absolute; top: .55rem; right: .55rem; z-index: 2; border-radius: 3px; padding: .15rem .55rem;
+  transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+.fan-sheet > img, .fan-sheet > div, .fan-sheet > svg { border-radius: 3px; overflow: hidden; }
+.fan-sheet .fan-tab { position: absolute; top: -.8rem; right: .8rem; white-space: nowrap; box-shadow: 0 4px 8px -6px rgba(60,45,20,.4); z-index: 2; border-radius: 3px; padding: .15rem .55rem;
   font-size: 12px; font-weight: 700; background: #f3fbf6; color: var(--color-leaf); border: 1px dashed #9fd1b5; transform: rotate(2deg); }
 .fan-sheet .fan-tab.is-paid { background: #fff8e3; color: #6b4e00; border-color: #e7c66a; }
 .fan:not(.is-open) .fan-sheet { transform: none !important; }

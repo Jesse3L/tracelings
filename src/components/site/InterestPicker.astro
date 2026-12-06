@@ -37,7 +37,7 @@ const ids = compact ? THEME_IDS.slice(0, 6) : THEME_IDS;
       <ul class={`grid grid-cols-3 gap-2.5 sm:gap-3 ${compact ? 'sm:grid-cols-6 lg:grid-cols-3' : 'sm:grid-cols-4'}`}>
         {ids.map((t) => (
           <li>
-            <a href={`/program/?interest=${t}#placement`} class="flex h-full flex-col items-center gap-1.5 rounded-xl border border-hairline bg-[#f6f8fb] px-2 py-3 text-center hover:border-rule hover:bg-white">
+            <a href={`/program/?interest=${t}#placement`} class="flex h-full flex-col items-center gap-1.5 rounded-xl border border-hairline bg-paper px-2 py-3 text-center hover:border-rule hover:bg-white">
               <img src={coverUrl(t)} alt="" width="56" height="56" loading="lazy" class="size-12 sm:size-14" />
               <span class="text-[13px] sm:text-[14px] font-bold leading-tight text-ink">{THEMES[t].label}</span>
             </a>

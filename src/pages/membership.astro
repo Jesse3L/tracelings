@@ -1,4 +1,5 @@
 ---
+import WeekShelf from '../components/site/WeekShelf.astro';
 import Base from '../layouts/Base.astro';
 import MembershipCheckout from '../components/MembershipCheckout.tsx';
 import { SITE } from '../config';
@@ -56,8 +57,11 @@ const faqSchema = {
         <p class="mt-4 text-[15px]">One price covers every kid in your family, up to 4.</p>
         <p class="rounded-xl bg-[#eef4ff] p-4 text-ink!"><strong>Week 1 is free.</strong> Take the <a href="/program/">5-minute placement check</a>, see your child's whole plan, and print their first week, themed and with their name. No card needed.</p>
       </div>
-      <MembershipCheckout client:load />
+      <div class="lg:sticky lg:top-24 rounded-[20px] bg-white p-1 ring-1 ring-hairline shadow-[0_30px_60px_-40px_rgba(60,45,20,.45)]"><MembershipCheckout client:load /></div>
     </div>
+  </div>
+  <WeekShelf spot="membership-shelf" heading="What a week looks like" intro="Real pages from a week, shown here with dinosaurs. Your child's week uses their theme, their level and their name." cta={{ href: '/program/#placement', label: 'Try week 1 free' }} id="membership-shelf" />
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
     <section class="mt-14" aria-labelledby="included">
       <h2 id="included" class="text-[1.6rem] font-bold">What's included every week</h2>
