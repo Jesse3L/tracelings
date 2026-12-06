@@ -84,7 +84,7 @@ const year = new Date().getFullYear();
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Tracelings" />
-    <meta name="theme-color" content="#f6f8fb" />
+    <meta name="theme-color" content="#fbf8f2" />
     <meta property="og:type" content={Astro.props.ogType ?? 'website'} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
@@ -105,7 +105,7 @@ const year = new Date().getFullYear();
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 rounded">Skip to content</a>
-    <header class="site-header sticky top-0 z-40 border-b border-hairline bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header class="site-header sticky top-0 z-40 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-6">
         <a href="/" class="flex items-center gap-2.5 shrink-0 rounded-lg" aria-label={`${SITE.name} home`}>
           <LogoMark size={34} />
@@ -149,6 +149,7 @@ const year = new Date().getFullYear();
           </button>
         </div>
       </div>
+      <div class="header-rule" aria-hidden="true"></div>
 
       <div id="mobile-menu" class="lg:hidden border-t border-hairline bg-white max-h-[calc(100dvh-4rem)] overflow-y-auto" hidden>
         <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 grid gap-5 sm:grid-cols-2">

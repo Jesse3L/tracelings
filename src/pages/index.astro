@@ -38,14 +38,13 @@ const schema = [
 ];
 ---
 <Base title={title} description={description} schema={schema}>
-  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-12 sm:pt-16 pb-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
-    <div>
-      <h1 class="text-[2.3rem] sm:text-[3.1rem] font-bold"><span class="ruled">Free printable worksheets made with your child's name</span></h1>
-      <p class="mt-6 text-lg sm:text-xl text-muted max-w-xl leading-relaxed">
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 sm:pt-14 pb-12">
+    <HeroTracer client:load href="/name-tracing/">
+      <h1 class="text-[2rem] sm:text-[2.7rem] lg:text-[2.75rem] font-bold"><span class="ruled">Free printable worksheets made with your child's name</span></h1>
+      <p class="mt-5 text-[1.075rem] sm:text-xl text-muted max-w-xl leading-relaxed">
         Type a name and get a <a href="/name-tracing/" class="text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-mid">free name tracing worksheet</a> ready to print in seconds, or pick a cursive sheet, name coloring page or sight word cards. Kids practice harder when the word on the page is theirs.
       </p>
-    </div>
-    <HeroTracer client:load href="/name-tracing/" />
+    </HeroTracer>
   </section>
 
   <InterestPicker spot="home-picker" />
