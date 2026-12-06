@@ -74,6 +74,8 @@ export default function EmailGate(props: { open: boolean; source: string; onDone
           <input
             ref={input}
             id="gate-email"
+            name="email"
+            spellcheck={false}
             type="email"
             required
             autoComplete="email"
