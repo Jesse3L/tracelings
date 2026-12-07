@@ -9,7 +9,7 @@ const fmt = (d?: string | null) => {
   return isNaN(t.getTime()) ? d : t.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 };
 
-const linkCls = 'text-[#2f5fc4] underline underline-offset-2';
+const linkCls = 'text-link underline underline-offset-2';
 
 export default function AccountPanel() {
   const [m, setM] = useState<MemberState | null>(null);
@@ -149,7 +149,7 @@ export default function AccountPanel() {
   if (!m) return <div class="rounded-xl border border-hairline bg-white p-6 text-muted">Loading your account…</div>;
 
   const pastDueBanner = m.pastDue ? (
-    <div class="rounded-xl border border-[#f0b8b8] bg-[#fff4f4] p-5" role="alert">
+    <div class="rounded-xl border border-alert-edge bg-alert-wash p-5" role="alert">
       <p class="font-bold text-lg text-ink">{m.pastDue.locked ? 'Your membership is paused' : 'Your last payment didn’t go through'}</p>
       <p class="mt-1 text-muted">{m.pastDue.locked
         ? 'Your latest renewal is still unpaid, so member access is paused. Pay it and everything switches right back on, with your kids’ plans just where you left them.'
@@ -171,15 +171,15 @@ export default function AccountPanel() {
       <p class="mt-3 text-muted">Every storybook is free for you, in all 13 themes, with new stories each month. Type any name and print one for every child.</p>
       <a href="/personalized-storybook/" class="btn-pencil mt-4 inline-block px-5 py-3 text-lg">Pick a storybook</a>
       {!m.club.cancelsOn && (confirmClub ? (
-        <div class="mt-4 rounded-lg bg-[#fff4f4] p-4">
+        <div class="mt-4 rounded-lg bg-alert-wash p-4">
           <p class="text-ink">Cancel the Storybook Club? Free storybooks stay on until {m.club.paidThrough ? fmt(m.club.paidThrough) : 'the end of the month you paid for'}, and you won’t be charged again.</p>
           <div class="mt-3 flex flex-wrap gap-3">
-            <button type="button" disabled={busy} onClick={cancelClub} class="rounded-lg border border-[#b4232c] px-4 py-2 font-bold text-[#b4232c] disabled:opacity-60">{busy ? 'Canceling…' : 'Yes, cancel'}</button>
+            <button type="button" disabled={busy} onClick={cancelClub} class="rounded-lg border border-alert px-4 py-2 font-bold text-alert disabled:opacity-60">{busy ? 'Canceling…' : 'Yes, cancel'}</button>
             <button type="button" onClick={() => setConfirmClub(false)} class="rounded-lg border border-hairline px-4 py-2 font-bold text-ink">Keep the club</button>
           </div>
         </div>
       ) : (
-        <p class="mt-4"><button type="button" onClick={() => setConfirmClub(true)} class="text-[#b4232c] underline underline-offset-2">Cancel the Storybook Club</button></p>
+        <p class="mt-4"><button type="button" onClick={() => setConfirmClub(true)} class="text-alert underline underline-offset-2">Cancel the Storybook Club</button></p>
       ))}
     </div>
   ) : null;
@@ -199,7 +199,7 @@ export default function AccountPanel() {
     return (
       <div class="grid gap-5">
         {welcome && (
-          <div class="rounded-xl border border-[#9fd3b8] bg-[#eef8f2] p-5" role="status">
+          <div class="rounded-xl border border-leaf-edge bg-leaf-wash p-5" role="status">
             <p class="font-bold text-lg text-ink">Welcome to Tracelings at Home, Personalized!</p>
             <p class="mt-1 text-muted">Member printing is on in this browser. Pick a child below and print this week’s pack, or add a child with the placement check.</p>
           </div>
@@ -225,7 +225,7 @@ export default function AccountPanel() {
             {!legacy && <li>A saved list of names that works in <a href="/name-tracing/" class={linkCls}>name tracing</a>, <a href="/cursive/" class={linkCls}>cursive</a> and <a href="/name-coloring-pages/" class={linkCls}>name coloring pages</a></li>}
           </ul>
           {legacy && (
-            <div class="mt-5 rounded-lg bg-[#f6f8fc] p-4 text-[14px]">
+            <div class="mt-5 rounded-lg bg-mist p-4 text-[14px]">
               <p class="font-bold text-ink">Your old plan also includes</p>
               <p class="mt-1 text-muted">Your {(m.planLabel ?? '').split(',')[0]} plan came with a saved list of up to {m.maxNames} names for <a href="/name-tracing/" class={linkCls}>name tracing</a>, <a href="/cursive/" class={linkCls}>cursive</a> and <a href="/name-coloring-pages/" class={linkCls}>name coloring pages</a>{(m.maxNames ?? 0) > 8 ? <>, and <a href="/class-pack/" class={linkCls}>class packs</a> for your class</> : null}. You keep all of it.</p>
             </div>
@@ -233,27 +233,27 @@ export default function AccountPanel() {
         </div>
 
         {clubCard}
-        {msg && <p class={`text-[14px] ${msg.kind === 'error' ? 'text-[#b4232c]' : 'text-[#1f7a50]'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
+        {msg && <p class={`text-[14px] ${msg.kind === 'error' ? 'text-alert' : 'text-leaf'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
 
         <div class="rounded-xl border border-hairline bg-white p-6 text-[15px]">
           <h2 class="text-lg font-bold">Billing</h2>
           <p class="mt-2 text-muted">Payments go through Square. Need a receipt or a card change? Email <a href={`mailto:hello@tracelings.com`} class={linkCls}>hello@tracelings.com</a>.</p>
           {!m.cancelsOn && (
             confirmCancel ? (
-              <div class="mt-4 rounded-lg bg-[#fff4f4] p-4">
+              <div class="mt-4 rounded-lg bg-alert-wash p-4">
                 <p class="text-ink">Cancel your membership? You keep member printing until {m.paidThrough ? fmt(m.paidThrough) : 'the end of the period you paid for'}, and you won’t be charged again.</p>
                 <div class="mt-3 flex flex-wrap gap-3">
-                  <button type="button" disabled={busy} onClick={cancel} class="rounded-lg border border-[#b4232c] px-4 py-2 font-bold text-[#b4232c] disabled:opacity-60">{busy ? 'Canceling…' : 'Yes, cancel'}</button>
+                  <button type="button" disabled={busy} onClick={cancel} class="rounded-lg border border-alert px-4 py-2 font-bold text-alert disabled:opacity-60">{busy ? 'Canceling…' : 'Yes, cancel'}</button>
                   <button type="button" onClick={() => setConfirmCancel(false)} class="rounded-lg border border-hairline px-4 py-2 font-bold text-ink">Keep membership</button>
                 </div>
               </div>
             ) : (
-              <button type="button" onClick={() => setConfirmCancel(true)} class="mt-4 text-[#b4232c] underline underline-offset-2">Cancel membership</button>
+              <button type="button" onClick={() => setConfirmCancel(true)} class="mt-4 text-alert underline underline-offset-2">Cancel membership</button>
             )
           )}
           <div class="mt-5 border-t border-hairline pt-4">
             <label class="flex items-start gap-2 cursor-pointer text-[14px] text-ink">
-              <input id="signout-forget" type="checkbox" class="mt-1 size-4 accent-[#5b86d9]" checked={forgetNames} onChange={(e) => setForgetNames((e.target as HTMLInputElement).checked)} />
+              <input id="signout-forget" type="checkbox" class="mt-1 size-4 accent-rule" checked={forgetNames} onChange={(e) => setForgetNames((e.target as HTMLInputElement).checked)} />
               <span>Also remove kids’ names from this device<span class="block text-[13px] text-muted">Names are only saved in this browser. Untick this on your own device to keep them.</span></span>
             </label>
             <p class="mt-3"><button type="button" disabled={busy} onClick={signOut} class={linkCls}>Sign out of this browser</button></p>
@@ -267,7 +267,7 @@ export default function AccountPanel() {
     return (
       <div class="grid gap-5">
         {clubCard}
-        {msg && <p class={`text-[14px] ${msg.kind === 'error' ? 'text-[#b4232c]' : 'text-[#1f7a50]'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
+        {msg && <p class={`text-[14px] ${msg.kind === 'error' ? 'text-alert' : 'text-leaf'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
         <div class="rounded-xl border border-hairline bg-white p-6 text-[15px]">
           <p class="text-muted">Want a full homeschool plan built around your child too? <a href="/membership/" class={linkCls}>See Tracelings at Home</a>. Need a receipt or a card change? Email <a href="mailto:hello@tracelings.com" class={linkCls}>hello@tracelings.com</a>.</p>
           <p class="mt-3"><button type="button" disabled={busy} onClick={signOut} class={linkCls}>Sign out of this browser</button></p>
@@ -279,12 +279,12 @@ export default function AccountPanel() {
   return (
     <form onSubmit={signIn} class="rounded-xl border border-hairline bg-white p-6">
       {welcome && busy ? (
-        <p class="mb-4 text-[#1f7a50]" role="status">Thanks for joining! Setting up your membership…</p>
+        <p class="mb-4 text-leaf" role="status">Thanks for joining! Setting up your membership…</p>
       ) : welcome ? (
         <p class="mb-4 text-ink">Thanks for joining! Sign in once below to switch on member printing in this browser.</p>
       ) : null}
       {m.pastDue?.locked ? <div class="mb-4">{pastDueBanner}</div>
-        : m.lapsed && <p class="mb-4 text-[14px] text-[#b4232c]">Your membership has ended. <a href="/membership/" class={linkCls}>Rejoin anytime</a>.</p>}
+        : m.lapsed && <p class="mb-4 text-[14px] text-alert">Your membership has ended. <a href="/membership/" class={linkCls}>Rejoin anytime</a>.</p>}
       <h2 class="text-xl font-bold">Member sign in</h2>
       <p class="mt-1 text-[15px] text-muted">No password. {askLast4 ? 'Enter your email and the last 4 digits of the card you paid with.' : 'We’ll email you a one-time sign-in link.'}</p>
       <label class="block mt-4">
@@ -301,10 +301,10 @@ export default function AccountPanel() {
             class="w-32 rounded-lg border border-hairline px-4 py-3 text-lg tracking-widest focus:border-rule focus:outline-none" placeholder="1234" />
         </label>
       )}
-      {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-[#b4232c]' : 'text-[#1f7a50]'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
+      {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-alert' : 'text-leaf'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
       {payUrl && <a href={payUrl} target="_blank" rel="noopener" class="btn-pencil mt-3 inline-block px-5 py-3 text-lg">Pay securely with Square</a>}
       {linkSent && !askLast4 ? (
-        <div class="mt-4 rounded-lg bg-[#eef8f2] p-4" role="status">
+        <div class="mt-4 rounded-lg bg-leaf-wash p-4" role="status">
           <p class="font-bold text-ink">Check your email! 📬</p>
           <p class="mt-1 text-[15px] text-muted">We sent a sign-in link to {email}. Tap it on this device within 30 minutes. Not there? Check spam, or <button type="button" class={linkCls} onClick={() => setLinkSent(false)}>send another</button>.</p>
         </div>

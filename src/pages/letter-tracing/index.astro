@@ -1,4 +1,5 @@
 ---
+import NextSteps from '../../components/site/NextSteps.astro';
 import InterestPicker from '../../components/site/InterestPicker.astro';
 import { faqText } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
@@ -60,6 +61,11 @@ const groups = [
     </header>
 
     <Tracer client:load mode="letter" value="a" pick source="letter-tracing" />
+    <NextSteps preview="letter-a" caption="Example: the letter A tracing worksheet." spot="letter-tracing-next" heading="After a letter or two" steps={[
+      { href: '/alphabet-chart/', t: 'An alphabet chart for the wall', p: 'Every letter, capital and lowercase, to look at while they write.', tag: 'Free' },
+      { href: '/name-tracing/', t: 'Trace their own name', p: 'Their name in dotted letters on the same handwriting lines.', tag: 'Free' },
+      { href: '/program/#placement', t: 'One letter a week, planned for you', p: 'A themed week of letters, counting and a picture book at their level, with their name on it.', tag: 'Week 1 free', week: true },
+    ]} />
     <InterestPicker spot="letter-tracing-picker" heading="Want the whole alphabet planned for you?" compact inset id="letter-tracing-picker" />
 
     <section class="mt-14" aria-labelledby="a-to-z">

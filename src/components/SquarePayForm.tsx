@@ -124,7 +124,7 @@ export default function SquarePayForm(props: {
   const squarePage = () => { track('pay_use_square_page', { source: props.source, after: failed ? 'error' : 'choice' }); props.onFallback(); };
 
   return (
-    <div ref={box} class="grid gap-3 rounded-xl border border-rule/50 bg-[#f6f8fc] p-4" role="region" aria-label="Secure card payment">
+    <div ref={box} class="grid gap-3 rounded-xl border border-rule/50 bg-mist p-4" role="region" aria-label="Secure card payment">
       {props.onClose && (
         <div class="flex justify-end -mb-1"><button type="button" class="text-[13px] text-muted underline underline-offset-2" onClick={props.onClose}>Cancel</button></div>
       )}
@@ -134,12 +134,12 @@ export default function SquarePayForm(props: {
       <div id={ids.gpay} class={wallets.google ? 'min-h-[48px] cursor-pointer' : 'hidden'} onClick={() => pay('google')} role="button" aria-label="Pay with Google Pay" />
       {(wallets.apple || wallets.google) && <p class="text-center text-[12.5px] text-muted">or pay with a card</p>}
       <div id={ids.card} class="min-h-[90px]">{state === 'loading' && <p class="text-[14px] text-muted">Loading secure card form…</p>}</div>
-      {msg && <p class="text-[14px] font-bold text-[#b4232c]" role="alert">{msg}</p>}
+      {msg && <p class="text-[14px] font-bold text-alert" role="alert">{msg}</p>}
       <button type="button" class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60" disabled={state !== 'ready'} onClick={() => pay('card')}>
         {state === 'paying' || state === 'done' ? 'Paying…' : props.buttonText.replace('{total}', money(props.cents))}
       </button>
       {failed > 0 && props.squarePage !== false && (
-        <button type="button" class="w-full rounded-lg border border-rule bg-white px-4 py-3 text-[15px] font-bold text-ink hover:bg-[#eef4ff]" onClick={squarePage}>Pay on Square’s secure checkout page instead</button>
+        <button type="button" class="w-full rounded-lg border border-rule bg-white px-4 py-3 text-[15px] font-bold text-ink hover:bg-sky" onClick={squarePage}>Pay on Square’s secure checkout page instead</button>
       )}
       <p class="text-[12.5px] text-muted text-center">Processed by Square. Your card number goes to Square, never to Tracelings.{props.note ? ' ' + props.note : ''}</p>
       {!failed && props.squarePage !== false && <button type="button" class="text-[12.5px] text-muted underline underline-offset-2" onClick={squarePage}>Prefer Square’s own checkout page? Open it instead</button>}

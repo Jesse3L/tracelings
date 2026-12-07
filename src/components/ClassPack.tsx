@@ -11,12 +11,12 @@ import { useRoster } from '../lib/roster';
 import RosterPanel from './RosterPanel';
 import { Segmented } from './Tracer';
 
-const link = 'text-[#2f5fc4] underline underline-offset-2';
+const link = 'text-link underline underline-offset-2';
 
 function Check(props: { id: string; checked: boolean; onChange: (v: boolean) => void; label: string; sub: string }) {
   return (
     <label class="flex items-start gap-3 cursor-pointer rounded-lg border border-hairline bg-white px-3 py-2.5">
-      <input id={props.id} type="checkbox" class="mt-1 size-4 accent-[#5b86d9]" checked={props.checked} onChange={(e) => props.onChange((e.target as HTMLInputElement).checked)} />
+      <input id={props.id} type="checkbox" class="mt-1 size-4 accent-rule" checked={props.checked} onChange={(e) => props.onChange((e.target as HTMLInputElement).checked)} />
       <span><span class="block font-bold text-ink text-[15px]">{props.label}</span><span class="block text-[13px] text-muted">{props.sub}</span></span>
     </label>
   );
@@ -92,7 +92,7 @@ export default function ClassPack() {
   const total = names.length * kinds.length;
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); download(); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); download(); }}>
         <RosterPanel use={useList} onUse={setUseList} maxNames={member.maxNames ?? 8} what="a pack" />
 
         <fieldset class="mb-5">
@@ -123,8 +123,8 @@ export default function ClassPack() {
         <button type="submit" disabled={busy || !names.length || !kinds.length || !ready} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {busy ? 'Making your class pack…' : !names.length ? 'Add your class list first' : !ready ? 'Loading letters…' : `Download class pack (${total} pages)`}
         </button>
-        {done && <p class="mt-3 text-[14px] text-[#1f7a50]" role="status">Downloaded. Print at 100% size. Tip: print double-sided off if you're handing pages out separately.</p>}
-        {error && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">Something didn't load. Refresh the page and try again.</p>}
+        {done && <p class="mt-3 text-[14px] text-leaf" role="status">Downloaded. Print at 100% size. Tip: print double-sided off if you're handing pages out separately.</p>}
+        {error && <p class="mt-3 text-[14px] text-alert" role="alert">Something didn't load. Refresh the page and try again.</p>}
       </form>
 
       <figure>

@@ -3,6 +3,7 @@ import { faqText } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import ProgramPlacement from '../../components/program/ProgramPlacement.tsx';
 import Faqs from '../../components/homeschool/Faqs.astro';
+import WeekShelf from '../../components/site/WeekShelf.astro';
 import { SITE } from '../../config';
 import { THEMES, THEME_IDS, coverUrl, iconUrl } from '../../lib/program/themes';
 
@@ -75,9 +76,9 @@ const strip = ['dinosaurs', 'unicorns', 'trucks', 'ocean', 'space', 'farm'] as c
       <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/homeschool/" class="hover:text-ink">Homeschool</a> <span aria-hidden="true">/</span> <span aria-current="page">Personalized program</span>
     </nav>
 
-    <header class="pt-6 pb-10 grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-center">
+    <header class="pt-6 pb-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-center">
       <div>
-        <p class="text-[13px] font-bold uppercase tracking-wider text-[#1f7a50]">Tracelings at Home, Personalized</p>
+        <p class="text-[13px] font-bold text-leaf">Tracelings at Home, Personalized</p>
         <h1 class="mt-2 text-[2.1rem] sm:text-[2.8rem] font-bold leading-tight"><span class="ruled">A homeschool program built around your child</span></h1>
         <p class="mt-4 text-lg text-muted leading-relaxed">
           A personalized homeschool program for preschool and kindergarten: their level, their pace, and the things they love.
@@ -89,33 +90,36 @@ const strip = ['dinosaurs', 'unicorns', 'trucks', 'ocean', 'space', 'farm'] as c
         </div>
         <p class="mt-3 text-[14px] text-muted">About 5 minutes. No card needed. Names stay on your device.</p>
       </div>
-      <div class="relative rounded-2xl border border-hairline bg-white p-5 shadow-[0_18px_40px_-28px_rgba(30,42,68,.45)]" aria-hidden="true">
-        <div class="grid grid-cols-3 gap-3">
-          {strip.map((t) => (
-            <div class="flex flex-col items-center rounded-xl bg-[#f6f8fb] p-3">
-              <img src={coverUrl(t)} alt="" width={88} height={88} class="size-16 sm:size-20" />
-              <span class="mt-1 text-[13px] font-bold text-muted">{THEMES[t].label}</span>
-            </div>
-          ))}
+      <div class="table-band -mx-4 sm:mx-0 sm:rounded-3xl px-6 py-8 sm:p-10" aria-hidden="true">
+        <div class="fan is-open mx-auto max-w-[520px]" style="aspect-ratio: 1 / .95">
+          <div class="fan-sheet" style="top:0; left:2%; width:46%; transform: rotate(-6deg)"><span class="fan-tab">Counting</span><img src="/previews/dinosaur-worksheet-preschool-counting.webp" alt="" width="800" height="1035" class="block w-full h-auto" /></div>
+          <div class="fan-sheet" style="top:4%; right:0; width:46%; transform: rotate(5deg)"><span class="fan-tab">Word problems</span><img src="/previews/kindergarten-word-problems-worksheet.webp" alt="" width="800" height="1035" class="block w-full h-auto" /></div>
+          <div class="fan-sheet p-2.5" style="bottom:0; left:16%; width:68%; transform: rotate(-1deg)"><span class="fan-tab is-paid">Picture book</span><img src="/program/scenes/dinosaurs/find-egg-thumb.webp" alt="" width="480" height="360" class="block w-full h-auto rounded-sm" /></div>
         </div>
-        <p class="mt-4 text-center text-[14px] text-muted">12 themes. Pick up to 3, and the weeks take turns.</p>
+        <ul class="mt-6 flex justify-center gap-2">
+          {strip.map((t) => (<li class="grid size-11 place-items-center rounded-full bg-white/80"><img src={coverUrl(t)} alt="" width={28} height={28} class="size-7" /></li>))}
+        </ul>
+        <p class="mt-2 text-center text-[14px] text-muted">12 themes. Pick up to 3, and the weeks take turns.</p>
       </div>
     </header>
+  </div>
+  <WeekShelf spot="program-shelf" heading="See what week 1 looks like" intro="Real pages from a week, shown here with dinosaurs. Your child's week uses their theme, their level and their name." cta={{ href: '#placement', label: 'Start the free placement check' }} id="program-shelf" />
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
-    <section aria-labelledby="how-h" class="pb-4">
+    <section aria-labelledby="how-h" class="pt-14 pb-4">
       <h2 id="how-h" class="text-[1.6rem] font-bold">How it works</h2>
-      <ol class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {how.map((s) => (
-          <li class="rounded-xl border border-hairline bg-white p-5">
-            <span class="grid size-8 place-items-center rounded-full bg-[#e4ecf9] font-bold text-ink">{s.n}</span>
-            <span class="mt-3 block text-lg font-bold text-ink">{s.t}</span>
+          <li class="relative border-t-2 border-rule pt-5">
+            <span class="absolute -top-[17px] left-0 grid size-8 place-items-center rounded-full bg-pencil font-bold text-ink shadow-[inset_0_-2px_0_var(--color-pencil-dark)]">{s.n}</span>
+            <span class="block text-lg font-bold text-ink">{s.t}</span>
             <span class="mt-1 block text-[15px] text-muted leading-relaxed">{s.p}</span>
           </li>
         ))}
       </ol>
     </section>
 
-    <section id="placement" class="mt-12 scroll-mt-20 rounded-2xl bg-[#eef2f8] p-4 sm:p-8" aria-labelledby="placement-h">
+    <section id="placement" class="table-band mt-12 scroll-mt-20 rounded-[20px] p-4 sm:p-8" aria-labelledby="placement-h">
       <h2 id="placement-h" class="text-[1.6rem] sm:text-[1.9rem] font-bold">Free placement check</h2>
       <p class="mt-1 mb-6 text-muted">Answer a few questions and see your child's whole plan, with week 1 ready to print.</p>
       <ProgramPlacement client:load />
@@ -143,12 +147,12 @@ const strip = ['dinosaurs', 'unicorns', 'trucks', 'ocean', 'space', 'farm'] as c
         <h2 id="price-h" class="text-[1.6rem] font-bold">Simple pricing</h2>
         <div class="mt-5 grid gap-3 sm:grid-cols-2">
           <div class="rounded-xl border border-hairline p-5">
-            <span class="block text-[13px] font-bold uppercase tracking-wider text-muted">Monthly</span>
+            <span class="block text-[13px] font-bold text-muted">Monthly</span>
             <span class="mt-1 block text-[2rem] font-bold text-ink">$14.99</span>
             <span class="block text-[14px] text-muted">a month</span>
           </div>
           <div class="rounded-xl border border-rule p-5 shadow-[inset_0_0_0_1px_var(--color-rule)]">
-            <span class="block text-[13px] font-bold uppercase tracking-wider text-[#2f5fc4]">Yearly</span>
+            <span class="block text-[13px] font-bold text-link">Yearly</span>
             <span class="mt-1 block text-[2rem] font-bold text-ink">$99</span>
             <span class="block text-[14px] text-muted">a year, about $8.25 a month</span>
           </div>
@@ -166,7 +170,7 @@ const strip = ['dinosaurs', 'unicorns', 'trucks', 'ocean', 'space', 'farm'] as c
         <h2 class="text-[1.6rem] font-bold">Private by design</h2>
         <p class="mt-3 text-muted leading-relaxed">Your child's name never leaves your device. Stories are written with a placeholder, and your browser fills in the name when it builds the PDF. If you become a member, we keep only what the plan needs: age, skills, interests, pace and the faith toggle. No name and no birthday.</p>
         <h2 class="mt-8 text-[1.6rem] font-bold">What stays free</h2>
-        <p class="mt-3 text-muted leading-relaxed">Every one-page printable on Tracelings stays free, like <a class="text-[#2f5fc4] underline underline-offset-2" href="/name-tracing/">name tracing</a>, <a class="text-[#2f5fc4] underline underline-offset-2" href="/letter-tracing/">letter tracing</a> and the <a class="text-[#2f5fc4] underline underline-offset-2" href="/math-worksheets/kindergarten/">math worksheets</a>. The full homeschool plans, including the <a class="text-[#2f5fc4] underline underline-offset-2" href="/homeschool/preschool/">Pre-K</a> and <a class="text-[#2f5fc4] underline underline-offset-2" href="/homeschool/kindergarten/">kindergarten</a> 36-week plans, are part of the membership. Week 1 is always free to try.</p>
+        <p class="mt-3 text-muted leading-relaxed">Every one-page printable on Tracelings stays free, like <a class="text-link underline underline-offset-2" href="/name-tracing/">name tracing</a>, <a class="text-link underline underline-offset-2" href="/letter-tracing/">letter tracing</a> and the <a class="text-link underline underline-offset-2" href="/math-worksheets/kindergarten/">math worksheets</a>. The full homeschool plans, including the <a class="text-link underline underline-offset-2" href="/homeschool/preschool/">Pre-K</a> and <a class="text-link underline underline-offset-2" href="/homeschool/kindergarten/">kindergarten</a> 36-week plans, are part of the membership. Week 1 is always free to try.</p>
       </div>
     </section>
 

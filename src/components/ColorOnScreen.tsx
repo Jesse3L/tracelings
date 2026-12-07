@@ -212,9 +212,9 @@ function Board(props: { src: string; title: string; slug: string; onClose: () =>
   };
 
   const btn = 'rounded-full border border-hairline bg-white px-3 py-2 text-[15px] font-bold text-ink disabled:opacity-40';
-  const on = 'border-ink bg-[#fff4d6] shadow-[inset_0_0_0_1px_#1e2a44]';
+  const on = 'border-ink bg-badge shadow-[inset_0_0_0_1px_var(--color-ink)]';
   return (
-    <div class="fixed inset-0 z-[80] flex flex-col bg-[#fdf7ec]" role="dialog" aria-modal="true" aria-label={`Color ${props.title} on screen`}>
+    <div class="fixed inset-0 z-[80] flex flex-col bg-table-light-2" role="dialog" aria-modal="true" aria-label={`Color ${props.title} on screen`}>
       <div class="flex items-center gap-2 border-b border-hairline bg-white px-3 py-2">
         <button type="button" onClick={props.onClose} class={btn} aria-label="Close">✕ Close</button>
         <span class="min-w-0 flex-1 truncate text-center text-[15px] font-bold text-ink">{props.title}</span>
@@ -222,7 +222,7 @@ function Board(props: { src: string; title: string; slug: string; onClose: () =>
         <button type="button" onClick={save} disabled={!ready} class={btn}>Save</button>
       </div>
       <div ref={area} class="relative flex min-h-0 flex-1 items-center justify-center p-2">
-        {failed && <p class="text-[15px] text-[#b4232c]">The page didn't load. Close this and try again.</p>}
+        {failed && <p class="text-[15px] text-alert">The page didn't load. Close this and try again.</p>}
         <div class="relative" style={{ width: `${fit.w}px`, height: `${fit.h}px` }}>
           <canvas ref={color} class="absolute inset-0 h-full w-full rounded-lg bg-white shadow-sm" />
           <img ref={lines} src={props.src} alt="" class="pointer-events-none absolute inset-0 h-full w-full" style={{ mixBlendMode: 'multiply' }} />
@@ -242,7 +242,7 @@ function Board(props: { src: string; title: string; slug: string; onClose: () =>
         <div class="mt-2 flex flex-wrap justify-center gap-2" role="radiogroup" aria-label="Colors">
           {CRAYONS.map((k) => (
             <button type="button" role="radio" aria-checked={crayon === k.c} aria-label={k.n} title={k.n} onClick={() => setCrayon(k.c)}
-              class={`h-9 w-9 rounded-full border-2 ${crayon === k.c ? 'border-ink scale-110' : 'border-[#d5dbe6]'}`} style={{ background: k.c }} />
+              class={`h-9 w-9 rounded-full border-2 ${crayon === k.c ? 'border-ink scale-110' : 'border-hairline-2'}`} style={{ background: k.c }} />
           ))}
         </div>
       </div>
@@ -260,15 +260,15 @@ export default function ColorOnScreen(props: { src: string; slug: string; title:
     if (member.member) setOpen(true); else setNote(true);
   };
   return (
-    <div class="rounded-xl border border-hairline bg-[#fff4d6] p-5">
+    <div class="rounded-xl border border-hairline bg-badge p-5">
       <p class="text-[15px] font-bold text-ink">No printer? Color it on screen.</p>
-      <p class="mt-1 text-[14px] leading-snug text-[#2c3954]">Tap to fill or draw with a finger on a tablet, phone or computer, then save the picture.</p>
+      <p class="mt-1 text-[14px] leading-snug text-body-ink">Tap to fill or draw with a finger on a tablet, phone or computer, then save the picture.</p>
       <button type="button" onClick={click} disabled={!member.loaded} class="btn-pencil mt-3 w-full px-5 py-3 text-[17px] disabled:opacity-60">
         {!member.loaded ? 'Loading…' : member.member ? '🖍️ Color on screen' : '🖍️ Color on screen (members)'}
       </button>
       {note && (
-        <p class="mt-3 text-[14px] leading-snug text-[#2c3954]" role="status">
-          Coloring on screen is part of the <a href="/membership/" class="font-bold text-[#2f5fc4] underline underline-offset-4">Tracelings at Home membership</a>, along with personalized homeschool weeks you can teach on a tablet. Already a member? <a href="/account/" class="text-[#2f5fc4] underline underline-offset-4">Sign in</a>. The PDF above stays free.
+        <p class="mt-3 text-[14px] leading-snug text-body-ink" role="status">
+          Coloring on screen is part of the <a href="/membership/" class="font-bold text-link underline underline-offset-4">Tracelings at Home membership</a>, along with personalized homeschool weeks you can teach on a tablet. Already a member? <a href="/account/" class="text-link underline underline-offset-4">Sign in</a>. The PDF above stays free.
         </p>
       )}
       {open && <Board src={props.src} title={props.title} slug={props.slug} onClose={() => setOpen(false)} />}

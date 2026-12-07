@@ -1,0 +1,52 @@
+render tier: 5 screenshots in /home/claude/tracelings/.hallmark/shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
+http://localhost:4321/
+  FAIL 58 :1 [1440px] 237 words on one screen (from y=1750) | fix: One idea per screen: cut to about 80 words, make the section an object
+  WAIVED 44c :1 [1440px] hero ends at 705px of a 900px screen
+  WAIVED 44c :1 [1440px] hero visual centre is 233px from the text block centre
+  WAIVED 44c :1 [1440px] hero visual sits 154px from the text and 224px from the viewport edge
+  WAIVED 59 :1 [1440px] smallest gap between sections is 55px (gaps: 104, 64, 96, 64, 64, 64, 55, 166)
+  WAIVED 77 :1 [1440px] 1 thin section: "Names stay on your device" (53% wide, no mass)
+  WAIVED 78 :1 [1440px] section heads render at 30px under a 44px hero head
+  WAIVED 81 :1 [1440px] 1 empty picture: span.ruled 483x229, a gradient with nothing in it
+src/styles/global.css
+  WAIVER 49b :1 waiver on 49b REJECTED (reason shares no word with the page) | fix: Fix the gate, or satisfy the guard and say why in the page's own words
+  WAIVER 77 :1 waiver on 77 REJECTED (reason shares no word with the page) | fix: Fix the gate, or satisfy the guard and say why in the page's own words
+  NOTE waive :1 7 reflex gates waived (65, 78, 59, 44c, 81, 39b, 79): that is a house s… | fix: Lock it into a design.md so later pages inherit it instead of re-arguing it
+src/components/site/FreeWeekCard.tsx
+  WARN 28a :29 lazy-loaded first image (likely LCP) | fix: fetchpriority=high on the LCP element
+src/components/site/InterestPicker.astro
+  WARN 28a :41 lazy-loaded first image (likely LCP)
+  WARN F1 :26 straight quote in prose x2 (first: it, at your child's level: lette) | fix: Use typographic quotes: “ ” ’
+src/components/site/NextSteps.astro
+  WARN 28a :14 lazy-loaded first image (likely LCP)
+src/components/site/Preview.astro
+  WARN 28a :9 lazy-loaded first image (likely LCP)
+src/components/site/ProgramBanner.astro
+  WARN 28a :7 lazy-loaded first image (likely LCP)
+src/components/site/WeekShelf.astro
+  WARN 28a :39 lazy-loaded first image (likely LCP)
+src/layouts/Base.astro
+  WARN 49 :170 long clickable label "Build a free week for your child" without nowrap | fix: Shorten the label or set nowrap
+  WARN F1 :186 straight quote in prose x1 (first: e with your child's name, for pa)
+  NOTE waive :1 9 reflex gates waived (65, 77, 78, 59, 44c, 81, 39b, 49b, 79): that is …
+src/pages/program/index.astro
+  WARN 49 :88 long clickable label "Start the free placement check" without nowrap
+  WARN F1 :124 straight quote in prose x4 (first: nd see your child's whole plan,)
+  DISMISSED 58 :83 hero paragraph runs 51 words
+  NOTE waive :1 9 reflex gates waived (65, 77, 78, 59, 44c, 81, 39b, 49b, 79): that is …
+src/components/site/DownloadNudge.tsx
+  WARN F1 :173 straight quote in prose x1 (first: worksheets. If it's helped you,)
+  NOTE waive :1 9 reflex gates waived (65, 77, 78, 59, 44c, 81, 39b, 49b, 79): that is …
+src/pages/index.astro
+  WARN F1 :46 straight quote in prose x2 (first: e with your child's name)
+  DISMISSED 58 :46 h1 runs 8 words ("Free printable worksheets made with you…")
+  DISMISSED 58 :47 hero paragraph runs 38 words
+  NOTE waive :1 9 reflex gates waived (65, 77, 78, 59, 44c, 81, 39b, 49b, 79): that is …
+src/pages/membership.astro
+  WARN F1 :44 straight quote in prose x5 (first: It's a personaliz)
+src/pages/name-tracing/index.astro
+  WARN F1 :66 straight quote in prose x10 (first: Type your child's name to make)
+  DISMISSED 58 :65 h1 runs 10 words ("Free name tracing worksheets: type a na…")
+  DISMISSED 58 :66 hero paragraph runs 53 words
+  NOTE waive :1 9 reflex gates waived (65, 77, 78, 59, 44c, 81, 39b, 49b, 79): that is …
+sloplint: 1 FAIL, 15 WARN, 7 WAIVED, 2 REJECTED, 5 DISMISSED, 6 NOTE across 17 file(s) and 1 URL(s).

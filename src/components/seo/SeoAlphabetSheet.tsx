@@ -67,7 +67,7 @@ export default function SeoAlphabetSheet(props: { source?: string }) {
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); !member.member && needsEmail() ? setGate(true) : save(); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); !member.member && needsEmail() ? setGate(true) : save(); }}>
         <Segmented legend="Letters" name="abc-case" value={letterCase} onChange={(v) => { setLetterCase(v); setDone(false); }} options={[
           { v: 'both', label: 'Both', sub: 'A a' },
           { v: 'upper', label: 'Capital', sub: 'A B C' },
@@ -79,14 +79,14 @@ export default function SeoAlphabetSheet(props: { source?: string }) {
           { v: 'small', label: 'Small', sub: 'ages 6+' },
         ]} />
         <label class="mb-5 flex items-center gap-3 cursor-pointer text-[15px]">
-          <input id="abc-dots" type="checkbox" class="size-4 accent-[#5b86d9]" checked={startDots} onChange={(e) => setStartDots((e.target as HTMLInputElement).checked)} />
+          <input id="abc-dots" type="checkbox" class="size-4 accent-rule" checked={startDots} onChange={(e) => setStartDots((e.target as HTMLInputElement).checked)} />
           Green starting dots
         </label>
         <Segmented legend="Paper" name="abc-paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
         <button type="submit" disabled={!ready || busy} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : `Download A to Z (${pages.length} pages)`}
         </button>
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
         <p class="mt-4 text-[14px] text-muted">One letter per row, A to Z in order. Smaller lines fit more letters on each page.</p>
       </form>
 

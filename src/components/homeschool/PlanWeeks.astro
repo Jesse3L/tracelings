@@ -22,9 +22,9 @@ const plan = PLANS[Astro.props.level];
           <td class="p-3 text-muted">{w.n}</td>
           <td class="p-3">
             <span class="font-bold text-ink">{w.title}</span>
-            {w.n <= FREE_WEEKS && <a href="#pack" class="mt-1 block text-[13px] font-bold text-[#1f7a50] underline underline-offset-2">Free: print this week</a>}
+            {w.n <= FREE_WEEKS && <a href="#pack" class="mt-1 block text-[13px] font-bold text-leaf underline underline-offset-2">Free: print this week</a>}
           </td>
-          <td class="p-3 text-muted">{weekSummary(w)}{w.family && <> <a href={`/word-families/${w.family}/`} class="whitespace-nowrap text-[#2f5fc4] underline underline-offset-2">free -{w.family} worksheets</a></>}{w.families && <> <span class="whitespace-nowrap">Free worksheets:</span> {w.families.map((f, i) => <>{i > 0 && ', '}<a href={`/word-families/${f}/`} class="whitespace-nowrap text-[#2f5fc4] underline underline-offset-2">-{f}</a></>)}</>}</td>
+          <td class="p-3 text-muted">{weekSummary(w)}{w.family && <> <a href={`/word-families/${w.family}/`} class="whitespace-nowrap text-link underline underline-offset-2">free -{w.family} worksheets</a></>}{w.families && <> <span class="whitespace-nowrap">Free worksheets:</span> {w.families.map((f, i) => <>{i > 0 && ', '}<a href={`/word-families/${f}/`} class="whitespace-nowrap text-link underline underline-offset-2">-{f}</a></>)}</>}</td>
         </tr>
       ))}
     </tbody>

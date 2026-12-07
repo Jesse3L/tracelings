@@ -20,7 +20,7 @@ import { buildSchedulePage, loadScheduleIcons, loadStickerTheme, stickerThemeWor
 // The member's program dashboard. Profiles and plans come from the server (no names); names come from this
 // browser's localStorage and are only ever used here, to build the PDF.
 
-const link = 'text-[#2f5fc4] underline underline-offset-2';
+const link = 'text-link underline underline-offset-2';
 const btn = 'rounded-lg border border-rule bg-white px-4 py-2.5 text-[15px] font-bold text-ink disabled:opacity-50';
 const PROFILE_KEYS = ['id', 'ageYears', 'skills', 'interests', 'daysPerWeek', 'minutesPerDay', 'faith', 'createdAt'] as const;
 const THEME_NAMES: Record<string, string> = { dinosaurs: 'dinosaurs', trucks: 'trucks and cars', unicorns: 'unicorns', ocean: 'ocean animals', space: 'space', farm: 'farm animals', bugs: 'bugs', castles: 'princesses and castles', trains: 'trains', sports: 'sports', pets: 'pets', jungle: 'jungle animals' };
@@ -346,7 +346,7 @@ export default function ProgramDashboard() {
         <div class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Choose a child">
           {kids.map((k, i) => (
             <button type="button" role="tab" aria-selected={k.profile.id === sel} onClick={() => setSel(k.profile.id)}
-              class={`rounded-full border px-4 py-2 text-[15px] font-bold ${k.profile.id === sel ? 'border-rule bg-[#eef4ff] text-ink' : 'border-hairline text-muted'}`}>
+              class={`rounded-full border px-4 py-2 text-[15px] font-bold ${k.profile.id === sel ? 'border-rule bg-sky text-ink' : 'border-hairline text-muted'}`}>
               {local.names[k.profile.id] || `Child ${i + 1}`}{!k.onServer && <span class="ml-1 font-normal">(this device)</span>}
             </button>
           ))}
@@ -354,14 +354,14 @@ export default function ProgramDashboard() {
         </div>
 
         {kid && !kid.onServer && (
-          <div class="mt-4 rounded-lg bg-[#fff8e6] p-4 text-[15px]">
+          <div class="mt-4 rounded-lg bg-pencil-wash p-4 text-[15px]">
             <p class="text-ink"><strong>This child is only saved on this device.</strong> Save their profile to your account to get their weekly packs and stories. Only the profile is sent (age, skills, interests and pace), never the name.</p>
             <button type="button" disabled={busy === 'sync' || (fam.children.length >= maxKids)} onClick={() => sync(kid.profile)} class={`${btn} mt-3`}>{busy === 'sync' ? 'Saving…' : 'Save profile to my account'}</button>
             {fam.children.length >= maxKids && <p class="mt-2 text-[14px] text-muted">Your plan covers up to {maxKids} kids.</p>}
           </div>
         )}
         {kid && restartFor && restartFor.profile.id === kid.profile.id ? (
-          <div class="mt-4 rounded-lg border border-[#e0b44c] bg-[#fff8e6] p-4 text-[15px]" role="alert">
+          <div class="mt-4 rounded-lg border border-pencil-edge bg-pencil-wash p-4 text-[15px]" role="alert">
             <p class="font-bold text-ink">This moves {name || 'this child'} to the {TRACK[restartFor.level] ?? 'other track'} and starts the plan over. Continue?</p>
             <p class="mt-1 text-[14px] text-muted">Check-ins so far stay on the progress report.</p>
             <div class="mt-3 flex flex-wrap gap-2">
@@ -370,13 +370,13 @@ export default function ProgramDashboard() {
             </div>
           </div>
         ) : kid && kid.onServer && kid.localDiffers && kid.localProfile && (
-          <div class="mt-4 rounded-lg bg-[#fff8e6] p-4 text-[15px]">
+          <div class="mt-4 rounded-lg bg-pencil-wash p-4 text-[15px]">
             <p class="text-ink">You changed this child’s answers on this device. Update your account to match? {placeLevel(kid.localProfile) === plan?.level ? `They keep their place (week ${plan.current}), and the weeks ahead follow the new answers.` : `The new answers move them to the ${TRACK[placeLevel(kid.localProfile)]}, so the plan would start over.`}</p>
             <button type="button" disabled={busy === 'sync'} onClick={() => sync(kid.localProfile!)} class={`${btn} mt-3`}>{busy === 'sync' ? 'Saving…' : 'Update profile'}</button>
           </div>
         )}
         {kid && kid.onServer && !name && (
-          <form class="mt-4 rounded-lg bg-[#f6f8fc] p-4 text-[15px]" onSubmit={(e) => { e.preventDefault(); saveName(kid.profile.id, nameDraft); }}>
+          <form class="mt-4 rounded-lg bg-mist p-4 text-[15px]" onSubmit={(e) => { e.preventDefault(); saveName(kid.profile.id, nameDraft); }}>
             <label class="block"><span class="block font-bold text-ink">Child’s first name on this device</span>
               <span class="block text-[14px] text-muted">Names are saved only in this browser, so type it once on each device. It goes on the pages and in the story.</span>
               <span class="mt-2 flex gap-2">
@@ -390,8 +390,8 @@ export default function ProgramDashboard() {
         {kid && kid.onServer && plan && week && (
           <div class="mt-5">
             <p class="text-[14px] text-muted">{PLANS[plan.level].label} plan, week {plan.current} of {plan.weeks.length}. {kid.profile.daysPerWeek} days a week, about {kid.profile.minutesPerDay} minutes a day. Loves {kid.profile.interests.map((t) => THEME_NAMES[t] ?? t).join(', ')}.</p>
-            <div class="mt-3 rounded-xl border border-rule bg-[#f6f8fc] p-4 sm:p-5">
-              <p class="text-[13px] font-bold uppercase tracking-wide text-muted">This week</p>
+            <div class="mt-3 rounded-xl border border-rule bg-mist p-4 sm:p-5">
+              <p class="text-[13px] font-bold text-muted">This week</p>
               <p class="mt-1 text-lg font-bold text-ink">{weekTitle(week)}, with {THEME_NAMES[week.theme] ?? week.theme}</p>
               <div class="mt-3 flex flex-wrap gap-2">
                 <button type="button" disabled={Boolean(busy)} onClick={() => openOnScreen(week)} class="btn-pencil px-5 py-3 text-[16px] disabled:opacity-60">{busy === `screen-${week.index}` ? 'Opening…' : 'Teach on this screen'}</button>
@@ -419,14 +419,14 @@ export default function ProgramDashboard() {
           </div>
         )}
         {screen && <ScreenWeek parts={screen.parts} name={name} title={screen.title} weekKey={screen.key} onClose={() => setScreen(null)} />}
-        {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-[#b4232c]' : 'text-[#1f7a50]'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
+        {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-alert' : 'text-leaf'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
       </div>
 
       {kid && kid.onServer && plan && week && (
         <form onSubmit={sendCheckIn} class="rounded-xl border border-hairline bg-white p-5 sm:p-6">
           <h3 class="text-lg font-bold">1-minute check-in</h3>
           <p class="mt-1 text-[15px] text-muted">At the end of the week, tap one for each skill. “Still working” adds a little more practice; it’s normal and common.</p>
-          {lastCheck && <p class="mt-2 text-[14px] text-[#1f7a50]">Checked in for this week. You can change it below.</p>}
+          {lastCheck && <p class="mt-2 text-[14px] text-leaf">Checked in for this week. You can change it below.</p>}
           <div class="mt-3 grid gap-2">
             {(focus.length ? focus : (['letter-names'] as SkillId[])).map((s) => (
               <fieldset class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hairline px-3 py-2">
@@ -436,7 +436,7 @@ export default function ProgramDashboard() {
                   {(['got-it', 'still-working'] as const).map((v) => {
                     const on = (check[s] ?? lastCheck?.results[s]) === v;
                     return (
-                      <label class={`cursor-pointer rounded-full border px-3 py-1.5 text-[14px] font-bold ${on ? (v === 'got-it' ? 'border-[#1f7a50] bg-[#eef8f2] text-[#1f7a50]' : 'border-[#7a5a00] bg-[#fff4d6] text-[#7a5a00]') : 'border-hairline text-muted'}`}>
+                      <label class={`cursor-pointer rounded-full border px-3 py-1.5 text-[14px] font-bold ${on ? (v === 'got-it' ? 'border-leaf bg-leaf-wash text-leaf' : 'border-badge-ink bg-badge text-badge-ink') : 'border-hairline text-muted'}`}>
                         <input type="radio" class="sr-only" name={`ck-${s}`} checked={on} onChange={() => setCheck((c) => ({ ...c, [s]: v }))} />
                         {v === 'got-it' ? 'Got it' : 'Still working'}
                       </label>
@@ -462,8 +462,8 @@ export default function ProgramDashboard() {
                 <span class="min-w-0 text-[15px]">
                   <span class={`font-bold ${wk.index === plan.current ? 'text-ink' : 'text-muted'}`}>Week {wk.index}</span>{' '}
                   <span class="text-ink">{weekTitle(wk)}</span>
-                  {wk.extraReview && <span class="ml-1 rounded-full bg-[#fff4d6] px-2 py-0.5 text-[12px] font-bold text-[#7a5a00]">review</span>}
-                  {wk.index === plan.current && <span class="ml-1 rounded-full bg-[#eef4ff] px-2 py-0.5 text-[12px] font-bold text-ink">now</span>}
+                  {wk.extraReview && <span class="ml-1 rounded-full bg-badge px-2 py-0.5 text-[12px] font-bold text-badge-ink">review</span>}
+                  {wk.index === plan.current && <span class="ml-1 rounded-full bg-sky px-2 py-0.5 text-[12px] font-bold text-ink">now</span>}
                   <span class="block text-[13px] text-muted">{THEME_NAMES[wk.theme] ?? wk.theme}</span>
                 </span>
                 <span class="flex gap-3 text-[14px]">
@@ -502,15 +502,15 @@ export default function ProgramDashboard() {
             <a href={editHref(kid.profile.id)} onClick={() => keepLocal(kid.profile.id)} class={`${btn} inline-block`}>Edit answers or interests</a>
           </div>
           {confirmRemove === kid.profile.id ? (
-            <div class="mt-4 rounded-lg bg-[#fff4f4] p-4">
+            <div class="mt-4 rounded-lg bg-alert-wash p-4">
               <p class="text-ink">Remove this child from your account? Their profile, plan, check-ins and saved stories are deleted. This can’t be undone.</p>
               <div class="mt-3 flex flex-wrap gap-3">
-                <button type="button" disabled={busy === 'remove'} onClick={() => remove(kid.profile.id)} class="rounded-lg border border-[#b4232c] px-4 py-2 font-bold text-[#b4232c] disabled:opacity-60">{busy === 'remove' ? 'Removing…' : 'Yes, remove'}</button>
+                <button type="button" disabled={busy === 'remove'} onClick={() => remove(kid.profile.id)} class="rounded-lg border border-alert px-4 py-2 font-bold text-alert disabled:opacity-60">{busy === 'remove' ? 'Removing…' : 'Yes, remove'}</button>
                 <button type="button" onClick={() => setConfirmRemove('')} class="rounded-lg border border-hairline px-4 py-2 font-bold text-ink">Keep</button>
               </div>
             </div>
           ) : (
-            <button type="button" onClick={() => setConfirmRemove(kid.profile.id)} class="mt-4 text-[14px] text-[#b4232c] underline underline-offset-2">Remove this child</button>
+            <button type="button" onClick={() => setConfirmRemove(kid.profile.id)} class="mt-4 text-[14px] text-alert underline underline-offset-2">Remove this child</button>
           )}
         </div>
       )}
@@ -553,14 +553,14 @@ function OfflineWeek({ local, paper, setPaper, font }: { local: { children: Chil
     } finally { setBusy(false); }
   }
   return (
-    <div class="rounded-xl border border-rule bg-[#f6f8fc] p-5 sm:p-6 text-[15px]">
+    <div class="rounded-xl border border-rule bg-mist p-5 sm:p-6 text-[15px]">
       <h3 class="text-lg font-bold">Print a week from the standard plan</h3>
       <p class="mt-1 text-muted">Built on this device from the answers saved here. If your child is further along, pick their week.</p>
       {kids.length > 1 && (
         <div class="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Choose a child">
           {kids.map((c, i) => (
             <button type="button" role="tab" aria-selected={c.id === kid.id} onClick={() => setSel(c.id)}
-              class={`rounded-full border px-4 py-2 text-[15px] font-bold ${c.id === kid.id ? 'border-rule bg-[#eef4ff] text-ink' : 'border-hairline bg-white text-muted'}`}>{local.names[c.id] || `Child ${i + 1}`}</button>
+              class={`rounded-full border px-4 py-2 text-[15px] font-bold ${c.id === kid.id ? 'border-rule bg-sky text-ink' : 'border-hairline bg-white text-muted'}`}>{local.names[c.id] || `Child ${i + 1}`}</button>
           ))}
         </div>
       )}
@@ -578,7 +578,7 @@ function OfflineWeek({ local, paper, setPaper, font }: { local: { children: Chil
         </label>
       </div>
       <button type="button" disabled={busy} onClick={print} class="btn-pencil mt-4 px-5 py-3 text-[16px] disabled:opacity-60">{busy ? 'Making the pack…' : `Print week ${wk.index}`}</button>
-      {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-[#b4232c]' : 'text-[#1f7a50]'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
+      {msg && <p class={`mt-3 text-[14px] ${msg.kind === 'error' ? 'text-alert' : 'text-leaf'}`} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
     </div>
   );
 }

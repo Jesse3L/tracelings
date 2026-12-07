@@ -47,10 +47,10 @@ const sets = [
     <ul class="mb-10 grid gap-4 sm:grid-cols-2 max-w-4xl">
       {sets.map((x) => (
         <li>
-          <a href={x.href} class="block h-full rounded-xl border-2 border-rule bg-white p-5 hover:bg-[#f6f8fb]">
+          <a href={x.href} class="block h-full rounded-xl border-2 border-rule bg-white p-5 hover:bg-mist-2">
             <span class="block text-xl font-bold text-ink">{x.name}</span>
             <span class="block mt-1 text-muted leading-relaxed">{x.p}</span>
-            <span class="block mt-3 text-[15px] font-bold text-[#2f5fc4]">Open the worksheet →</span>
+            <span class="block mt-3 text-[15px] font-bold text-link">Open the worksheet →</span>
           </a>
         </li>
       ))}

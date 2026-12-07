@@ -92,7 +92,7 @@ export default function FontTool(props: {
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); !member.member && needsEmail() ? setGate(true) : save(); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); !member.member && needsEmail() ? setGate(true) : save(); }}>
         <label class="block mb-5">
           <span class="block text-[15px] font-bold mb-2">{props.label ?? (kind === 'cursive' ? 'Name, word or short sentence' : 'Name or letter')}</span>
           <input
@@ -104,10 +104,10 @@ export default function FontTool(props: {
             spellcheck={false}
             placeholder={props.placeholder ?? (kind === 'cursive' ? 'Type a name or word' : 'Type a name')}
             onInput={(e) => setText((e.target as HTMLInputElement).value)}
-            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none"
+            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-quiet focus:border-rule focus:outline-none"
           />
           <span class="block text-[13px] text-muted mt-2">Stays on this device.</span>
-          {note && <span class="block text-[13px] text-[#b4232c] mt-1" role="status">{note}</span>}
+          {note && <span class="block text-[13px] text-alert mt-1" role="status">{note}</span>}
         </label>
 
         {member.member && (
@@ -126,7 +126,7 @@ export default function FontTool(props: {
               { v: 'trace', label: 'Trace only', sub: 'every row gray' },
             ]} />
             <label class="mb-5 flex items-center gap-3 cursor-pointer text-[15px]">
-              <input id="cursive-model" type="checkbox" class="size-4 accent-[#5b86d9]" checked={modelRow} onChange={(e) => setModelRow((e.target as HTMLInputElement).checked)} />
+              <input id="cursive-model" type="checkbox" class="size-4 accent-rule" checked={modelRow} onChange={(e) => setModelRow((e.target as HTMLInputElement).checked)} />
               Solid example on the first row
             </label>
           </>
@@ -140,7 +140,7 @@ export default function FontTool(props: {
               { v: 'bubbles', label: 'Bubbles' },
             ]} />
             <label class="mb-5 flex items-center gap-3 cursor-pointer text-[15px]">
-              <input id="coloring-caps" type="checkbox" class="size-4 accent-[#5b86d9]" checked={caps} onChange={(e) => setCaps((e.target as HTMLInputElement).checked)} />
+              <input id="coloring-caps" type="checkbox" class="size-4 accent-rule" checked={caps} onChange={(e) => setCaps((e.target as HTMLInputElement).checked)} />
               All capital letters
             </label>
           </>
@@ -151,13 +151,13 @@ export default function FontTool(props: {
         <button type="submit" disabled={!ready || busy || !page} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : listNames.length ? `Download ${listNames.length} ${kind === 'cursive' ? 'sheets' : 'pages'}` : 'Download PDF'}
         </button>
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
         <div class="mt-4 rounded-lg border border-dashed border-rule/60 bg-white/70 p-3 text-[14px] leading-snug text-muted">
           {member.member ? (
-            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets. <a href="/class-pack/" class="text-[#2f5fc4] underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-[#2f5fc4] underline underline-offset-2">Your account</a></>
+            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets. <a href="/class-pack/" class="text-link underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-link underline underline-offset-2">Your account</a></>
           ) : (
             <><span class="font-bold text-ink">Members</span> get every printable with no footer line, a page for each of their kids in one PDF, and a weekly plan built for each child.{' '}
-            <a href="/membership/" class="text-[#2f5fc4] underline underline-offset-2">See membership</a></>
+            <a href="/membership/" class="text-link underline underline-offset-2">See membership</a></>
           )}
         </div>
       </form>

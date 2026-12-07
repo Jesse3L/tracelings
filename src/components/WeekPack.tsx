@@ -14,7 +14,7 @@ import { packFindNumberPage } from '../lib/mathSheets';
 import { Segmented } from './Tracer';
 import EmailGate from './EmailGate';
 
-const link = 'text-[#2f5fc4] underline underline-offset-2';
+const link = 'text-link underline underline-offset-2';
 const FAITH_KEY = 'tl-faith-track';
 const MATH_KEY = 'tl-prek-extra-math';
 
@@ -102,10 +102,10 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); if (!locked) ask('week'); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); if (!locked) ask('week'); }}>
         {props.heading && <p class="mb-4 text-[17px] font-bold text-ink">{props.heading}</p>}
         {grace && member.loaded && !member.member && (
-          <div id="pack-grace" class="mb-5 rounded-lg border border-[#9fd3b8] bg-[#eef8f2] p-4 text-[14px] leading-snug text-ink" role="note">
+          <div id="pack-grace" class="mb-5 rounded-lg border border-leaf-edge bg-leaf-wash p-4 text-[14px] leading-snug text-ink" role="note">
             Thanks for using our free plans. Your device keeps free access through {GRACE_LABEL}. After that, the full plan is part of Tracelings at Home.{' '}
             <a href="/membership/" class={link}>Join Tracelings at Home</a>
           </div>
@@ -121,10 +121,10 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
             spellcheck={false}
             placeholder="Type a name"
             onInput={(e) => setName((e.target as HTMLInputElement).value)}
-            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none"
+            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-quiet focus:border-rule focus:outline-none"
           />
           <span class="block text-[13px] text-muted mt-2">Their name goes on the plan, the tracing page and the coloring page. It stays on this device.</span>
-          {nameNote(name) && <span class="block text-[13px] text-[#b4232c] mt-1" role="status">{nameNote(name)}</span>}
+          {nameNote(name) && <span class="block text-[13px] text-alert mt-1" role="status">{nameNote(name)}</span>}
         </label>
 
         {!props.fixedLevel && (
@@ -147,7 +147,7 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
         </label>
 
         <label class="mb-5 flex items-start gap-3 cursor-pointer rounded-lg border border-hairline bg-white px-3 py-3 text-[15px]">
-          <input id="pack-faith" type="checkbox" class="mt-1 size-4 accent-[#5b86d9]" checked={faith} onChange={(e) => {
+          <input id="pack-faith" type="checkbox" class="mt-1 size-4 accent-rule" checked={faith} onChange={(e) => {
             const on = (e.target as HTMLInputElement).checked;
             setFaith(on);
             try { localStorage.setItem(FAITH_KEY, on ? '1' : '0'); } catch { /* storage unavailable */ }
@@ -157,7 +157,7 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
 
         {level === 'pre-k' && (
           <label class="mb-5 flex items-start gap-3 cursor-pointer rounded-lg border border-hairline bg-white px-3 py-3 text-[15px]">
-            <input id="pack-math" type="checkbox" class="mt-1 size-4 accent-[#5b86d9]" checked={math} onChange={(e) => {
+            <input id="pack-math" type="checkbox" class="mt-1 size-4 accent-rule" checked={math} onChange={(e) => {
               const on = (e.target as HTMLInputElement).checked;
               setMath(on);
               try { localStorage.setItem(MATH_KEY, on ? '1' : '0'); } catch { /* storage unavailable */ }
@@ -194,7 +194,7 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
               : <a class={link} href={`/word-families/${week.family}/`}>-{week.family} word family worksheets</a>}
           </p>
         )}
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">{done}</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">{done}</p>}
 
         {!(locked && member.loaded) && <div class="mt-5 rounded-lg border border-dashed border-rule/60 bg-white/70 p-4 text-[14px] leading-snug text-muted">
           {member.member ? (
@@ -258,7 +258,7 @@ export function WeeklyEmail(props: { level?: Level }) {
   }
   if (state === 'done') {
     return (
-      <div class="rounded-xl border border-[#9fd3b8] bg-[#eef8f2] p-6" role="status">
+      <div class="rounded-xl border border-leaf-edge bg-leaf-wash p-6" role="status">
         <p class="font-bold text-lg text-ink">You're in.</p>
         <p class="mt-2 text-muted leading-relaxed">We'll send short emails with ideas for your homeschool week and new free printables as they come out.</p>
       </div>
@@ -274,8 +274,8 @@ export function WeeklyEmail(props: { level?: Level }) {
           onInput={(e) => setEmail((e.target as HTMLInputElement).value)}
           class="w-full rounded-lg border border-hairline px-4 py-3 text-lg focus:border-rule focus:outline-none" placeholder="you@example.com" />
       </label>
-      {state === 'error' && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">That email doesn't look quite right. Mind checking it?</p>}
-      {state === 'down' && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">We couldn't save your email just now. Please try again in a minute.</p>}
+      {state === 'error' && <p class="mt-3 text-[14px] text-alert" role="alert">That email doesn't look quite right. Mind checking it?</p>}
+      {state === 'down' && <p class="mt-3 text-[14px] text-alert" role="alert">We couldn't save your email just now. Please try again in a minute.</p>}
       <button type="submit" disabled={state === 'sending'} class="btn-pencil mt-4 w-full px-5 py-3 text-lg disabled:opacity-60">
         {state === 'sending' ? 'Signing up…' : 'Send me homeschool ideas'}
       </button>

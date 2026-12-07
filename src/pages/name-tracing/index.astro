@@ -1,7 +1,7 @@
 ---
 import InterestPicker from '../../components/site/InterestPicker.astro';
 import { faqText } from '../../lib/seo';
-import Preview from '../../components/site/Preview.astro';
+import NextSteps from '../../components/site/NextSteps.astro';
 import Base from '../../layouts/Base.astro';
 import Tracer from '../../components/Tracer.tsx';
 import { SITE } from '../../config';
@@ -67,7 +67,11 @@ const schema = [
     </header>
 
     <Tracer client:load mode="name" source="name-tracing" />
-    <Preview k={'name-tracing'} caption="Example: a name tracing worksheet for Emma." />
+    <NextSteps preview="name-tracing" caption="Example: a name tracing worksheet for Emma." spot="name-tracing-next" heading="Once they can trace their name" steps={[
+      { href: '/name-coloring-pages/', t: 'Color their name', p: 'Big outline letters of the same name, to color and hang on the fridge.', tag: 'Free' },
+      { href: '/cursive-name-tracing/', t: 'Their name in cursive', p: 'The same name in joined cursive on guide lines, for kids who print it well.', tag: 'Free' },
+      { href: '/program/#placement', t: 'A whole week built around them', p: 'Letters, counting and a picture book themed on what they love, with their name on every page.', tag: 'Week 1 free', week: true },
+    ]} />
     <InterestPicker spot="name-tracing-picker" heading="Ready for more than their name?" compact inset id="name-tracing-picker" />
 
     <article class="prose-tl max-w-[68ch] mt-12">

@@ -49,24 +49,33 @@ export default function EmailGate(props: { open: boolean; source: string; onDone
 
   if (limit) {
     return (
-      <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1e2a44]/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <DownloadLimit source={props.source} onDone={() => { setLimit(false); props.onDone(); }} onClose={close} />
       </div>
     );
   }
 
   return (
-    <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1e2a44]/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <form onSubmit={submit} class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
-        <h2 id="gate-title" class="text-xl font-bold text-ink">Get your free printable</h2>
-        <p class="mt-2 text-muted leading-relaxed">
-          Add your email once and you can print up to {DAILY_FREE} free printables a day on this device, with no password. We'll send a new printable now and then, plus the occasional member offer.
+    <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/45 p-4" role="dialog" aria-modal="true" aria-labelledby="gate-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <form onSubmit={submit} class="relative w-full max-w-md rounded-2xl bg-white p-6 sm:p-7 shadow-xl">
+        <div class="header-rule absolute inset-x-0 top-0 rounded-t-2xl" aria-hidden="true"></div>
+        <p class="mt-1 inline-flex items-center gap-1.5 rounded bg-leaf-wash-2 px-2 py-0.5 text-[13px] font-bold text-leaf">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.4 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          Your sheet is ready
         </p>
+        <h2 id="gate-title" class="mt-3 text-[1.45rem] font-bold leading-tight text-ink">Get your free printable</h2>
+        <ul class="mt-3 grid gap-1.5 text-[15px] text-ink">
+          <li class="flex gap-2"><span aria-hidden="true" class="font-bold text-leaf">✓</span>Add your email once on this device, no password</li>
+          <li class="flex gap-2"><span aria-hidden="true" class="font-bold text-leaf">✓</span>Print up to {DAILY_FREE} free printables a day</li>
+          <li class="flex gap-2"><span aria-hidden="true" class="font-bold text-leaf">✓</span>A new printable now and then, plus the occasional member offer</li>
+        </ul>
         <label class="block mt-5">
           <span class="block text-[15px] font-bold mb-2">Your email</span>
           <input
             ref={input}
             id="gate-email"
+            name="email"
+            spellcheck={false}
             type="email"
             required
             autoComplete="email"
@@ -76,7 +85,7 @@ export default function EmailGate(props: { open: boolean; source: string; onDone
             placeholder="you@example.com"
           />
         </label>
-        {error && <p class="mt-2 text-[14px] text-[#b4232c]" role="alert">{error}</p>}
+        {error && <p class="mt-2 text-[14px] text-alert" role="alert">{error}</p>}
         <button type="submit" disabled={sending} class="btn-pencil mt-5 w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {sending ? 'One moment…' : 'Download my free printable'}
         </button>

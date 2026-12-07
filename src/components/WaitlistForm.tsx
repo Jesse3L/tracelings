@@ -25,7 +25,7 @@ export default function WaitlistForm() {
 
   if (state === 'done') {
     return (
-      <div class="rounded-xl border border-[#9fd3b8] bg-[#eef8f2] p-6" role="status">
+      <div class="rounded-xl border border-leaf-edge bg-leaf-wash p-6" role="status">
         <p class="font-bold text-lg text-ink">You're on the list.</p>
         <p class="mt-2 text-muted leading-relaxed">We'll email you as soon as the personalized program opens. In the meantime, everything on the site is still free to use, including week 1 of your child's plan.</p>
       </div>
@@ -52,8 +52,8 @@ export default function WaitlistForm() {
           ))}
         </div>
       </fieldset>
-      {state === 'error' && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">That email doesn't look quite right. Mind checking it?</p>}
-      {state === 'down' && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">We couldn't save your email just now. Please try again in a minute.</p>}
+      {state === 'error' && <p class="mt-3 text-[14px] text-alert" role="alert">That email doesn't look quite right. Mind checking it?</p>}
+      {state === 'down' && <p class="mt-3 text-[14px] text-alert" role="alert">We couldn't save your email just now. Please try again in a minute.</p>}
       <button type="submit" disabled={state === 'sending'} class="btn-pencil mt-5 w-full px-5 py-3.5 text-lg disabled:opacity-60">
         {state === 'sending' ? 'Joining…' : 'Join the waitlist'}
       </button>

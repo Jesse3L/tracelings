@@ -166,7 +166,7 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={requestDownload}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={requestDownload}>
         {mode === 'name' && (
           <label class="block mb-5">
             <span class="block text-[15px] font-bold mb-2">Child's name</span>
@@ -179,10 +179,10 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
               spellcheck={false}
               placeholder="Type a name"
               onInput={(e) => setName((e.target as HTMLInputElement).value)}
-              class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none"
+              class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-quiet focus:border-rule focus:outline-none"
             />
             <span class="block text-[13px] text-muted mt-2">Stays on this device. Accents print as plain letters (José prints as Jose).</span>
-            {nameNote(name) && <span class="block text-[13px] text-[#b4232c] mt-1" role="status">{nameNote(name)}</span>}
+            {nameNote(name) && <span class="block text-[13px] text-alert mt-1" role="status">{nameNote(name)}</span>}
           </label>
         )}
         {mode === 'name' && member.member && (
@@ -257,30 +257,30 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
 
         <div class="mb-5 grid gap-2 text-[15px]">
           <label class="flex items-center gap-3 cursor-pointer">
-            <input id="tracer-dots" type="checkbox" class="size-4 accent-[#5b86d9]" checked={startDots} onChange={(e) => setStartDots((e.target as HTMLInputElement).checked)} />
+            <input id="tracer-dots" type="checkbox" class="size-4 accent-rule" checked={startDots} onChange={(e) => setStartDots((e.target as HTMLInputElement).checked)} />
             Green starting dots
           </label>
           <label class="flex items-center gap-3 cursor-pointer">
-            <input id="tracer-model" type="checkbox" class="size-4 accent-[#5b86d9]" checked={modelRow} onChange={(e) => setModelRow((e.target as HTMLInputElement).checked)} />
+            <input id="tracer-model" type="checkbox" class="size-4 accent-rule" checked={modelRow} onChange={(e) => setModelRow((e.target as HTMLInputElement).checked)} />
             Solid example on the first row
           </label>
         </div>
 
         <Segmented legend="Paper" name="paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
 
-        {noWords && <p class="mb-3 text-[14px] text-[#b4232c]" role="alert">Choose at least one word to make a sheet.</p>}
+        {noWords && <p class="mb-3 text-[14px] text-alert" role="alert">Choose at least one word to make a sheet.</p>}
         <button type="submit" disabled={!ready || busy || noWords} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : listNames.length ? `Download ${listNames.length} sheets` : 'Download PDF'}
         </button>
         {done ? (
-          <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>
+          <p class="mt-4 text-[14px] text-leaf" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>
         ) : null}
         <div class="mt-4 rounded-lg border border-dashed border-rule/60 bg-white/70 p-3 text-[14px] leading-snug text-muted">
           {member.member ? (
-            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets{mode === 'name' ? ', and class lists print in one PDF' : ''}. <a href="/class-pack/" class="text-[#2f5fc4] underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-[#2f5fc4] underline underline-offset-2">Your account</a></>
+            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets{mode === 'name' ? ', and class lists print in one PDF' : ''}. <a href="/class-pack/" class="text-link underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-link underline underline-offset-2">Your account</a></>
           ) : (
             <><span class="font-bold text-ink">Members</span> print every kid in one PDF, with no footer line on any sheet.{' '}
-            <a href="/membership/" class="text-[#2f5fc4] underline underline-offset-2">See membership</a></>
+            <a href="/membership/" class="text-link underline underline-offset-2">See membership</a></>
           )}
         </div>
       </form>

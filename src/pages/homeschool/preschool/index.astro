@@ -67,7 +67,7 @@ const facts = [
       <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/homeschool/" class="hover:text-ink">Homeschool</a> <span aria-hidden="true">/</span> <span aria-current="page">Preschool</span>
     </nav>
     <header class="pt-6 pb-8 max-w-3xl">
-      <p class="text-[13px] font-bold uppercase tracking-wider text-[#1f7a50]">Tracelings at Home</p>
+      <p class="text-[13px] font-bold text-leaf">Tracelings at Home</p>
       <h1 class="mt-2 text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Homeschool preschool curriculum: a 36-week plan</span></h1>
       <p class="mt-4 text-lg text-muted">One letter a week, one number a week, and their own name all year, in short daily pages made with your child's name. Week 1 is free. The full plan is part of the membership.</p>
       <div class="mt-6"><StartCta client:load level="pre-k" /></div>
@@ -76,7 +76,7 @@ const facts = [
     <dl class="grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
       {facts.map((f) => (
         <div class="rounded-xl border border-hairline bg-white p-4">
-          <dt class="text-[13px] font-bold uppercase tracking-wider text-muted">{f.k}</dt>
+          <dt class="text-[13px] font-bold text-muted">{f.k}</dt>
           <dd class="mt-1 font-bold text-ink">{f.v}</dd>
         </div>
       ))}
@@ -152,7 +152,7 @@ const facts = [
 
     <section id="pack" class="mt-14 scroll-mt-24" aria-labelledby="pack-h">
       <h2 id="pack-h" class="text-[1.6rem] font-bold">Print week 1 free</h2>
-      <p class="mt-2 mb-6 max-w-2xl text-muted">Want to start today? Type your child's name and print week 1 of the standard plan. For a week themed on what your child loves, use the <a href="/program/?level=pre-k#placement" class="text-[#2f5fc4] underline underline-offset-2">free placement check</a> instead.</p>
+      <p class="mt-2 mb-6 max-w-2xl text-muted">Want to start today? Type your child's name and print week 1 of the standard plan. For a week themed on what your child loves, use the <a href="/program/?level=pre-k#placement" class="text-link underline underline-offset-2">free placement check</a> instead.</p>
       <WeekPack client:load level="pre-k" fixedLevel source="homeschool-prek" />
     </section>
 

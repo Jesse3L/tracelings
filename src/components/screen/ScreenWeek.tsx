@@ -50,15 +50,15 @@ function ParentGate(props: { onPass: () => void; onCancel: () => void }) {
     }
   };
   return (
-    <div class="fixed inset-0 z-[70] flex items-center justify-center bg-[#1e2a44]/60 p-4" role="dialog" aria-modal="true" aria-labelledby="pg-title">
+    <div class="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4" role="dialog" aria-modal="true" aria-labelledby="pg-title">
       <div class="w-full max-w-xs rounded-2xl bg-white p-5 text-center shadow-xl">
         <h2 id="pg-title" class="text-lg font-bold text-ink">Grown-ups only</h2>
         <p class="mt-1 text-muted">To leave, tap the answer.</p>
         <p class="mt-3 text-3xl font-bold text-ink" aria-live="polite">{q.a} + {q.b} = <span class="inline-block min-w-[2ch] border-b-2 border-rule">{val || ' '}</span></p>
-        {wrong && <p class="mt-2 text-[14px] text-[#b4232c]" role="alert">Not quite. Try this one.</p>}
+        {wrong && <p class="mt-2 text-[14px] text-alert" role="alert">Not quite. Try this one.</p>}
         <div class="mt-4 grid grid-cols-5 gap-2">
           {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((d) => (
-            <button type="button" onClick={() => press(d)} class="rounded-lg border border-hairline bg-[#f6f8fb] py-3 text-xl font-bold text-ink active:bg-[#e6ecf7]">{d}</button>
+            <button type="button" onClick={() => press(d)} class="rounded-lg border border-hairline bg-mist-2 py-3 text-xl font-bold text-ink active:bg-mist-edge">{d}</button>
           ))}
         </div>
         <button type="button" onClick={props.onCancel} class="mt-4 text-[15px] text-muted underline underline-offset-2">Keep going</button>
@@ -70,7 +70,7 @@ function ParentGate(props: { onPass: () => void; onCancel: () => void }) {
 /** Shown to the parent before the screen is handed over: what the lock does, and how to lock the tablet itself. */
 function LockTip(props: { who: string; info?: boolean; onStart: () => void; onCancel: () => void }) {
   return (
-    <div class="fixed inset-0 z-[70] flex items-center justify-center bg-[#1e2a44]/60 p-4" role="dialog" aria-modal="true" aria-labelledby="lt-title">
+    <div class="fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 p-4" role="dialog" aria-modal="true" aria-labelledby="lt-title">
       <div class="max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 shadow-xl">
         <h2 id="lt-title" class="text-xl font-bold text-ink">Before you hand over the screen</h2>
         <p class="mt-2 text-muted leading-relaxed">Kid mode shows only the page, the crayons and the arrows. To leave it, a grown-up taps the lock and answers a sum.</p>
@@ -141,14 +141,14 @@ function Player(props: { slides: Slide[]; act: ScreenActivity; locked: boolean; 
   const textRoom = slide.kind === 'scene' ? Math.min(fit.h * 0.2, 130) : 0;
   const w = Math.max(0, Math.floor(Math.min(fit.w, (fit.h - textRoom) * slide.ratio)));
   const sideways = slide.kind === 'page' && fit.w > fit.h * 1.15;
-  const big = 'flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-full border border-hairline bg-white text-ink disabled:opacity-30 active:bg-[#e6ecf7]';
+  const big = 'flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-full border border-hairline bg-white text-ink disabled:opacity-30 active:bg-mist-edge';
 
   return (
-    <div class="fixed inset-0 z-[60] flex flex-col bg-[#e9eef6]" style={{ overscrollBehavior: 'none' }}>
+    <div class="fixed inset-0 z-[60] flex flex-col bg-mist-edge-2" style={{ overscrollBehavior: 'none' }}>
       <div class="flex items-center gap-3 border-b border-hairline bg-white px-3 py-2 sm:px-4">
         {!locked && <button type="button" onClick={leave} class="rounded-lg border border-hairline px-3 py-2 text-[15px] font-bold text-ink">Done</button>}
         <p class="min-w-0 flex-1 truncate text-[15px] font-bold text-ink">{props.act.title}{slides.length > 1 && <span class="font-normal text-muted"> · {i + 1} of {slides.length}</span>}</p>
-        {!locked && <button type="button" onClick={() => setShowHow(!showHow)} class="text-[14px] text-[#2f5fc4] underline underline-offset-2" aria-expanded={showHow}>{showHow ? 'Hide tip' : 'How to teach it'}</button>}
+        {!locked && <button type="button" onClick={() => setShowHow(!showHow)} class="text-[14px] text-link underline underline-offset-2" aria-expanded={showHow}>{showHow ? 'Hide tip' : 'How to teach it'}</button>}
         {locked && (
           <button type="button" onClick={() => setGate(true)} class="flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 text-[13px] font-bold text-muted" aria-label="Grown-ups: leave kid mode">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -156,12 +156,12 @@ function Player(props: { slides: Slide[]; act: ScreenActivity; locked: boolean; 
           </button>
         )}
       </div>
-      {!locked && showHow && <p class="border-b border-hairline bg-[#fffaf0] px-4 py-2.5 text-[15px] leading-snug text-ink"><span class="font-bold">About {props.act.min} minutes.</span> {props.act.how}</p>}
+      {!locked && showHow && <p class="border-b border-hairline bg-table-hover px-4 py-2.5 text-[15px] leading-snug text-ink"><span class="font-bold">About {props.act.min} minutes.</span> {props.act.how}</p>}
 
       <div ref={stage} class="flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden p-2 sm:p-3">
         {w > 0 && (
           <div style={{ width: `${w}px` }}>
-            <div class="overflow-hidden rounded-lg border border-hairline shadow-[0_10px_30px_-18px_rgba(30,42,68,.45)]">
+            <div class="overflow-hidden rounded-lg border border-hairline shadow-frame-deep">
               <DrawSurface pageKey={slide.key} ratio={slide.ratio} tool={tool} drawing version={version}>
                 {slide.kind === 'page'
                   ? <div class="contents" dangerouslySetInnerHTML={{ __html: slide.svg }} />
@@ -180,7 +180,7 @@ function Player(props: { slides: Slide[]; act: ScreenActivity; locked: boolean; 
         {confirmClear ? (
           <div class="flex items-center justify-center gap-3 py-1.5">
             <span class="font-bold text-ink">Start this page over?</span>
-            <button type="button" onClick={clear} class="rounded-lg border border-[#b4232c] px-4 py-2 font-bold text-[#b4232c]">Yes, wipe it</button>
+            <button type="button" onClick={clear} class="rounded-lg border border-alert px-4 py-2 font-bold text-alert">Yes, wipe it</button>
             <button type="button" onClick={() => setConfirmClear(false)} class="rounded-lg border border-hairline px-4 py-2 font-bold text-ink">No</button>
           </div>
         ) : (
@@ -191,19 +191,19 @@ function Player(props: { slides: Slide[]; act: ScreenActivity; locked: boolean; 
             <div class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-1 sm:justify-center sm:gap-2" role="toolbar" aria-label="Crayons">
               {CRAYONS.map((k) => {
                 const on = !tool.erase && tool.color === k.c;
-                return <button type="button" onClick={() => setTool((t) => ({ ...t, color: k.c, erase: false }))} aria-label={k.n} aria-pressed={on} class={`size-9 sm:size-11 shrink-0 rounded-full border-2 ${on ? 'border-ink scale-110' : 'border-white'} shadow-[0_0_0_1px_#dce3ee]`} style={{ background: k.c }} />;
+                return <button type="button" onClick={() => setTool((t) => ({ ...t, color: k.c, erase: false }))} aria-label={k.n} aria-pressed={on} class={`size-9 sm:size-11 shrink-0 rounded-full border-2 ${on ? 'border-ink scale-110' : 'border-white'} shadow-[0_0_0_1px_var(--color-hairline)]`} style={{ background: k.c }} />;
               })}
               <span class="mx-1 h-8 w-px shrink-0 bg-hairline" aria-hidden="true" />
               {SIZES.map((sz, n) => {
                 const on = tool.size === sz.v;
                 return (
-                  <button type="button" onClick={() => setTool((t) => ({ ...t, size: sz.v }))} aria-label={`${sz.n} line`} aria-pressed={on} class={`flex size-9 sm:size-11 shrink-0 items-center justify-center rounded-full border ${on ? 'border-ink bg-[#eef2f8]' : 'border-hairline bg-white'}`}>
+                  <button type="button" onClick={() => setTool((t) => ({ ...t, size: sz.v }))} aria-label={`${sz.n} line`} aria-pressed={on} class={`flex size-9 sm:size-11 shrink-0 items-center justify-center rounded-full border ${on ? 'border-ink bg-wash' : 'border-hairline bg-white'}`}>
                     <span class="rounded-full bg-ink" style={{ width: `${6 + n * 6}px`, height: `${6 + n * 6}px` }} />
                   </button>
                 );
               })}
               <span class="mx-1 h-8 w-px shrink-0 bg-hairline" aria-hidden="true" />
-              <button type="button" onClick={() => setTool((t) => ({ ...t, erase: !t.erase }))} aria-pressed={tool.erase} class={`shrink-0 rounded-full border px-3 py-2 text-[14px] font-bold ${tool.erase ? 'border-ink bg-[#eef2f8] text-ink' : 'border-hairline text-muted'}`}>Eraser</button>
+              <button type="button" onClick={() => setTool((t) => ({ ...t, erase: !t.erase }))} aria-pressed={tool.erase} class={`shrink-0 rounded-full border px-3 py-2 text-[14px] font-bold ${tool.erase ? 'border-ink bg-wash text-ink' : 'border-hairline text-muted'}`}>Eraser</button>
               <button type="button" onClick={undo} class="shrink-0 rounded-full border border-hairline px-3 py-2 text-[14px] font-bold text-muted">Undo</button>
               <button type="button" onClick={() => setConfirmClear(true)} class="shrink-0 rounded-full border border-hairline px-3 py-2 text-[14px] font-bold text-muted">Start over</button>
             </div>
@@ -251,7 +251,7 @@ export default function ScreenWeek(props: { parts: ProgramWeekParts; name: strin
   if (open && slides.length) return <Player key={`${open.d}-${open.a}-${open.locked}`} slides={slides} act={parts.days[open.d].acts[open.a]} locked={open.locked} who={who} onClose={() => setOpen(null)} />;
 
   return (
-    <div class="fixed inset-0 z-[60] overflow-y-auto bg-[#f6f8fb]" role="dialog" aria-modal="true" aria-labelledby="sw-title">
+    <div class="fixed inset-0 z-[60] overflow-y-auto bg-mist-2" role="dialog" aria-modal="true" aria-labelledby="sw-title">
       <div class="sticky top-0 z-10 border-b border-hairline bg-white/95 backdrop-blur">
         <div class="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
           <button type="button" onClick={props.onClose} class="rounded-lg border border-hairline px-3 py-2 text-[15px] font-bold text-ink">Close</button>
@@ -259,7 +259,7 @@ export default function ScreenWeek(props: { parts: ProgramWeekParts; name: strin
         </div>
         <div class="mx-auto flex max-w-3xl gap-1.5 overflow-x-auto px-4 pb-3" role="tablist" aria-label="Days">
           {parts.days.map((d, n) => (
-            <button type="button" role="tab" aria-selected={n === day} onClick={() => setDay(n)} class={`shrink-0 rounded-full border px-4 py-2 text-[15px] font-bold ${n === day ? 'border-rule bg-[#eef4ff] text-ink' : 'border-hairline bg-white text-muted'}`}>{d.day}</button>
+            <button type="button" role="tab" aria-selected={n === day} onClick={() => setDay(n)} class={`shrink-0 rounded-full border px-4 py-2 text-[15px] font-bold ${n === day ? 'border-rule bg-sky text-ink' : 'border-hairline bg-white text-muted'}`}>{d.day}</button>
           ))}
         </div>
       </div>
@@ -268,7 +268,7 @@ export default function ScreenWeek(props: { parts: ProgramWeekParts; name: strin
         <div class="rounded-xl border border-hairline bg-white p-4">
           <button type="button" onClick={() => setNote(!note)} aria-expanded={note} class="flex w-full items-center justify-between gap-3 text-left">
             <span class="font-bold text-ink">This week, for you</span>
-            <span class="text-[14px] text-[#2f5fc4] underline underline-offset-2">{note ? 'Hide' : 'Read the note'}</span>
+            <span class="text-[14px] text-link underline underline-offset-2">{note ? 'Hide' : 'Read the note'}</span>
           </button>
           {note && (
             <div class="mt-3 space-y-2 text-[15px] leading-relaxed text-muted">
@@ -284,7 +284,7 @@ export default function ScreenWeek(props: { parts: ProgramWeekParts; name: strin
           )}
         </div>
 
-        <h3 class="mt-6 text-[13px] font-bold uppercase tracking-wider text-muted">{cur.day}</h3>
+        <h3 class="mt-6 text-[13px] font-bold text-muted">{cur.day}</h3>
         <ol class="mt-2 space-y-3">
           {cur.acts.map((a, n) => (
             <li class="rounded-xl border border-hairline bg-white p-4 sm:p-5">
@@ -297,7 +297,7 @@ export default function ScreenWeek(props: { parts: ProgramWeekParts; name: strin
             </li>
           ))}
         </ol>
-        <p class="mt-5 text-[13px] leading-relaxed text-muted">Drawings stay on this device until you close the week. Nothing your child writes or colors is sent to us. <button type="button" class="text-[#2f5fc4] underline underline-offset-2" onClick={() => setTip({ d: -1, a: -1 })}>How to lock the tablet for kid mode</button></p>
+        <p class="mt-5 text-[13px] leading-relaxed text-muted">Drawings stay on this device until you close the week. Nothing your child writes or colors is sent to us. <button type="button" class="text-link underline underline-offset-2" onClick={() => setTip({ d: -1, a: -1 })}>How to lock the tablet for kid mode</button></p>
       </div>
 
       {tip && (

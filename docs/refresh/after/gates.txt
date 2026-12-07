@@ -1,0 +1,7 @@
+/ {"performance":100,"accessibility":100,"best-practices":96,"seo":100} axe390:  axe1440:  lhFails: errors-in-console
+/program/ {"performance":99,"accessibility":100,"best-practices":96,"seo":100} axe390:  axe1440:  lhFails: errors-in-console
+/membership/ {"performance":99,"accessibility":100,"best-practices":96,"seo":100} axe390:  axe1440:  lhFails: errors-in-console
+/name-tracing/ {"performance":100,"accessibility":100,"best-practices":96,"seo":100} axe390:  axe1440:  lhFails: errors-in-console
+/letter-tracing/ {"performance":99,"accessibility":100,"best-practices":96,"seo":100} axe390:  axe1440:  lhFails: errors-in-console
+/learn/christmas-crafts-for-preschoolers/ {"performance":100,"accessibility":100,"best-practices":96,"seo":100} axe390:  axe1440:  lhFails: errors-in-console
+/coloring-pages/ {"performance":96,"accessibility":100,"best-practices":96,"seo":100} axe390:  axe1440:  lhFails: errors-in-console

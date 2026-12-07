@@ -24,7 +24,7 @@ export default function StartCta(props: { level?: Level; faith?: boolean; note?:
     <div id={props.id}>
       <div class="flex flex-wrap items-center gap-3">
         <a href={href} class="btn-pencil px-6 py-3.5 text-lg" data-cta="start">Start with a free week</a>
-        <a href="/membership/" class="text-[15px] font-bold text-[#2f5fc4] underline underline-offset-2">See membership</a>
+        <a href="/membership/" class="text-[15px] font-bold text-link underline underline-offset-2">See membership</a>
       </div>
       <p class="mt-3 text-[14px] text-muted">{props.note ?? 'A 5-minute placement check, then week 1 to print with your child\'s name. No card needed.'}</p>
     </div>

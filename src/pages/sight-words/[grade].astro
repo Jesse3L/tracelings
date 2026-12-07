@@ -132,8 +132,8 @@ if (faqs.length) {
 
     <nav aria-label="Other sight word levels" class="mt-12">
       <div class="flex justify-between gap-4 max-w-[68ch] text-[1.05rem]">
-        {prev ? <a class="text-[#2f5fc4] underline underline-offset-4" href={`/sight-words/${prev.slug}/`}>{label(prev)}</a> : <span />}
-        {next ? <a class="text-[#2f5fc4] underline underline-offset-4" href={`/sight-words/${next.slug}/`}>{label(next)}</a> : <a class="text-[#2f5fc4] underline underline-offset-4" href="/sight-words/">All sight word lists</a>}
+        {prev ? <a class="text-link underline underline-offset-4" href={`/sight-words/${prev.slug}/`}>{label(prev)}</a> : <span />}
+        {next ? <a class="text-link underline underline-offset-4" href={`/sight-words/${next.slug}/`}>{label(next)}</a> : <a class="text-link underline underline-offset-4" href="/sight-words/">All sight word lists</a>}
       </div>
       <ul class="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-2 max-w-3xl">
         {levels.map((l) => (

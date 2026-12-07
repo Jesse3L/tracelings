@@ -35,7 +35,7 @@ const schema = [
             <h2 id={`c-${c.slug}`} class="text-[1.45rem] font-bold">
               <a href={`/coloring-pages/${c.slug}/`} class="hover:underline decoration-rule decoration-2 underline-offset-4">{c.title}</a>
             </h2>
-            <a href={`/coloring-pages/${c.slug}/`} class="shrink-0 text-[15px] text-[#2f5fc4] underline underline-offset-4">See all {c.pages.length}</a>
+            <a href={`/coloring-pages/${c.slug}/`} class="shrink-0 text-[15px] text-link underline underline-offset-4">See all {c.pages.length}</a>
           </div>
           <ul class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
             {c.pages.slice(0, 4).map((p) => (

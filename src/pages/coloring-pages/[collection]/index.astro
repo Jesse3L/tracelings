@@ -148,7 +148,7 @@ const schema = [
 
     {sheets && (
       <p class="mt-10 max-w-3xl text-[16px] text-muted">
-        Want some counting with it? Our free <a href={`/worksheets/${sheets.slug}/`} class="text-[#2f5fc4] underline underline-offset-2">{sheets.word} worksheets for preschool and kindergarten</a> use
+        Want some counting with it? Our free <a href={`/worksheets/${sheets.slug}/`} class="text-link underline underline-offset-2">{sheets.word} worksheets for preschool and kindergarten</a> use
         the same kind of pictures for counting, ten frames, addition and word problems.
       </p>
     )}
@@ -191,7 +191,7 @@ const schema = [
       <ul class="mt-4 flex flex-wrap gap-2">
         {others.map((o) => <li><a href={`/coloring-pages/${o.slug}/`} class="inline-block rounded-full border border-hairline bg-white px-4 py-2 text-[15px] hover:border-rule">{o.title}</a></li>)}
       </ul>
-      <p class="mt-6 text-muted">Make one with your child's name: <a href="/name-coloring-pages/" class="text-[#2f5fc4] underline underline-offset-4">name coloring pages</a>.</p>
+      <p class="mt-6 text-muted">Make one with your child's name: <a href="/name-coloring-pages/" class="text-link underline underline-offset-4">name coloring pages</a>.</p>
     </section>
   </div>
 </Base>
