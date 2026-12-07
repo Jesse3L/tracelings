@@ -66,7 +66,7 @@ const facts = [
       <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/homeschool/" class="hover:text-ink">Homeschool</a> <span aria-hidden="true">/</span> <span aria-current="page">Christian homeschool</span>
     </nav>
     <header class="pt-6 pb-8 max-w-3xl">
-      <p class="text-[13px] font-bold uppercase tracking-wider text-[#1f7a50]">Tracelings at Home, faith track</p>
+      <p class="text-[13px] font-bold text-leaf">Tracelings at Home, faith track</p>
       <h1 class="mt-2 text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Christian homeschool curriculum for preschool and kindergarten</span></h1>
       <p class="mt-4 text-lg text-muted">The 36-week Pre-K and kindergarten plans, plus a Bible verse each week to read together, trace and copy. Week 1 is free. The full plan is part of the membership.</p>
       <div class="mt-6"><StartCta client:load faith note="A 5-minute placement check with the faith track on, then week 1 to print with your child's name. No card needed." /></div>
@@ -75,7 +75,7 @@ const facts = [
     <dl class="grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
       {facts.map((f) => (
         <div class="rounded-xl border border-hairline bg-white p-4">
-          <dt class="text-[13px] font-bold uppercase tracking-wider text-muted">{f.k}</dt>
+          <dt class="text-[13px] font-bold text-muted">{f.k}</dt>
           <dd class="mt-1 font-bold text-ink">{f.v}</dd>
         </div>
       ))}
@@ -141,7 +141,7 @@ const facts = [
         <tbody>
           {VERSES.map((v, i) => (
             <tr class="border-b border-hairline last:border-0 align-top">
-              <td class="p-3 text-muted">{i === 0 ? <a href="#pack" class="font-bold text-[#1f7a50] underline underline-offset-2">1 (free)</a> : i + 1}</td>
+              <td class="p-3 text-muted">{i === 0 ? <a href="#pack" class="font-bold text-leaf underline underline-offset-2">1 (free)</a> : i + 1}</td>
               <td class="p-3"><span class="text-ink">"{v.text}"</span> <span class="block text-[13px] text-muted">{v.ref}</span></td>
               <td class="p-3 text-muted">{pk[i].title} / {k[i].title}</td>
             </tr>
@@ -152,7 +152,7 @@ const facts = [
 
     <section id="pack" class="mt-14 scroll-mt-24" aria-labelledby="pack-h">
       <h2 id="pack-h" class="text-[1.6rem] font-bold">Print week 1 free, with the verse page</h2>
-      <p class="mt-2 mb-6 max-w-2xl text-muted">Pick Pre-K or kindergarten, type your child's name and print week 1 of the standard plan. For a week themed on what your child loves, use the <a href="/program/?faith=1#placement" class="text-[#2f5fc4] underline underline-offset-2">free placement check</a> with the faith track on.</p>
+      <p class="mt-2 mb-6 max-w-2xl text-muted">Pick Pre-K or kindergarten, type your child's name and print week 1 of the standard plan. For a week themed on what your child loves, use the <a href="/program/?faith=1#placement" class="text-link underline underline-offset-2">free placement check</a> with the faith track on.</p>
       <WeekPack client:load faith source="homeschool-christian" />
     </section>
 

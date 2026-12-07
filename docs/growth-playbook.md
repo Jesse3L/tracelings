@@ -21,6 +21,10 @@ This is **build on what we have**, not "find random new keywords." Keyword data 
 
 The site's look is defined in `docs/design.md` (Dec 2026 refresh: real sheets on the kitchen table). New pages reuse its pieces: `WeekShelf`, `NextSteps`, `Preview` on the table band, `.tab-label`, `.fan`. Rendering checks compare against `docs/screens/`.
 
+- **Follow `DESIGN.md` (tokens and never-do list) and `docs/design.md` (direction and compositions) strictly** for any UI work.
+- Use token utilities only (`text-muted`, `bg-table`, `shadow-sheet`). A new color or shadow goes into `@theme` in `src/styles/global.css` and into `DESIGN.md` first; never a hex inside a class.
+- Every growth PR must pass `npx impeccable detect .vercel/output/static` with no new findings compared with `main` (the accepted site-wide ones are listed in `docs/refresh/after/README.md`), `node scripts/qa/seo-diff.mjs <main-build> <branch-build>` with 0 problems, and the Quality workflow (`.github/workflows/quality.yml`, run it from the Actions tab or locally with the same Lighthouse thresholds).
+
 ## Rules that never change
 
 - **One-page tools stay free.** Never move an existing free one-page tool behind the paywall and never remove a free feature from one. (The homeschool plans moved into the membership on Oct 24, 2026, by Jesse's decision. That was a one-time owner call, not something a growth run does.)

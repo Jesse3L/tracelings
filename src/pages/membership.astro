@@ -42,7 +42,7 @@ const faqSchema = {
         <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">A homeschool program built for one child</span></h1>
         <p class="mt-6">Their level, their pace, their interests. If your child loves dinosaurs, they count dinosaurs, read a short story about a dinosaur, and solve dinosaur word problems, while the plan still teaches the letters, word families, sight words and math for their level.</p>
         <p>It's a personalized Pre-K and kindergarten homeschool curriculum you print at home, about 10 to 30 minutes a day, for kids ages 3 to 7.</p>
-        <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="mt-6 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3">
           <div class="rounded-xl border border-rule bg-white p-4">
             <span class="block text-[13px] font-bold text-muted">Yearly</span>
             <span class="mt-1 block text-[1.7rem] leading-tight font-bold text-ink">$99<span class="text-[15px] font-normal text-muted">/year</span></span>
@@ -55,9 +55,9 @@ const faqSchema = {
           </div>
         </div>
         <p class="mt-4 text-[15px]">One price covers every kid in your family, up to 4.</p>
-        <p class="rounded-xl bg-[#eef4ff] p-4 text-ink!"><strong>Week 1 is free.</strong> Take the <a href="/program/">5-minute placement check</a>, see your child's whole plan, and print their first week, themed and with their name. No card needed.</p>
+        <p class="rounded-xl bg-sky p-4 text-ink!"><strong>Week 1 is free.</strong> Take the <a href="/program/">5-minute placement check</a>, see your child's whole plan, and print their first week, themed and with their name. No card needed.</p>
       </div>
-      <div class="lg:sticky lg:top-24 rounded-[20px] bg-white p-1 ring-1 ring-hairline shadow-[0_30px_60px_-40px_rgba(60,45,20,.45)]"><MembershipCheckout client:load /></div>
+      <div class="lg:sticky lg:top-24"><MembershipCheckout client:load /></div>
     </div>
   </div>
   <WeekShelf spot="membership-shelf" heading="What a week looks like" intro="Real pages from a week, shown here with dinosaurs. Your child's week uses their theme, their level and their name." cta={{ href: '/program/#placement', label: 'Try week 1 free' }} id="membership-shelf" />

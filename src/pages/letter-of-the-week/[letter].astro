@@ -107,8 +107,8 @@ const schema = [
 
     <nav aria-label="Other letters" class="mt-12">
       <div class="flex justify-between gap-4 max-w-[68ch] text-[1.05rem]">
-        <a class="text-[#2f5fc4] underline underline-offset-4" href={`/letter-of-the-week/${prev}/`}>Previous in the plan: {prev.toUpperCase()}</a>
-        <a class="text-[#2f5fc4] underline underline-offset-4" href={`/letter-of-the-week/${next}/`}>Next in the plan: {next.toUpperCase()}</a>
+        <a class="text-link underline underline-offset-4" href={`/letter-of-the-week/${prev}/`}>Previous in the plan: {prev.toUpperCase()}</a>
+        <a class="text-link underline underline-offset-4" href={`/letter-of-the-week/${next}/`}>Next in the plan: {next.toUpperCase()}</a>
       </div>
       <ul class="mt-6 grid grid-cols-7 sm:grid-cols-13 gap-2 max-w-3xl">
         {letters.map((l) => (

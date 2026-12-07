@@ -11,7 +11,7 @@ import { FAMILY_KINDS, FAMILY_INFO, buildFamilyPage, buildFamilySet, partnerOf, 
 import { Segmented } from './Tracer';
 import EmailGate from './EmailGate';
 
-const link = 'text-[#2f5fc4] underline underline-offset-2';
+const link = 'text-link underline underline-offset-2';
 
 /**
  * Word family worksheet maker, used on /word-families/ and each /word-families/<family>/ page.
@@ -82,7 +82,7 @@ export default function WordFamilySheets(props: { family?: string; source?: stri
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); ask('one'); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); ask('one'); }}>
         {props.pickFamily && (
           <label class="block mb-5">
             <span class="block text-[15px] font-bold mb-2">Word family</span>
@@ -112,9 +112,9 @@ export default function WordFamilySheets(props: { family?: string; source?: stri
           <span class="block text-[15px] font-bold mb-2">Child's first name <span class="font-normal text-muted">(optional)</span></span>
           <input id="wf-name" type="text" value={name} maxLength={24} autoComplete="off" spellcheck={false} placeholder="Type a name"
             onInput={(e) => setName((e.target as HTMLInputElement).value)}
-            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none" />
+            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink placeholder:text-quiet focus:border-rule focus:outline-none" />
           <span class="block text-[13px] text-muted mt-2">Printed on the Name line. It stays on this device.</span>
-          {nameNote(name) && <span class="block text-[13px] text-[#b4232c] mt-1" role="status">{nameNote(name)}</span>}
+          {nameNote(name) && <span class="block text-[13px] text-alert mt-1" role="status">{nameNote(name)}</span>}
         </label>
 
         <Segmented legend="Paper" name="wf-paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
@@ -127,7 +127,7 @@ export default function WordFamilySheets(props: { family?: string; source?: stri
         <button type="submit" disabled={!ready || busy} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : 'Download this worksheet'}
         </button>
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">{done}</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">{done}</p>}
 
         <div class="mt-5 rounded-lg border border-dashed border-rule/60 bg-white/70 p-4 text-[14px] leading-snug text-muted">
           {member.member ? (

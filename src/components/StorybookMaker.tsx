@@ -139,7 +139,7 @@ export default function StorybookMaker({ books, start }: { books: BookMeta[]; st
     <div class="grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-start">
       <div class="grid gap-5">
         {bought && (
-          <div id="your-book" class="rounded-xl border border-[#9fd3b8] bg-[#eef8f2] p-5" role="status">
+          <div id="your-book" class="rounded-xl border border-leaf-edge bg-leaf-wash p-5" role="status">
             <p class="font-bold text-lg text-ink">Your storybook is ready: {bought.title}</p>
             <p class="mt-1 text-[15px] text-muted leading-relaxed">Print it as many times as you like. We emailed you a link to download it again later.</p>
             <label class="block mt-3">
@@ -149,22 +149,22 @@ export default function StorybookMaker({ books, start }: { books: BookMeta[]; st
             <button type="button" disabled={busy || !ready} onClick={() => download(bought.book)} class="btn-pencil mt-3 w-full px-5 py-3 text-lg disabled:opacity-60">{busy ? 'Making your PDF…' : 'Download the storybook'}</button>
           </div>
         )}
-        {linkErr && <p class="text-[14px] text-[#b4232c]" role="alert">{linkErr}</p>}
+        {linkErr && <p class="text-[14px] text-alert" role="alert">{linkErr}</p>}
 
         <fieldset>
           <legend class="text-[15px] font-bold mb-2">1. Pick a story</legend>
           <div class="flex flex-wrap gap-2 mb-3">
             {groups.map((g) => (
               <button type="button" onClick={() => { setGroup(g); const first = books.find((b) => b.group === g); if (first) setBookId(first.id); }}
-                class={`rounded-full border px-3 py-1.5 text-[14px] font-bold ${g === group ? 'border-rule bg-[#eef4ff] text-ink' : 'border-hairline bg-white text-muted hover:text-ink'}`}>{g}</button>
+                class={`rounded-full border px-3 py-1.5 text-[14px] font-bold ${g === group ? 'border-rule bg-sky text-ink' : 'border-hairline bg-white text-muted hover:text-ink'}`}>{g}</button>
             ))}
           </div>
           <div class="grid gap-2 sm:grid-cols-2">
             {books.filter((b) => b.group === group).map((b) => (
-              <label class={`cursor-pointer rounded-lg border p-2 flex gap-3 items-center ${b.id === bookId ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-[#f6f8fc]' : 'border-hairline bg-white'}`}>
+              <label class={`cursor-pointer rounded-lg border p-2 flex gap-3 items-center ${b.id === bookId ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-mist' : 'border-hairline bg-white'}`}>
                 <input type="radio" name="book" class="sr-only" checked={b.id === bookId} onChange={() => { setBookId(b.id); setPaying(false); track('storybook_pick', { book: b.id }); }} />
                 <img src={b.cover.src.replace('.png', '-thumb.webp')} alt="" width={96} height={72} loading="lazy" class="w-24 rounded border border-hairline bg-white" />
-                <span><span class="block font-bold text-ink leading-snug">{b.title}{b.isNew && <span class="ml-1.5 rounded-full bg-[#e7f6ee] px-1.5 py-0.5 text-[11px] font-bold text-[#1f7a50] align-middle">New</span>}</span><span class="block text-[13px] text-muted">{ages(b)}</span></span>
+                <span><span class="block font-bold text-ink leading-snug">{b.title}{b.isNew && <span class="ml-1.5 rounded-full bg-leaf-wash-4 px-1.5 py-0.5 text-[11px] font-bold text-leaf align-middle">New</span>}</span><span class="block text-[13px] text-muted">{ages(b)}</span></span>
               </label>
             ))}
           </div>
@@ -189,7 +189,7 @@ export default function StorybookMaker({ books, start }: { books: BookMeta[]; st
         <div class="grid gap-3 lg:hidden">{previewBlock}</div>
 
         {access ? (
-          <div class="rounded-xl border border-[#9fd3b8] bg-[#eef8f2] p-5">
+          <div class="rounded-xl border border-leaf-edge bg-leaf-wash p-5">
             <p class="text-[15px] font-bold">3. Download the whole book</p>
             <p class="mt-1 text-[15px] text-muted">{member.member && !member.club && !joined ? 'Every storybook is included with Tracelings at Home.' : 'You are in the Storybook Club, so every storybook is free.'} {book.pages} story pages, a cover with {ready ? bookName(name) : 'their name'} and a "the end" page to draw on.</p>
             {!ready && <p class="mt-2 text-[14px] text-muted">Type your child's name above first.</p>}
@@ -199,14 +199,14 @@ export default function StorybookMaker({ books, start }: { books: BookMeta[]; st
         <div class="rounded-xl border border-hairline bg-white p-5">
           <p class="text-[15px] font-bold">3. Get the whole book</p>
           <div class="mt-3 grid gap-2" role="radiogroup" aria-label="How to buy">
-            <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === 'book' ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-[#f6f8fc]' : 'border-hairline'}`}>
+            <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === 'book' ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-mist' : 'border-hairline'}`}>
               <input type="radio" name="sb-plan" class="sr-only" checked={plan === 'book'} onChange={() => { setPlan('book'); setPaying(false); }} />
               <span class="flex items-baseline justify-between gap-3"><span class="font-bold text-ink">Just this book</span><span class="font-bold text-ink">$5</span></span>
               <span class="block mt-1 text-[14px] text-muted leading-snug">{book.pages} story pages with {ready ? bookName(name) : 'their name'}, a cover and a page to draw on. Printable PDF, yours to keep.</span>
             </label>
-            <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === 'club' ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-[#f6f8fc]' : 'border-hairline'}`}>
+            <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === 'club' ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-mist' : 'border-hairline'}`}>
               <input type="radio" name="sb-plan" class="sr-only" checked={plan === 'club'} onChange={() => { setPlan('club'); setPaying(false); track('storybook_club_pick'); }} />
-              <span class="flex items-baseline justify-between gap-3"><span class="font-bold text-ink">Storybook Club<span class="ml-2 rounded-full bg-[#fff4d6] px-2 py-0.5 text-[12px] font-bold text-[#7a5a00] align-middle">Best value</span></span><span class="font-bold text-ink whitespace-nowrap">$9.99/month</span></span>
+              <span class="flex items-baseline justify-between gap-3"><span class="font-bold text-ink">Storybook Club<span class="ml-2 rounded-full bg-badge px-2 py-0.5 text-[12px] font-bold text-badge-ink align-middle">Best value</span></span><span class="font-bold text-ink whitespace-nowrap">$9.99/month</span></span>
               <span class="block mt-1 text-[14px] text-muted leading-snug">Every storybook free ({books.length} now, all 13 themes), new stories every month, and unlimited printable downloads across the site. Cancel anytime.</span>
             </label>
           </div>
@@ -216,10 +216,10 @@ export default function StorybookMaker({ books, start }: { books: BookMeta[]; st
                 <span class="block text-[14px] mb-1">{plan === 'club' ? 'Your email (you sign in with it)' : 'Your email (for the receipt and a link to download again)'}</span>
                 <input type="email" value={email} onInput={(e) => { setEmail((e.target as HTMLInputElement).value); setEmailErr(false); }} autoComplete="email" placeholder="you@example.com" class="w-full rounded-lg border border-hairline px-4 py-3 text-lg focus:border-rule focus:outline-none" />
               </label>
-              {emailErr && <p class="text-[14px] text-[#b4232c]" role="alert">That email doesn't look quite right.</p>}
+              {emailErr && <p class="text-[14px] text-alert" role="alert">That email doesn't look quite right.</p>}
               {!ready && <p class="text-[14px] text-muted">Type your child's name above first.</p>}
               <button type="button" disabled={!ready} onClick={() => { if (!okEmail) return setEmailErr(true); setPaying(true); track('storybook_pay_open', { book: bookId, plan }); }} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">{plan === 'club' ? 'Join the Storybook Club' : 'Buy the storybook for $5'}</button>
-              <p class="text-[13px] text-muted">Already in the club? <a href="/account/" class="text-[#2f5fc4] underline underline-offset-2">Sign in</a></p>
+              <p class="text-[13px] text-muted">Already in the club? <a href="/account/" class="text-link underline underline-offset-2">Sign in</a></p>
             </div>
           ) : plan === 'club' ? (
             <div class="mt-3">
@@ -241,7 +241,7 @@ export default function StorybookMaker({ books, start }: { books: BookMeta[]; st
           <div class="rounded-xl border border-hairline bg-white p-4">
             <p class="text-[15px] font-bold">Your storybooks on this device</p>
             <ul class="mt-2 grid gap-1">
-              {owned.map((o) => <li><button type="button" class="text-[15px] text-[#2f5fc4] underline underline-offset-2" onClick={() => openOwned(o.t)}>{o.title}</button></li>)}
+              {owned.map((o) => <li><button type="button" class="text-[15px] text-link underline underline-offset-2" onClick={() => openOwned(o.t)}>{o.title}</button></li>)}
             </ul>
           </div>
         )}

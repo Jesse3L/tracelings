@@ -6,7 +6,7 @@ const p = (previews as Record<string, { src: string; width: number; height: numb
 ---
 {p && (
   <figure class="table-band mt-10 max-w-[380px] rounded-3xl p-6 sm:p-8">
-    <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" class="block w-full h-auto -rotate-2 rounded-sm border border-[#e3dccd] bg-white shadow-[0_22px_40px_-24px_rgba(60,45,20,.5)]" />
+    <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" class="block w-full h-auto -rotate-2 rounded-sm border border-sheet-edge bg-white shadow-sheet" />
     <figcaption class="mt-4 text-[14px] text-muted">{Astro.props.caption ?? 'Example of the free printable worksheet.'}</figcaption>
   </figure>
 )}

@@ -46,10 +46,10 @@ export default function DownloadLimit(props: { source: string; onDone: () => voi
   }
 
   const option = (key: 'pass' | 'club', title: string, price: string, text: string, badge?: string) => (
-    <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === key ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-[#f6f8fc]' : 'border-hairline'}`}>
+    <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === key ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-mist' : 'border-hairline'}`}>
       <input type="radio" name="unlock-plan" class="sr-only" checked={plan === key} onChange={() => { setPlan(key); setPaying(false); track('unlock_pick', { plan: key }); }} />
       <span class="flex items-baseline justify-between gap-3">
-        <span class="font-bold text-ink">{title}{badge && <span class="ml-2 whitespace-nowrap rounded-full bg-[#fff4d6] px-2 py-0.5 text-[12px] font-bold text-[#7a5a00] align-middle">{badge}</span>}</span>
+        <span class="font-bold text-ink">{title}{badge && <span class="ml-2 whitespace-nowrap rounded-full bg-badge px-2 py-0.5 text-[12px] font-bold text-badge-ink align-middle">{badge}</span>}</span>
         <span class="font-bold text-ink whitespace-nowrap">{price}</span>
       </span>
       <span class="block mt-1 text-[14px] text-muted leading-snug">{text}</span>
@@ -72,7 +72,7 @@ export default function DownloadLimit(props: { source: string; onDone: () => voi
             <span class="block text-[14px] mb-1">{plan === 'club' ? 'Your email (you sign in with it)' : 'Your email (for the receipt and a link for your other devices)'}</span>
             <input type="email" value={email} onInput={(e) => { setEmail((e.target as HTMLInputElement).value); setEmailErr(false); }} autoComplete="email" placeholder="you@example.com" class="w-full rounded-lg border border-hairline px-4 py-3 text-lg focus:border-rule focus:outline-none" />
           </label>
-          {emailErr && <p class="text-[14px] text-[#b4232c]" role="alert">That email doesn't look quite right.</p>}
+          {emailErr && <p class="text-[14px] text-alert" role="alert">That email doesn't look quite right.</p>}
           <button type="button" onClick={() => { if (!okEmail(email)) return setEmailErr(true); setPaying(true); track('unlock_pay_open', { plan }); }} class="btn-pencil w-full px-5 py-3.5 text-lg">
             {plan === 'club' ? 'Join the Storybook Club' : 'Unlock 30 days for $4.99'}
           </button>
@@ -90,7 +90,7 @@ export default function DownloadLimit(props: { source: string; onDone: () => voi
             onToken={buyPass} onFallback={() => { setPaying(false); setErr('The card form could not load. Please try again in a minute, or email hello@tracelings.com.'); }} onClose={() => setPaying(false)} />
         </div>
       )}
-      {err && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">{err}</p>}
+      {err && <p class="mt-3 text-[14px] text-alert" role="alert">{err}</p>}
       <p class="mt-4 text-[13px] text-muted">Already a member? <a href="/account/" class="underline underline-offset-2">Sign in</a></p>
       <button type="button" onClick={props.onClose} class="mt-2 text-[14px] text-muted underline underline-offset-2">Maybe tomorrow</button>
     </div>

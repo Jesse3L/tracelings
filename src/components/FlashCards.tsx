@@ -53,7 +53,7 @@ export default function FlashCards(props: { words: string[]; slug: string; label
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={requestDownload}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={requestDownload}>
         <Segmented
           legend="Cards"
           name="fc-which"
@@ -69,13 +69,13 @@ export default function FlashCards(props: { words: string[]; slug: string; label
         )}
         <Segmented legend="Paper" name="fc-paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
 
-        {!list.length && <p class="mb-3 text-[14px] text-[#b4232c]" role="alert">Choose at least one word to make cards.</p>}
+        {!list.length && <p class="mb-3 text-[14px] text-alert" role="alert">Choose at least one word to make cards.</p>}
         <button type="submit" disabled={!ready || busy || !list.length} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : `Download ${list.length} flash card${list.length === 1 ? '' : 's'}`}
         </button>
         <p class="mt-3 text-[13px] text-muted">{pageCount} page{pageCount === 1 ? '' : 's'}, 8 cards per page. Print on card stock if you have it, then cut on the dashed lines.</p>
-        {done && <p class="mt-3 text-[14px] text-[#1f7a50]" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
-        {error && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">The download didn't work. Refresh the page and try again.</p>}
+        {done && <p class="mt-3 text-[14px] text-leaf" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
+        {error && <p class="mt-3 text-[14px] text-alert" role="alert">The download didn't work. Refresh the page and try again.</p>}
       </form>
 
       <figure>

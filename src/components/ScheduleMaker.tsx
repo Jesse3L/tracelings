@@ -14,7 +14,7 @@ import {
 import { Segmented } from './Tracer';
 import EmailGate from './EmailGate';
 
-const link = 'text-[#2f5fc4] underline underline-offset-2';
+const link = 'text-link underline underline-offset-2';
 const small = 'rounded-md border border-hairline bg-white px-2 py-1 text-[14px] leading-none text-ink disabled:opacity-40';
 
 /**
@@ -119,7 +119,7 @@ export default function ScheduleMaker(props: { source?: string; preset?: string;
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6 min-w-0" onSubmit={(e) => { e.preventDefault(); ask('one'); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6 min-w-0" onSubmit={(e) => { e.preventDefault(); ask('one'); }}>
         <fieldset class="mb-5">
           <legend class="text-[15px] font-bold mb-2">Page</legend>
           <div class="grid gap-2">
@@ -157,7 +157,7 @@ export default function ScheduleMaker(props: { source?: string; preset?: string;
               <span class="block text-[15px] font-bold mb-2">Reward <span class="font-normal text-muted">(optional)</span></span>
               <input type="text" value={reward} maxLength={40} autoComplete="off" placeholder="Like: a trip to the park"
                 onInput={(e) => setReward((e.target as HTMLInputElement).value)}
-                class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-lg text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none" />
+                class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-lg text-ink placeholder:text-quiet focus:border-rule focus:outline-none" />
               <span class="block text-[13px] text-muted mt-2">Printed on the line under "When my chart is full, I get". Leave it blank to write it in by hand.</span>
             </label>
           </div>
@@ -181,7 +181,7 @@ export default function ScheduleMaker(props: { source?: string; preset?: string;
                     class="col-start-2 min-w-0 w-full rounded-md border border-hairline px-2 py-1.5 text-[15px] text-ink focus:border-rule focus:outline-none" />
                   <input type="text" value={s.time} maxLength={8} aria-label={`Step ${i + 1} time (optional)`} placeholder="time (optional)" autoComplete="off"
                     onInput={(e) => edit(i, { time: (e.target as HTMLInputElement).value })}
-                    class="col-start-2 row-start-2 w-32 max-w-full rounded-md border border-hairline px-2 py-1 text-[14px] text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none" />
+                    class="col-start-2 row-start-2 w-32 max-w-full rounded-md border border-hairline px-2 py-1 text-[14px] text-ink placeholder:text-quiet focus:border-rule focus:outline-none" />
                   <div class="col-start-3 row-start-1 row-span-2 flex gap-1 self-center">
                     <button type="button" class={small} disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Move step ${i + 1} up`}>↑</button>
                     <button type="button" class={small} disabled={i === steps.length - 1} onClick={() => move(i, 1)} aria-label={`Move step ${i + 1} down`}>↓</button>
@@ -208,7 +208,7 @@ export default function ScheduleMaker(props: { source?: string; preset?: string;
             <div class="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
               {SUBJECTS.map((s) => (
                 <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-white px-3 py-2 text-[15px] text-ink">
-                  <input type="checkbox" checked={subjects.includes(s.id)} onChange={() => toggleSubject(s.id)} class="h-4 w-4 accent-[#2f5fc4]" />
+                  <input type="checkbox" checked={subjects.includes(s.id)} onChange={() => toggleSubject(s.id)} class="h-4 w-4 accent-link" />
                   <img src={scheduleIconUrl(s.icon)} alt="" width={24} height={24} class="h-6 w-6" />
                   {s.label}
                 </label>
@@ -221,7 +221,7 @@ export default function ScheduleMaker(props: { source?: string; preset?: string;
           <span class="block text-[15px] font-bold mb-2">Child's first name <span class="font-normal text-muted">(optional)</span></span>
           <input id="sch-name" type="text" value={name} maxLength={24} autoComplete="off" spellcheck={false} placeholder="Type a name"
             onInput={(e) => setName((e.target as HTMLInputElement).value)}
-            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none" />
+            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink placeholder:text-quiet focus:border-rule focus:outline-none" />
           <span class="block text-[13px] text-muted mt-2">Printed in the title, like "Maya's {routineWord}". It stays on this device.</span>
         </label>
 
@@ -230,7 +230,7 @@ export default function ScheduleMaker(props: { source?: string; preset?: string;
         <button type="submit" disabled={!ready || busy} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : 'Download this page'}
         </button>
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">{done}</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">{done}</p>}
 
         <div class="mt-5 rounded-lg border border-dashed border-rule/60 bg-white/70 p-4 text-[14px] leading-snug text-muted">
           {member.member ? (

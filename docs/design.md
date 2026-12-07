@@ -1,5 +1,7 @@
 # Tracelings design (refresh v2, Dec 2026)
 
+Tokens, components and the never-do list are in the root [`DESIGN.md`](../DESIGN.md). This file keeps the direction, compositions and signature moments.
+
 The earlier blue-grey, card-row version is kept in `docs/refresh/design-before.md` (it lived only in `global.css`).
 
 ## Visual idea
@@ -12,7 +14,7 @@ The earlier blue-grey, card-row version is kept in `docs/refresh/design-before.m
 
 ## Color
 - `paper` #fbf8f2 (warm page background), `table` #f1e8d8 (the table band behind sheets), white sheets.
-- Ink #1e2a44, muted #5c667a, rule blue #5b86d9, midline red #e46a72, pencil yellow #f2c14e, leaf green #1f7a50 for "free".
+- Ink #1e2a44, muted #556074 (darkened from #5c667a for 4.5:1 on the table band), rule blue #5b86d9, midline red #e46a72, pencil yellow #f2c14e, leaf green #1f7a50 for "free".
 
 ## Layout tokens
 - Container 72rem, gutters 1rem / 1.5rem.

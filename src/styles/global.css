@@ -1,3 +1,15 @@
+/* Hallmark · refresh of an existing site (not a Hallmark build) · idea: real sheets on the kitchen table · genre playful · theme: kitchen table paper (by request, approved by Jesse Dec 6) · hero: split, name box left, live name sheet on the table band right · docs/design.md · DESIGN.md holds the tokens */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, the home page keeps the existing tool list order because every link is an SEO asset */
+/* Hallmark · waive 65 · warm paper and a table band, but Andika sans display and a pencil-yellow accent · the page is the kitchen table the printed sheets lie on */
+/* Hallmark · waive 77 · the privacy note on home is one line about names staying on the device · parents read it once beside the free printable worksheets and it needs no picture */
+/* Hallmark · waive 78 · section heads 30 to 35px under a 44px hero · the tool list is scanned by parents, the hero name box is the page's object */
+/* Hallmark · waive 59 · 55px gap between the seasonal row and tool list · both are lists of printable sheets read as one shelf */
+/* Hallmark · waive 44c · hero visual is the live name sheet on the table band · the free name tracing sheet sits beside the name box so the typed name shows on the sheet */
+/* Hallmark · waive 81 · span.ruled is the H1 set on handwriting lines · the ruled gradient is the tracing paper behind the worksheets headline, not an empty picture */
+/* Hallmark · dismissed 58 · the long screens are FAQ and guide text that rank in search; SEO copy is locked in a refresh */
+/* Hallmark · waive 39b · tool inputs and the pencil button stand 56 to 58px · a big name box and print button for parents typing a child name on a phone */
+/* Hallmark · waive 49b · wrapping links sit inside guide and FAQ paragraphs · inline links in parent guide text wrap with the words around them, like any printed worksheets guide */
+/* Hallmark · waive 79 · name tracing hero is short at 1440 · the free tool panel starts right under it and is the page */
 @import "tailwindcss";
 @import "@fontsource/andika/latin-400.css";
 @import "@fontsource/andika/latin-700.css";
@@ -8,15 +20,79 @@
   --color-table: #f1e8d8;
   --color-leaf: #1f7a50;
   --color-ink: #1e2a44;
-  --color-muted: #5c667a;
+  --color-muted: #556074;
   --color-rule: #5b86d9;
   --color-mid: #e46a72;
   --color-pencil: #f2c14e;
   --color-pencil-dark: #d9a52f;
   --color-hairline: #dce3ee;
+  --color-link: #2f5fc4;
+  --color-alert: #b4232c;
+  --color-wash: #eef2f8;
+  --color-quiet: #6b7488;
+  --color-leaf-wash: #eef8f2;
+  --color-sky: #eef4ff;
+  --color-badge: #fff4d6;
+  --color-mist: #f6f8fc;
+  --color-leaf-edge: #9fd3b8;
+  --color-badge-ink: #7a5a00;
+  --color-mist-2: #f6f8fb;
+  --color-body-ink: #2c3954;
+  --color-pencil-wash: #fff8e6;
+  --color-alert-wash: #fff4f4;
+  --color-alert-wash-2: #fdeeee;
+  --color-table-hover: #fffaf0;
+  --color-sheet-line: #eef1f6;
+  --color-leaf-wash-2: #eaf6ef;
+  --color-mist-edge: #e6ecf7;
+  --color-sheet-edge: #e3dccd;
+  --color-pencil-edge: #e0b44c;
+  --color-footer-ink: #d7deea;
+  --color-alert-ink: #9c2a2a;
+  --color-paid-wash: #fff8e3;
+  --color-table-light-2: #fdf7ec;
+  --color-pencil-wash-2: #fdf6e3;
+  --color-mist-3: #fafbfd;
+  --color-pencil-soft: #f2d78a;
+  --color-alert-edge: #f0b8b8;
+  --color-leaf-wash-3: #eaf7f0;
+  --color-mist-edge-2: #e9eef6;
+  --color-leaf-wash-4: #e7f6ee;
+  --color-alert-edge-2: #e7c3c3;
+  --color-sky-2: #e4ecf9;
+  --color-hairline-2: #d5dbe6;
+  --color-footer-dim: #c9d2e3;
+  --color-quiet-2: #8a93a6;
+  --color-badge-ink-2: #8a5a00;
+  --color-badge-ink-3: #7a5a12;
+  --color-paid-ink: #6b4e00;
+  --color-leaf-bright: #2f9e6b;
+  --color-ink-2: #26355a;
+  --color-leaf-dark: #1f6e4a;
+  --color-sheet: #fffefb;
+  --color-sheet-shadow: #ece5d6;
+  --color-frame-shadow: #e6ebf3;
+  --color-table-light: #f7f0e3;
+  --color-table-dark: #ebdfca;
+  --color-free-wash: #f3fbf6;
+  --color-free-edge: #9fd1b5;
+  --color-paid-edge: #e7c66a;
+  --color-field-edge: #7f889b;
+  --color-mask: #0b0d12;
+  --color-shade-warm: rgb(60 45 20);
+  --color-shade-ink: rgb(30 42 68);
+  --shadow-lift: 0 20px 50px -20px color-mix(in srgb, var(--color-shade-ink) 55%, transparent);
+  --shadow-sheet: 0 22px 40px -24px color-mix(in srgb, var(--color-shade-warm) 50%, transparent);
+  --shadow-thumb: 0 10px 20px -14px color-mix(in srgb, var(--color-shade-warm) 50%, transparent);
+  --shadow-thumb-sm: 0 8px 16px -12px color-mix(in srgb, var(--color-shade-warm) 50%, transparent);
+  --shadow-frame: 0 10px 30px -18px color-mix(in srgb, var(--color-shade-ink) 35%, transparent);
+  --shadow-frame-deep: 0 10px 30px -18px color-mix(in srgb, var(--color-shade-ink) 45%, transparent);
+  --shadow-field: inset 0 1px 2px color-mix(in srgb, var(--color-shade-ink) 6%, transparent);
 }
 
 html { background: var(--color-paper); color: var(--color-ink); }
+html { overflow-x: clip; }
+body { overflow-x: clip; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* The signature: headlines sit on handwriting paper lines. */
@@ -50,29 +126,29 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--color-rule); outline-offset: 2px; }
 
 .prose-tl h2 { font-size: 1.6rem; font-weight: 700; margin: 2.6rem 0 0.8rem; line-height: 1.2; }
-.prose-tl p, .prose-tl li { font-size: 1.075rem; line-height: 1.7; color: #2c3954; }
+.prose-tl p, .prose-tl li { font-size: 1.075rem; line-height: 1.7; color: var(--color-body-ink); }
 .prose-tl p { margin: 0 0 1rem; }
 .prose-tl ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1rem; }
 .prose-tl ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1rem; }
 .prose-tl li { margin-bottom: 0.45rem; }
 .prose-tl strong { color: var(--color-ink); }
-.prose-tl a { color: #2f5fc4; text-decoration: underline; text-underline-offset: 3px; }
+.prose-tl a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
 
-.sheet-frame { background: #fff; border: 1px solid var(--color-hairline); border-radius: 6px; box-shadow: 0 1px 0 #e6ebf3, 0 10px 30px -18px rgba(30, 42, 68, .35); }
+.sheet-frame { background: var(--color-sheet); border: 1px solid var(--color-hairline); border-radius: 6px; box-shadow: 0 1px 0 var(--color-frame-shadow), 0 10px 30px -18px color-mix(in srgb, var(--color-shade-ink) 35%, transparent); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 @layer components {
 /* Header */
 .nav-link { display: inline-flex; align-items: center; padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--color-muted); font-weight: 700; }
-.nav-link:hover, .nav-link[aria-expanded="true"] { color: var(--color-ink); background: #eef2f8; }
+.nav-link:hover, .nav-link[aria-expanded="true"] { color: var(--color-ink); background: var(--color-wash); }
 .nav-link.is-on { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-rule); border-radius: 8px 8px 2px 2px; }
 [aria-expanded="true"] > .dd-caret { transform: rotate(180deg); }
-.dd-panel { position: absolute; left: -0.5rem; top: calc(100% + 0.5rem); padding: 0.5rem; background: #fff; border: 1px solid var(--color-hairline); border-radius: 14px; box-shadow: 0 18px 40px -20px rgba(30, 42, 68, .45); }
+.dd-panel { position: absolute; left: -0.5rem; top: calc(100% + 0.5rem); padding: 0.5rem; background: var(--color-sheet); border: 1px solid var(--color-hairline); border-radius: 14px; box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--color-shade-ink) 45%, transparent); }
 .dd-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
 .dd-item { display: block; padding: 0.6rem 0.75rem; border-radius: 10px; }
-.dd-item:hover, .dd-item:focus-visible { background: #eef2f8; }
-.dd-item[aria-current="page"] { background: #eef4ff; }
+.dd-item:hover, .dd-item:focus-visible { background: var(--color-wash); }
+.dd-item[aria-current="page"] { background: var(--color-sky); }
 
 }
 
@@ -87,10 +163,10 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* ---- Refresh v2: real sheets on the kitchen table (docs/design.md) ---- */
 .tab-label { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 8px 8px 2px 2px;
-  background: #fff; border: 1px solid var(--color-hairline); border-bottom-width: 0; font-size: 13px; font-weight: 700; color: var(--color-ink); }
+  background: var(--color-sheet); border: 1px solid var(--color-hairline); border-bottom-width: 0; font-size: 13px; font-weight: 700; color: var(--color-ink); }
 .tab-label.is-free { color: var(--color-leaf); }
 .table-band { background:
-  radial-gradient(120% 80% at 70% 30%, #f7f0e3 0%, var(--color-table) 60%, #ebdfca 100%); }
+  radial-gradient(120% 80% at 70% 30%, var(--color-table-light) 0%, var(--color-table) 60%, var(--color-table-dark) 100%); }
 .header-rule { height: 9px; background:
   linear-gradient(var(--color-rule), var(--color-rule)) 0 0 / 100% 1.5px no-repeat,
   repeating-linear-gradient(90deg, var(--color-mid) 0 7px, transparent 7px 12px) 0 4px / 100% 1px no-repeat,
@@ -98,24 +174,32 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 /* Hero fan of sheets */
 .fan { position: relative; aspect-ratio: 1 / .92; }
-.fan-sheet { position: absolute; background: #fff; border: 1px solid #e3dccd; border-radius: 4px;
-  box-shadow: 0 1px 0 #ece5d6, 0 22px 40px -24px rgba(60, 45, 20, .45);
+.fan-sheet { position: absolute; background: var(--color-sheet); border: 1px solid var(--color-sheet-edge); border-radius: 4px;
+  box-shadow: 0 1px 0 var(--color-sheet-shadow), 0 22px 40px -24px color-mix(in srgb, var(--color-shade-warm) 45%, transparent);
   transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
 .fan-sheet > img, .fan-sheet > div, .fan-sheet > svg { border-radius: 3px; overflow: hidden; }
-.fan-sheet .fan-tab { position: absolute; top: -.8rem; right: .8rem; white-space: nowrap; box-shadow: 0 4px 8px -6px rgba(60,45,20,.4); z-index: 2; border-radius: 3px; padding: .15rem .55rem;
-  font-size: 12px; font-weight: 700; background: #f3fbf6; color: var(--color-leaf); border: 1px dashed #9fd1b5; transform: rotate(2deg); }
-.fan-sheet .fan-tab.is-paid { background: #fff8e3; color: #6b4e00; border-color: #e7c66a; }
+.fan-sheet .fan-tab { position: absolute; top: -.8rem; right: .8rem; white-space: nowrap; box-shadow: 0 4px 8px -6px color-mix(in srgb, var(--color-shade-warm) 40%, transparent); z-index: 2; border-radius: 3px; padding: .15rem .55rem;
+  font-size: 12px; font-weight: 700; background: var(--color-free-wash); color: var(--color-leaf); border: 1px dashed var(--color-free-edge); transform: rotate(2deg); }
+.fan-sheet .fan-tab.is-paid { background: var(--color-paid-wash); color: var(--color-paid-ink); border-color: var(--color-paid-edge); }
 .fan:not(.is-open) .fan-sheet { transform: none !important; }
 @media (hover: hover) and (pointer: fine) {
-  .fan.is-open .fan-sheet:hover { box-shadow: 0 1px 0 #ece5d6, 0 30px 50px -24px rgba(60, 45, 20, .55); }
+  .fan.is-open .fan-sheet:hover { box-shadow: 0 1px 0 var(--color-sheet-shadow), 0 30px 50px -24px color-mix(in srgb, var(--color-shade-warm) 55%, transparent); }
 }
 
 /* Week 1 shelf: native horizontal scroll with snap */
 .shelf { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 260px); gap: 1.25rem; overflow-x: auto;
   scroll-snap-type: x mandatory; padding: .5rem 4rem 1.5rem 1rem;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); scroll-padding-inline: 1rem; overscroll-behavior-x: contain; }
+  -webkit-mask-image: linear-gradient(90deg, var(--color-mask) calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, var(--color-mask) calc(100% - 72px), transparent); scroll-padding-inline: 1rem; overscroll-behavior-x: contain; }
 .shelf > * { scroll-snap-align: start; }
 .shelf:focus-visible { outline-offset: -3px; }
-.shelf-page { background: #fff; border: 1px solid #e3dccd; border-radius: 4px; box-shadow: 0 18px 34px -24px rgba(60, 45, 20, .5); }
+.shelf-page { background: var(--color-sheet); border: 1px solid var(--color-sheet-edge); border-radius: 4px; box-shadow: 0 18px 34px -24px color-mix(in srgb, var(--color-shade-warm) 50%, transparent); }
 h1, h2 { text-wrap: balance; }
 a, button, summary, label { touch-action: manipulation; }
+input::placeholder, textarea::placeholder { color: var(--color-quiet); opacity: 1; }
+/* Field edges need 3:1 against the page; hairline stays for cards. Focus utilities still win on specificity. */
+@layer utilities { :is(input, select, textarea).border-hairline { border-color: var(--color-field-edge); } }
+button:disabled, input:disabled, select:disabled, textarea:disabled, [aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+/* Option cards that hide their radio still show keyboard focus. */
+label:has(> input:focus-visible), label:has(input.sr-only:focus-visible) { outline: 3px solid var(--color-rule); outline-offset: 2px; }
+.btn-pencil { white-space: nowrap; }
+@media (max-width: 380px) { .btn-pencil { font-size: 15px; padding-inline: 1rem; } }

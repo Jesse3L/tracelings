@@ -43,7 +43,7 @@ const schema = [
       </figure>
       <div class="lg:sticky lg:top-6">
         <h1 class="text-[1.9rem] sm:text-[2.3rem] font-bold leading-tight text-balance">{p.title}</h1>
-        <p class="mt-4 text-[1.075rem] leading-relaxed text-[#2c3954]">{p.description}</p>
+        <p class="mt-4 text-[1.075rem] leading-relaxed text-body-ink">{p.description}</p>
         <div class="mt-6"><ColoringDownload client:load src={p.src} slug={p.slug} title={p.title} /></div>
         <div class="mt-4"><ColorOnScreen client:visible src={p.view} slug={p.slug} title={p.title} /></div>
         <p class="mt-4 text-[14px] text-muted">Free for personal and classroom use.</p>
@@ -76,8 +76,8 @@ const schema = [
         ))}
       </ul>
       <p class="mt-6 text-muted max-w-[68ch]">
-        Want a page with your child's name on it? Try the <a href="/name-coloring-pages/" class="text-[#2f5fc4] underline underline-offset-4">name coloring page maker</a>.
-        {other && other.slug !== c.slug && <> Or browse our <a href={`/coloring-pages/${other.slug}/`} class="text-[#2f5fc4] underline underline-offset-4">{other.title}</a>.</>}
+        Want a page with your child's name on it? Try the <a href="/name-coloring-pages/" class="text-link underline underline-offset-4">name coloring page maker</a>.
+        {other && other.slug !== c.slug && <> Or browse our <a href={`/coloring-pages/${other.slug}/`} class="text-link underline underline-offset-4">{other.title}</a>.</>}
       </p>
     </section>
   </div>

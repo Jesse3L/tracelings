@@ -147,13 +147,13 @@ const schema = [
       <h2 id="more-h" class="text-[1.6rem] font-bold">More word family worksheets</h2>
       <ul class="mt-4 flex flex-wrap gap-2">
         {FAMILY_INFO.map((x) => (
-          <li><a href={`/word-families/${x.slug}/`} aria-current={x.slug === slug ? 'page' : undefined} class={`block rounded-lg border px-3 py-2 text-[16px] font-bold ${x.slug === slug ? 'border-rule bg-[#eef4ff] text-ink' : 'border-hairline bg-white text-[#2f5fc4] hover:border-rule'}`}>-{x.slug}</a></li>
+          <li><a href={`/word-families/${x.slug}/`} aria-current={x.slug === slug ? 'page' : undefined} class={`block rounded-lg border px-3 py-2 text-[16px] font-bold ${x.slug === slug ? 'border-rule bg-sky text-ink' : 'border-hairline bg-white text-link hover:border-rule'}`}>-{x.slug}</a></li>
         ))}
       </ul>
       <p class="mt-5 flex justify-between gap-4 text-[16px]">
-        <a class="text-[#2f5fc4] underline underline-offset-4" href={`/word-families/${prev.slug}/`}>{nb(`-${prev.slug}`)} word family</a>
-        <a class="text-[#2f5fc4] underline underline-offset-4" href="/word-families/">All word families</a>
-        <a class="text-[#2f5fc4] underline underline-offset-4" href={`/word-families/${next.slug}/`}>{nb(`-${next.slug}`)} word family</a>
+        <a class="text-link underline underline-offset-4" href={`/word-families/${prev.slug}/`}>{nb(`-${prev.slug}`)} word family</a>
+        <a class="text-link underline underline-offset-4" href="/word-families/">All word families</a>
+        <a class="text-link underline underline-offset-4" href={`/word-families/${next.slug}/`}>{nb(`-${next.slug}`)} word family</a>
       </p>
     </section>
   </div>

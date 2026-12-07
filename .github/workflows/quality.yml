@@ -1,0 +1,53 @@
+# Lighthouse and axe on the pages that earn, against a Vercel preview.
+# Vercel preview protection is on for this project, so the scan cannot reach previews automatically.
+# Run it by hand from the Actions tab with a preview URL that has a protection bypass token, or with the production URL.
+name: Quality
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Site to scan, without a trailing slash (a preview URL or https://tracelings.com)"
+        required: true
+        default: "https://tracelings.com"
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            ${{ inputs.base_url }}/
+            ${{ inputs.base_url }}/program/
+            ${{ inputs.base_url }}/membership/
+            ${{ inputs.base_url }}/name-tracing/
+            ${{ inputs.base_url }}/letter-tracing/
+          runs: 3
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+  axe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright @axe-core/playwright && npx playwright install --with-deps chromium
+      - name: axe at 390 and 1440
+        env:
+          BASE: ${{ inputs.base_url }}
+        run: |
+          cat > axe.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import { AxeBuilder } from '@axe-core/playwright';
+          const pages = ['/', '/program/', '/membership/', '/name-tracing/', '/letter-tracing/'];
+          const b = await chromium.launch(); let bad = 0;
+          for (const p of pages) for (const w of [390, 1440]) {
+            const ctx = await b.newContext({ viewport: { width: w, height: 900 } }); const page = await ctx.newPage();
+            await page.goto(process.env.BASE + p, { waitUntil: 'networkidle' });
+            const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+            const v = r.violations.filter((x) => ['serious', 'critical'].includes(x.impact));
+            for (const x of v) console.log(`${p} @${w}: ${x.id} (${x.impact}) x${x.nodes.length}`);
+            bad += v.length; await ctx.close();
+          }
+          await b.close(); if (bad) { console.log(`${bad} serious or critical violations`); process.exit(1); } else console.log('axe: 0 serious or critical');
+          JS
+          node axe.mjs

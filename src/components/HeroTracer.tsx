@@ -28,7 +28,7 @@ export default function HeroTracer({ href = '/name-tracing/', children }: { href
   }
 
   return (
-    <div class="grid gap-10 lg:gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center">
       <div>
         {children}
         <form onSubmit={go} class="mt-7 max-w-xl">
@@ -43,7 +43,7 @@ export default function HeroTracer({ href = '/name-tracing/', children }: { href
               spellcheck={false}
               placeholder="Type a name"
               onInput={(e) => { trackOnce('hero_typed', 'hero_typed'); setName((e.target as HTMLInputElement).value); }}
-              class="min-w-0 flex-1 rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink shadow-[inset_0_1px_2px_rgba(30,42,68,.06)] focus:border-rule focus:outline-none"
+              class="min-w-0 flex-1 rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink shadow-field focus:border-rule focus:outline-none"
             />
             <button type="submit" class="btn-pencil px-6 py-3 text-lg">Make a name tracing sheet</button>
           </div>
@@ -60,7 +60,7 @@ export default function HeroTracer({ href = '/name-tracing/', children }: { href
           <div class="fan-sheet" style={{ top: '16%', left: '0', width: '58%', transform: 'rotate(-6deg) translate(-2%, 0)' }}>
             <span class="fan-tab">Free</span>
             <svg viewBox="0 0 400 300" class="block w-full h-auto" role="presentation">
-              <text x="200" y="44" text-anchor="middle" font-size="18" font-weight="700" fill="#5c667a" font-family="Andika, sans-serif">Color your name</text>
+              <text x="200" y="44" text-anchor="middle" font-size="18" font-weight="700" fill="#556074" font-family="Andika, sans-serif">Color your name</text>
               <text x="200" y="185" text-anchor="middle" font-size={colorSize} font-weight="700" font-family="Andika, sans-serif" fill="#fff" stroke="#1e2a44" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">{shown}</text>
               <path d="M60 240l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z M330 230l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="none" stroke="#1e2a44" stroke-width="2" stroke-linejoin="round" />
             </svg>

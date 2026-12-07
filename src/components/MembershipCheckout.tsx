@@ -20,7 +20,7 @@ export default function MembershipCheckout() {
 
   if (member.loaded && member.member) {
     return (
-      <div class="rounded-xl border border-[#9fd3b8] bg-[#eef8f2] p-6" role="status">
+      <div class="rounded-xl border border-leaf-edge bg-leaf-wash p-6" role="status">
         <p class="font-bold text-lg text-ink">You're a member. Thank you!</p>
         <p class="mt-2 text-muted leading-relaxed">Your kids' plans, this week's pack and the weekly check-in are on your account page.</p>
         <a href="/account/" class="btn-pencil mt-4 inline-block px-5 py-3 text-lg">Go to your program</a>
@@ -88,15 +88,15 @@ export default function MembershipCheckout() {
   return (
     <form id="join" onSubmit={submit} class="rounded-xl border border-hairline bg-white p-6">
       <h2 class="text-xl font-bold">Start the full program</h2>
-      <p class="mt-1 text-[15px] text-muted">Try week 1 free first on the <a href="/program/" class="text-[#2f5fc4] underline underline-offset-2">placement page</a>. No card needed for that.</p>
+      <p class="mt-1 text-[15px] text-muted">Try week 1 free first on the <a href="/program/" class="text-link underline underline-offset-2">placement page</a>. No card needed for that.</p>
       <fieldset class="mt-4">
         <legend class="text-[15px] font-bold mb-2">Choose how to pay</legend>
         <div class="grid gap-2">
           {PLANS.map((p) => (
-            <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === p.v ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-[#f6f8fc]' : 'border-hairline'}`}>
+            <label class={`cursor-pointer rounded-lg border px-4 py-3 ${plan === p.v ? 'border-rule shadow-[inset_0_0_0_1px_var(--color-rule)] bg-mist' : 'border-hairline'}`}>
               <input type="radio" name="plan" class="sr-only" checked={plan === p.v} onChange={() => { setPlan(p.v); trackEvent('checkout_plan_picked', { plan: p.v }); }} />
               <span class="flex items-baseline justify-between gap-3">
-                <span class="font-bold text-ink">{p.label}{p.badge && <span class="ml-2 rounded-full bg-[#fff4d6] px-2 py-0.5 text-[12px] font-bold text-[#7a5a00] align-middle">{p.badge}</span>}</span>
+                <span class="font-bold text-ink">{p.label}{p.badge && <span class="ml-2 rounded-full bg-badge px-2 py-0.5 text-[12px] font-bold text-badge-ink align-middle">{p.badge}</span>}</span>
                 <span class="font-bold text-ink whitespace-nowrap">{p.price}</span>
               </span>
               <span class="block mt-1 text-[14px] text-muted leading-snug">{p.sub}</span>
@@ -111,8 +111,8 @@ export default function MembershipCheckout() {
           class="w-full rounded-lg border border-hairline px-4 py-3 text-lg focus:border-rule focus:outline-none" placeholder="you@example.com" />
         <span class="block text-[13px] text-muted mt-2">You'll use this email to sign in on other devices.</span>
       </label>
-      {state === 'error' && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">That email doesn't look quite right. Mind checking it?</p>}
-      {state === 'down' && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">Checkout didn't open. Please try again in a minute.</p>}
+      {state === 'error' && <p class="mt-3 text-[14px] text-alert" role="alert">That email doesn't look quite right. Mind checking it?</p>}
+      {state === 'down' && <p class="mt-3 text-[14px] text-alert" role="alert">Checkout didn't open. Please try again in a minute.</p>}
       {paying ? (
         <div class="mt-5">
           <SquarePayForm
@@ -133,8 +133,8 @@ export default function MembershipCheckout() {
           {state === 'sending' ? 'Opening secure checkout…' : 'Continue to payment'}
         </button>
       )}
-      <p class="mt-3 text-[13px] text-muted">Your plan renews automatically at the same price until you cancel. Cancel anytime from your account page, and get a full refund within 14 days if it's not for you. See the <a href="/terms/" class="text-[#2f5fc4] underline underline-offset-2">membership terms</a>. Payment is handled by Square; we never see your card number.</p>
-      <p class="mt-2 text-[13px] text-muted">Already a member? <a href="/account/" class="text-[#2f5fc4] underline underline-offset-2">Sign in</a></p>
+      <p class="mt-3 text-[13px] text-muted">Your plan renews automatically at the same price until you cancel. Cancel anytime from your account page, and get a full refund within 14 days if it's not for you. See the <a href="/terms/" class="text-link underline underline-offset-2">membership terms</a>. Payment is handled by Square; we never see your card number.</p>
+      <p class="mt-2 text-[13px] text-muted">Already a member? <a href="/account/" class="text-link underline underline-offset-2">Sign in</a></p>
     </form>
   );
 }

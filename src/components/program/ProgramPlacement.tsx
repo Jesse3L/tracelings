@@ -18,7 +18,7 @@ import { Segmented } from '../Tracer';
 import EmailGate from '../EmailGate';
 import { trackEvent, trackOnce } from '../../lib/track';
 
-const link = 'text-[#2f5fc4] underline underline-offset-2';
+const link = 'text-link underline underline-offset-2';
 const AGES = [3, 4, 5, 6, 7] as const;
 
 /** Parent-friendly skills checklist, grouped. Every skill gets "Not yet", "Learning", "Got it". */
@@ -266,15 +266,15 @@ export default function ProgramPlacement() {
         {STEPS.map((s, i) => (
           <li class="flex items-center gap-1">
             <button type="button" onClick={() => (i <= Math.max(stepIdx, furthest) || (age && (s.id !== 'plan' || interests.length)) ? go(s.id) : undefined)} aria-current={s.id === step ? 'step' : undefined}
-              class={`rounded-full px-3 py-1.5 font-bold ${s.id === step ? 'bg-ink text-white' : i <= Math.max(stepIdx - 1, furthest) ? 'bg-[#e4ecf9] text-ink' : 'bg-white text-muted border border-hairline'}`}>
+              class={`rounded-full px-3 py-1.5 font-bold ${s.id === step ? 'bg-ink text-white' : i <= Math.max(stepIdx - 1, furthest) ? 'bg-sky-2 text-ink' : 'bg-white text-muted border border-hairline'}`}>
               <span class="mr-1 opacity-70">{i + 1}</span>{s.label}
             </button>
           </li>
         ))}
       </ol>
-      {error && <p class="mb-4 rounded-lg bg-[#fdeeee] px-4 py-3 text-[15px] text-[#9c2a2a]" role="alert">{error}</p>}
+      {error && <p class="mb-4 rounded-lg bg-alert-wash-2 px-4 py-3 text-[15px] text-alert-ink" role="alert">{error}</p>}
       {familyFull && (
-        <p class="mb-4 rounded-lg bg-[#fdeeee] px-4 py-3 text-[15px] text-[#9c2a2a]" role="alert">
+        <p class="mb-4 rounded-lg bg-alert-wash-2 px-4 py-3 text-[15px] text-alert-ink" role="alert">
           <strong>Your plan covers up to {maxKids} kids, and your account has {fam!.children.length}.</strong> To add another child, remove one on <a href="/account/" class={link}>your account page</a> first. You can still look through the check here, but nothing is saved.
         </p>
       )}
@@ -287,14 +287,14 @@ export default function ProgramPlacement() {
             <span class="block text-[15px] font-bold mb-2">First name <span class="font-normal text-muted">(optional)</span></span>
             <input id="pc-name" type="text" value={name} maxLength={24} autoComplete="off" spellcheck={false} placeholder="Type a name"
               onInput={(e) => setName((e.target as HTMLInputElement).value)}
-              class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none" />
+              class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-2xl text-ink placeholder:text-quiet focus:border-rule focus:outline-none" />
             <span class="mt-2 block text-[13px] text-muted">It goes on the pages and in the story. It stays on this device and is never sent to us.</span>
           </label>
           <fieldset class="mt-6">
             <legend class="text-[15px] font-bold mb-2">How old is {who}?</legend>
             <div class="grid grid-cols-5 gap-2 max-w-md">
               {AGES.map((a) => (
-                <label class={`cursor-pointer rounded-lg border px-2 py-3 text-center text-lg font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-rule ${age === a ? 'border-rule bg-[#eef2f8] text-ink shadow-[inset_0_0_0_1px_var(--color-rule)]' : 'border-hairline bg-white text-muted hover:text-ink'}`}>
+                <label class={`cursor-pointer rounded-lg border px-2 py-3 text-center text-lg font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-rule ${age === a ? 'border-rule bg-wash text-ink shadow-[inset_0_0_0_1px_var(--color-rule)]' : 'border-hairline bg-white text-muted hover:text-ink'}`}>
                   <input type="radio" name="pc-age" class="sr-only" checked={age === a} onChange={() => setAge(a)} />
                   {a}{a === 7 ? '+' : ''}
                 </label>
@@ -314,10 +314,10 @@ export default function ProgramPlacement() {
             <button type="button" class={link} onClick={() => ask('showme')} disabled={busy}>Print a one-page "show me" check</button>{' '}
             for {who} to try, then tick what they got right.
           </p>
-          {done && step === 'skills' && <p class="mt-2 text-[14px] text-[#1f7a50]" role="status">{done}</p>}
+          {done && step === 'skills' && <p class="mt-2 text-[14px] text-leaf" role="status">{done}</p>}
           {GROUPS.map((g) => (
             <div class="mt-6">
-              <h3 class="text-[13px] font-bold uppercase tracking-wider text-muted">{g.title}</h3>
+              <h3 class="text-[13px] font-bold text-muted">{g.title}</h3>
               <ul class="mt-2 divide-y divide-hairline border-y border-hairline">
                 {g.skills.map((s) => {
                   const cur = skills[s] ?? 'not-yet';
@@ -326,7 +326,7 @@ export default function ProgramPlacement() {
                       <span class="text-[15px] text-ink sm:pr-4">{SKILL_LABELS[s].parent}</span>
                       <span class="grid grid-cols-3 gap-1 shrink-0 sm:w-[300px]" role="radiogroup" aria-label={SKILL_LABELS[s].label}>
                         {STATE_OPTS.map((o) => (
-                          <label class={`cursor-pointer rounded-md border px-2 py-1.5 text-center text-[14px] font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-rule ${cur === o.v ? (o.v === 'got-it' ? 'border-[#2f9e6b] bg-[#eaf7f0] text-[#1f6e4a]' : o.v === 'learning' ? 'border-[#d9a52f] bg-[#fdf6e3] text-[#7a5a12]' : 'border-rule bg-[#eef2f8] text-ink') : 'border-hairline bg-white text-muted hover:text-ink'}`}>
+                          <label class={`cursor-pointer rounded-md border px-2 py-1.5 text-center text-[14px] font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-rule ${cur === o.v ? (o.v === 'got-it' ? 'border-leaf-bright bg-leaf-wash-3 text-leaf-dark' : o.v === 'learning' ? 'border-pencil-dark bg-pencil-wash-2 text-badge-ink-3' : 'border-rule bg-wash text-ink') : 'border-hairline bg-white text-muted hover:text-ink'}`}>
                             <input type="radio" class="sr-only" name={`pc-${s}`} checked={cur === o.v} onChange={() => setSkills((k) => ({ ...k, [s]: o.v }))} />
                             {o.label}
                           </label>
@@ -380,7 +380,7 @@ export default function ProgramPlacement() {
               { v: '10', label: '10' }, { v: '15', label: '15' }, { v: '20', label: '20' }, { v: '30', label: '30' },
             ]} />
             <label class="mb-5 flex items-start gap-3 cursor-pointer rounded-lg border border-hairline bg-white px-3 py-3 text-[15px]">
-              <input id="pc-faith" type="checkbox" class="mt-1 size-4 accent-[#5b86d9]" checked={faith} onChange={(e) => setFaith((e.target as HTMLInputElement).checked)} />
+              <input id="pc-faith" type="checkbox" class="mt-1 size-4 accent-rule" checked={faith} onChange={(e) => setFaith((e.target as HTMLInputElement).checked)} />
               <span><span class="font-bold text-ink">Faith track</span> <span class="text-muted">(optional)</span><span class="block text-[13px] text-muted">Adds a Bible verse each week (Berean Standard Bible) to the plan page, with a verse copywork page.</span></span>
             </label>
           </div>
@@ -391,12 +391,12 @@ export default function ProgramPlacement() {
       {step === 'plan' && plan && profile && week1 && (
         <section aria-labelledby="pc-plan">
           <div class="rounded-xl border border-hairline bg-white p-5 sm:p-7">
-            <p class="text-[13px] font-bold uppercase tracking-wider text-muted">{plan.level === 'pre-k' ? 'Pre-K track' : 'Kindergarten track'}, {plan.weeks.length} weeks</p>
+            <p class="text-[13px] font-bold text-muted">{plan.level === 'pre-k' ? 'Pre-K track' : 'Kindergarten track'}, {plan.weeks.length} weeks</p>
             <h2 id="pc-plan" class="mt-1 text-[1.6rem] sm:text-[1.9rem] font-bold text-ink">{name.trim() ? `${name.trim()}'s plan` : 'Your child\'s plan'} is ready</h2>
             <p class="mt-2 max-w-2xl text-muted leading-relaxed">{planSummary(profile, plan.level, plan.weeks.length, plan.weeks.filter((w) => w.extraReview).length, Who)}</p>
             <div class="mt-4 flex flex-wrap gap-2">
               {profile.interests.map((t) => (
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-[#f6f8fb] py-1 pl-1 pr-3 text-[14px] font-bold text-ink">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-mist-2 py-1 pl-1 pr-3 text-[14px] font-bold text-ink">
                   <img src={coverUrl(t)} alt="" width={28} height={28} class="size-7 rounded-full bg-white" />{THEMES[t].label}
                 </span>
               ))}
@@ -405,15 +405,15 @@ export default function ProgramPlacement() {
           </div>
 
           <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-            <div class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6">
+            <div class="rounded-xl border border-hairline bg-wash p-5 sm:p-6">
               {isMember && familyFull && (
-                <div class="mb-5 rounded-lg border border-[#e7c3c3] bg-[#fdeeee] p-4">
+                <div class="mb-5 rounded-lg border border-alert-edge-2 bg-alert-wash-2 p-4">
                   <p class="font-bold text-ink">Your account already has {maxKids} kids</p>
                   <p class="mt-1 text-[14px] text-muted leading-snug">Your plan covers up to {maxKids}. Remove a child on <a href="/account/" class={link}>your account page</a> to add this one.</p>
                 </div>
               )}
               {isMember && !familyFull && (
-                <div class="mb-5 rounded-lg border border-[#9fd3b8] bg-[#eef8f2] p-4">
+                <div class="mb-5 rounded-lg border border-leaf-edge bg-leaf-wash p-4">
                   <p class="font-bold text-ink">{editing ? 'Save these answers to your account' : 'Add this child to your account'}</p>
                   <p class="mt-1 text-[14px] text-muted leading-snug">{onAccount && !restartNeeded ? `${Who} keeps their place in the plan, and the weeks ahead follow the new answers.` : 'Their weekly packs, stories and check-ins are on your account page.'} Only the profile is saved there, never the name.</p>
                   {confirmRestart && newLevel
@@ -421,7 +421,7 @@ export default function ProgramPlacement() {
                     : <button type="button" onClick={() => finish()} class="btn-pencil mt-3 w-full px-5 py-3 text-[16px]">{editing ? 'Save and go back to my account' : 'Save and go to my account'}</button>}
                 </div>
               )}
-              <p class="text-[13px] font-bold uppercase tracking-wider text-[#1f7a50]">{isMember ? 'Included' : 'Free'}</p>
+              <p class="text-[13px] font-bold text-leaf">{isMember ? 'Included' : 'Free'}</p>
               <h3 class="mt-1 text-xl font-bold text-ink">Week 1: {weekTitle(week1)}</h3>
               <p class="mt-1 text-[15px] text-muted leading-snug">{THEMES[week1.theme].label} week. A plan page for you, then {pages.length - 1 - (withPotty ? 1 : 0)} pages across the week, including {bigBook ? 'a picture book' : 'a little book'} starring {who}.</p>
               <div class="mt-5">
@@ -437,7 +437,7 @@ export default function ProgramPlacement() {
                 {busy ? 'Making your PDF…' : `Download week 1 (${pages.length} pages)`}
               </button>
               {!font && <p class="mt-2 text-[13px] text-muted">Loading the coloring page letters…</p>}
-              {done && <p class="mt-3 text-[14px] text-[#1f7a50]" role="status">{done}</p>}
+              {done && <p class="mt-3 text-[14px] text-leaf" role="status">{done}</p>}
               <p class="mt-3 text-[13px] text-muted">{name.trim() ? `${name.trim()}'s name is` : 'Names are'} added on this device. Nothing about {who} is sent to us.</p>
             </div>
 
@@ -470,16 +470,16 @@ export default function ProgramPlacement() {
               {plan.weeks.map((w) => {
                 const free = w.index === 1 || isMember;
                 return (
-                  <li class={`flex items-start gap-3 rounded-lg border px-3 py-2.5 ${free ? 'border-[#9fd3b8] bg-[#eef8f2]' : 'border-hairline bg-[#fafbfd]'}`}>
+                  <li class={`flex items-start gap-3 rounded-lg border px-3 py-2.5 ${free ? 'border-leaf-edge bg-leaf-wash' : 'border-hairline bg-mist-3'}`}>
                     <img src={coverUrl(w.theme)} alt="" width={36} height={36} loading="lazy" class={`mt-0.5 size-9 shrink-0 ${free ? '' : 'opacity-60'}`} />
                     <span class="min-w-0">
-                      <span class="block text-[12px] font-bold uppercase tracking-wider text-muted">Week {w.index}{w.extraReview ? ', extra review' : ''}</span>
+                      <span class="block text-[12px] font-bold text-muted">Week {w.index}{w.extraReview ? ', extra review' : ''}</span>
                       <span class="block font-bold text-ink leading-tight">{weekTitle(w)}</span>
                       <span class="block text-[13px] text-muted leading-snug">{weekBlurb(w)}</span>
                     </span>
                     {!isMember && (
                       <span class="ml-auto shrink-0 pt-0.5 text-[12px] font-bold" aria-label={free ? 'Free' : 'Locked'}>
-                        {free ? <span class="text-[#1f7a50]">Free</span> : <LockIcon />}
+                        {free ? <span class="text-leaf">Free</span> : <LockIcon />}
                       </span>
                     )}
                   </li>
@@ -515,7 +515,7 @@ function safeReturn(raw: string | null | undefined): string {
 /** Asked before saving answers that move a child to the other track: "This moves Maya to the Kindergarten track and starts the plan over. Continue?" */
 function RestartConfirm({ who, level, onYes, onNo }: { who: string; level: 'pre-k' | 'kindergarten'; onYes: () => void; onNo: () => void }) {
   return (
-    <div class="mt-3 rounded-lg border border-[#e0b44c] bg-[#fff8e6] p-3" role="alert">
+    <div class="mt-3 rounded-lg border border-pencil-edge bg-pencil-wash p-3" role="alert">
       <p class="text-[15px] font-bold text-ink">This moves {who} to the {TRACK[level]} and starts the plan over. Continue?</p>
       <p class="mt-1 text-[13px] text-muted">Check-ins so far stay on the progress report.</p>
       <div class="mt-3 flex flex-wrap gap-2">
@@ -528,7 +528,7 @@ function RestartConfirm({ who, level, onYes, onNo }: { who: string; level: 'pre-
 
 function LockIcon() {
   return (
-    <svg viewBox="0 0 16 16" width="16" height="16" class="text-[#8a93a6]" aria-hidden="true">
+    <svg viewBox="0 0 16 16" width="16" height="16" class="text-quiet-2" aria-hidden="true">
       <rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
       <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5" />
     </svg>

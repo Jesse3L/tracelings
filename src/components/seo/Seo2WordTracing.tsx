@@ -54,7 +54,7 @@ export default function Seo2WordTracing(props: { source?: string; preset?: strin
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); if (empty) return; !member.member && needsEmail() ? setGate(true) : save(); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); if (empty) return; !member.member && needsEmail() ? setGate(true) : save(); }}>
         <label class="block mb-3">
           <span class="block text-[15px] font-bold mb-2">Words or sentences, one per line</span>
           <textarea
@@ -65,10 +65,10 @@ export default function Seo2WordTracing(props: { source?: string; preset?: strin
             spellcheck={false}
             placeholder={'cat\ndog\nI can read.'}
             onInput={(e) => { setText((e.target as HTMLTextAreaElement).value); setDone(false); }}
-            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl leading-snug text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none"
+            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl leading-snug text-ink placeholder:text-quiet focus:border-rule focus:outline-none"
           />
           <span class="block text-[13px] text-muted mt-2">Stays on this device. Up to {MAX_LINES} lines. Capitals stay as you type them.</span>
-          {dropped && <span class="block text-[13px] text-[#b4232c] mt-1">Some characters can’t be traced and were left out. Letters, numbers and . , ? ! ' - work.</span>}
+          {dropped && <span class="block text-[13px] text-alert mt-1">Some characters can’t be traced and were left out. Letters, numbers and . , ? ! ' - work.</span>}
         </label>
         <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Examples">
           {EXAMPLES.map((ex) => (
@@ -86,26 +86,26 @@ export default function Seo2WordTracing(props: { source?: string; preset?: strin
         ]} />
         <div class="mb-5 grid gap-2 text-[15px]">
           <label class="flex items-center gap-3 cursor-pointer">
-            <input id="word-dots" type="checkbox" class="size-4 accent-[#5b86d9]" checked={startDots} onChange={(e) => setStartDots((e.target as HTMLInputElement).checked)} />
+            <input id="word-dots" type="checkbox" class="size-4 accent-rule" checked={startDots} onChange={(e) => setStartDots((e.target as HTMLInputElement).checked)} />
             Green starting dots
           </label>
           <label class="flex items-center gap-3 cursor-pointer">
-            <input id="word-model" type="checkbox" class="size-4 accent-[#5b86d9]" checked={model} onChange={(e) => setModel((e.target as HTMLInputElement).checked)} />
+            <input id="word-model" type="checkbox" class="size-4 accent-rule" checked={model} onChange={(e) => setModel((e.target as HTMLInputElement).checked)} />
             Solid example before short words
           </label>
         </div>
         <Segmented legend="Paper" name="word-paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
-        {empty && <p class="mb-3 text-[14px] text-[#b4232c]" role="alert">Type at least one word to make a sheet.</p>}
+        {empty && <p class="mb-3 text-[14px] text-alert" role="alert">Type at least one word to make a sheet.</p>}
         <button type="submit" disabled={!ready || busy || empty} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : `Download PDF (${pages.length} ${pages.length === 1 ? 'page' : 'pages'})`}
         </button>
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
         <div class="mt-4 rounded-lg border border-dashed border-rule/60 bg-white/70 p-3 text-[14px] leading-snug text-muted">
           {member.member ? (
-            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets. <a href="/class-pack/" class="text-[#2f5fc4] underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-[#2f5fc4] underline underline-offset-2">Your account</a></>
+            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets. <a href="/class-pack/" class="text-link underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-link underline underline-offset-2">Your account</a></>
           ) : (
             <><span class="font-bold text-ink">Members</span> get every printable with no footer line, a page for each of their kids in one PDF, and a weekly plan built for each child.{' '}
-            <a href="/membership/" class="text-[#2f5fc4] underline underline-offset-2">See membership</a></>
+            <a href="/membership/" class="text-link underline underline-offset-2">See membership</a></>
           )}
         </div>
       </form>

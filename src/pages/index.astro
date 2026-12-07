@@ -67,16 +67,15 @@ const schema = [
   </section>
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-16" aria-labelledby="home-h">
-    <div data-cta="home-plans" class="grid gap-8 rounded-[20px] bg-ink p-6 sm:p-10 text-[#d7deea] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center">
+    <div data-cta="home-plans" class="grid gap-8 rounded-[20px] bg-ink p-6 sm:p-10 text-footer-ink lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center">
       <div>
-        <span class="tab-label is-free border-0">Tracelings at Home</span>
-        <h2 id="home-h" class="mt-3 text-[1.9rem] sm:text-[2.2rem] font-bold leading-tight text-white">A homeschool plan for preschool and kindergarten</h2>
+        <h2 id="home-h" class="text-[1.9rem] sm:text-[2.2rem] font-bold leading-tight text-white">A homeschool plan for preschool and kindergarten</h2>
         <p class="mt-3 leading-relaxed">36 weeks of letters, numbers and early reading. Each week prints as one pack with your child's name on it: a plan for you and a short page for every day. Week 1 is free to try.</p>
       </div>
       <div class="grid gap-3 sm:grid-cols-2">
         <a href="/homeschool/preschool/" class="block rounded-xl bg-white/8 p-4 ring-1 ring-white/15 hover:bg-white/12"><span class="block font-bold text-lg text-white">Pre-K at home</span><span class="block text-[15px]">One letter a week, ages 3 to 5</span></a>
         <a href="/homeschool/kindergarten/" class="block rounded-xl bg-white/8 p-4 ring-1 ring-white/15 hover:bg-white/12"><span class="block font-bold text-lg text-white">Kindergarten at home</span><span class="block text-[15px]">Word families and sight words</span></a>
-        <a href="/program/" class="flex items-center gap-3 rounded-xl bg-white p-4 hover:bg-[#fffaf0] sm:col-span-2"><img src="/program/icons/unicorns/unicorn.svg" alt="" width="48" height="48" class="size-12 shrink-0" /><span><span class="block font-bold text-lg text-ink">Personalized for your child</span><span class="block text-muted text-[15px]">Their level and the things they love. Free placement check.</span></span></a>
+        <a href="/program/" class="flex items-center gap-3 rounded-xl bg-white p-4 hover:bg-table-hover sm:col-span-2"><img src="/program/icons/unicorns/unicorn.svg" alt="" width="48" height="48" class="size-12 shrink-0" /><span><span class="block font-bold text-lg text-ink">Personalized for your child</span><span class="block text-muted text-[15px]">Their level and the things they love. Free placement check.</span></span></a>
       </div>
     </div>
   </section>
@@ -88,9 +87,9 @@ const schema = [
       {seasonal.map((t, i) => (
         <li>
           <a href={t.href} class="group flex h-full gap-4 rounded-2xl bg-white p-4 ring-1 ring-hairline hover:ring-rule">
-            <img src={t.img} alt="" width="96" height="96" loading="lazy" class={`size-24 shrink-0 rounded-sm border border-hairline bg-white object-contain shadow-[0_10px_20px_-14px_rgba(60,45,20,.5)] transition-transform group-hover:rotate-0 ${i % 2 ? 'rotate-2' : '-rotate-2'}`} />
+            <img src={t.img} alt="" width="96" height="96" loading="lazy" class={`size-24 shrink-0 rounded-sm border border-hairline bg-white object-contain shadow-thumb transition-transform group-hover:rotate-0 ${i % 2 ? 'rotate-2' : '-rotate-2'}`} />
             <span>
-              <span class="flex flex-wrap items-center gap-2 font-bold text-lg text-ink">{t.name}{t.primary && <span class="rounded bg-[#fff8e3] px-1.5 py-0.5 text-[12px] text-[#6b4e00]">In season</span>}</span>
+              <span class="flex flex-wrap items-center gap-2 font-bold text-lg text-ink">{t.name}{t.primary && <span class="rounded bg-paid-wash px-1.5 py-0.5 text-[12px] text-paid-ink">In season</span>}</span>
               <span class="block mt-1 text-[15px] text-muted leading-relaxed">{t.p}</span>
             </span>
           </a>
@@ -108,7 +107,7 @@ const schema = [
         return (
           <li>
             <a href={t.href} class="group flex items-start gap-4 rounded-xl p-3 -mx-3 hover:bg-white">
-              {src ? <img src={src} alt="" width="64" height="83" loading="lazy" class="h-[83px] w-16 shrink-0 rounded-sm border border-hairline bg-white object-cover object-top shadow-[0_8px_16px_-12px_rgba(60,45,20,.5)]" /> : <span class="h-[83px] w-16 shrink-0" aria-hidden="true"></span>}
+              {src ? <img src={src} alt="" width="64" height="83" loading="lazy" class="h-[83px] w-16 shrink-0 rounded-sm border border-hairline bg-white object-cover object-top shadow-thumb-sm" /> : <span class="h-[83px] w-16 shrink-0" aria-hidden="true"></span>}
               <span>
                 <span class="font-bold text-lg text-ink underline decoration-rule decoration-2 underline-offset-4 group-hover:decoration-mid">{t.name}</span>
                 <span class="mt-1 block text-muted leading-relaxed">{t.p}</span>
@@ -118,7 +117,7 @@ const schema = [
         );
       })}
     </ul>
-    <p class="mt-6 text-muted" data-cta="home-tools-footer">Homeschooling? <a href="/membership/" class="text-[#2f5fc4] underline underline-offset-4">Tracelings at Home, Personalized</a> builds a weekly plan for each child, themed on what they love.</p>
+    <p class="mt-6 text-muted" data-cta="home-tools-footer">Homeschooling? <a href="/membership/" class="text-link underline underline-offset-4">Tracelings at Home, Personalized</a> builds a weekly plan for each child, themed on what they love.</p>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 pt-14">

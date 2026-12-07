@@ -70,7 +70,7 @@ const footerCols = [
 const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="overflow-x-clip">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -103,9 +103,9 @@ const year = new Date().getFullYear();
       gtag('config', 'G-NK4ZVDMCWC', { allow_google_signals: false, allow_ad_personalization_signals: false });
     </script>
   </head>
-  <body class="min-h-screen flex flex-col">
+  <body class="min-h-screen flex flex-col overflow-x-clip">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white px-3 py-2 rounded">Skip to content</a>
-    <header class="site-header sticky top-0 z-40 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header class="site-header sticky top-0 z-40 bg-paper">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-6">
         <a href="/" class="flex items-center gap-2.5 shrink-0 rounded-lg" aria-label={`${SITE.name} home`}>
           <LogoMark size={34} />
@@ -125,7 +125,7 @@ const year = new Date().getFullYear();
                     {m.items.map((i) => (
                       <li>
                         <a href={i.href} class="dd-item" aria-current={isOn(i.href) ? 'page' : undefined}>
-                          <span class="flex items-center gap-2 font-bold text-ink">{i.label}{i.badge && <span class="rounded-full bg-[#fff4d6] px-2 py-0.5 text-[11px] font-bold text-[#7a5a00]">{i.badge}</span>}</span>
+                          <span class="flex items-center gap-2 font-bold text-ink">{i.label}{i.badge && <span class="rounded-full bg-badge px-2 py-0.5 text-[11px] font-bold text-badge-ink">{i.badge}</span>}</span>
                           <span class="block text-[13px] text-muted">{i.sub}</span>
                         </a>
                       </li>
@@ -142,7 +142,7 @@ const year = new Date().getFullYear();
         <div class="ml-auto flex items-center gap-2">
           <a href="/account/" class="hidden sm:inline-flex nav-link">Sign in</a>
           <a href="/program/" class="btn-pencil hidden sm:inline-flex px-4 py-2 text-[15px]">Try a free week</a>
-          <button type="button" class="lg:hidden inline-flex items-center justify-center size-11 rounded-lg text-ink hover:bg-[#eef2f8]" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <button type="button" class="lg:hidden inline-flex items-center justify-center size-11 rounded-lg text-ink hover:bg-wash" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
             <span class="sr-only">Menu</span>
             <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" class="menu-open"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" class="menu-close hidden"><path d="M5 5l12 12M17 5 5 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -155,16 +155,16 @@ const year = new Date().getFullYear();
         <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 grid gap-5 sm:grid-cols-2">
           {menus.map((m) => (
             <div>
-              <p class="text-[12px] font-bold uppercase tracking-wider text-muted mb-1">{m.label}</p>
+              <p class="text-[12px] font-bold text-muted mb-1">{m.label}</p>
               <ul>
                 {m.items.map((i) => (
-                  <li><a href={i.href} class="flex items-center gap-2 py-2.5 text-[16px] text-ink border-b border-hairline/70" aria-current={isOn(i.href) ? 'page' : undefined}>{i.label}{i.badge && <span class="rounded-full bg-[#fff4d6] px-2 py-0.5 text-[11px] font-bold text-[#7a5a00]">{i.badge}</span>}</a></li>
+                  <li><a href={i.href} class="flex items-center gap-2 py-2.5 text-[16px] text-ink border-b border-hairline/70" aria-current={isOn(i.href) ? 'page' : undefined}>{i.label}{i.badge && <span class="rounded-full bg-badge px-2 py-0.5 text-[11px] font-bold text-badge-ink">{i.badge}</span>}</a></li>
                 ))}
               </ul>
             </div>
           ))}
           <div class="sm:col-span-2 grid grid-cols-2 gap-2 pt-1">
-            <a href="/homeschool/" class="col-span-2 rounded-lg border border-rule bg-[#eef4ff] px-4 py-3 text-center font-bold text-ink">Homeschool: Pre-K and K plans</a>
+            <a href="/homeschool/" class="col-span-2 rounded-lg border border-rule bg-sky px-4 py-3 text-center font-bold text-ink">Homeschool: Pre-K and K plans</a>
             <a href="/learn/" class="rounded-lg border border-hairline px-4 py-3 text-center font-bold text-ink">Learn</a>
             <a href="/account/" class="rounded-lg border border-hairline px-4 py-3 text-center font-bold text-ink">Sign in</a>
             <a href="/program/" class="btn-pencil col-span-2 px-4 py-3 text-center">Build a free week for your child</a>
@@ -174,10 +174,10 @@ const year = new Date().getFullYear();
     </header>
     <main id="main" class="flex-1"><slot /></main>
     <DownloadNudge client:idle />
-    <footer class="site-footer mt-24 bg-ink text-[#c9d2e3]">
+    <footer class="site-footer mt-24 bg-ink text-footer-dim">
       <div class="footer-rule" aria-hidden="true"></div>
       <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-12 pb-8">
-        <div class="grid gap-10 md:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
+        <div class="grid gap-10 sm:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <a href="/" class="inline-flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
               <LogoMark size={36} onDark />
@@ -192,7 +192,7 @@ const year = new Date().getFullYear();
           </div>
           {footerCols.map((c) => (
             <nav aria-label={c.title}>
-              <p class="text-[13px] font-bold uppercase tracking-wider text-white">{c.title}</p>
+              <p class="text-[13px] font-bold text-white">{c.title}</p>
               <ul class="mt-3 space-y-2 text-[15px]">
                 {c.links.map((l) => <li><a href={l.href} class="hover:text-white hover:underline underline-offset-4">{l.label}</a></li>)}
               </ul>

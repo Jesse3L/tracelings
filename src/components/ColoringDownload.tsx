@@ -57,7 +57,7 @@ export default function ColoringDownload(props: { src: string; slug: string; tit
   }
 
   return (
-    <div class="rounded-xl border border-hairline bg-[#eef2f8] p-5">
+    <div class="rounded-xl border border-hairline bg-wash p-5">
       <fieldset class="mb-4">
         <legend class="text-[15px] font-bold mb-2">Paper</legend>
         <div class="grid grid-cols-2 gap-2">
@@ -72,8 +72,8 @@ export default function ColoringDownload(props: { src: string; slug: string; tit
       <button type="button" disabled={!ready || busy} onClick={() => (!member.member && needsEmail() ? setGate(true) : save())} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
         {!ready ? 'Loading…' : busy ? 'Making your PDF…' : 'Download PDF'}
       </button>
-      {done && <p class="mt-3 text-[14px] text-[#1f7a50]" role="status">Downloaded. Print at 100% size for a full page.</p>}
-      {error && <p class="mt-3 text-[14px] text-[#b4232c]" role="alert">The download didn't work. Refresh the page and try again.</p>}
+      {done && <p class="mt-3 text-[14px] text-leaf" role="status">Downloaded. Print at 100% size for a full page.</p>}
+      {error && <p class="mt-3 text-[14px] text-alert" role="alert">The download didn't work. Refresh the page and try again.</p>}
       <EmailGate open={gate} source="coloring-pages" onClose={() => setGate(false)} onDone={() => { setGate(false); save(); }} />
     </div>
   );

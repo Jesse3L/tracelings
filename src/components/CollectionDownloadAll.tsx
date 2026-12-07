@@ -55,10 +55,10 @@ export default function CollectionDownloadAll(props: { slug: string; title: stri
   };
 
   return (
-    <div class="rounded-2xl border-2 border-[#f2d78a] bg-[#fff4d6] p-5 sm:flex sm:items-center sm:gap-6">
+    <div class="rounded-2xl border-2 border-pencil-soft bg-badge p-5 sm:flex sm:items-center sm:gap-6">
       <div class="sm:flex-1">
         <p class="text-[17px] font-bold text-ink">Want the whole set? Download all {n} pages as one PDF.</p>
-        <p class="mt-1 text-[14px] leading-snug text-[#2c3954]">One file to print, ready for a rainy afternoon, a party table or a long drive. Members can also color any page on screen.</p>
+        <p class="mt-1 text-[14px] leading-snug text-body-ink">One file to print, ready for a rainy afternoon, a party table or a long drive. Members can also color any page on screen.</p>
         {member.member && (
           <div class="mt-3 flex gap-2" role="radiogroup" aria-label="Paper size">
             {(['letter', 'a4'] as Paper[]).map((p) => (
@@ -73,11 +73,11 @@ export default function CollectionDownloadAll(props: { slug: string; title: stri
           {!member.loaded ? 'Loading…' : busy !== null ? `Adding page ${Math.max(1, busy)} of ${n}…` : member.member ? `Download all ${n} pages` : `Download all ${n} (members)`}
         </button>
       </div>
-      {done && <p class="mt-3 text-[14px] text-[#1f7a50] sm:basis-full" role="status">Downloaded. Print at 100% size for full pages.</p>}
-      {error && <p class="mt-3 text-[14px] text-[#b4232c] sm:basis-full" role="alert">The download didn't work. Refresh the page and try again.</p>}
+      {done && <p class="mt-3 text-[14px] text-leaf sm:basis-full" role="status">Downloaded. Print at 100% size for full pages.</p>}
+      {error && <p class="mt-3 text-[14px] text-alert sm:basis-full" role="alert">The download didn't work. Refresh the page and try again.</p>}
       {note && (
-        <p class="mt-3 text-[14px] leading-snug text-[#2c3954] sm:basis-full" role="status">
-          Downloading a whole set at once is part of the <a href="/membership/" class="font-bold text-[#2f5fc4] underline underline-offset-4">Tracelings at Home membership</a>, with unlimited downloads and coloring on screen. Already a member? <a href="/account/" class="text-[#2f5fc4] underline underline-offset-4">Sign in</a>. Every page here is still free to print one at a time.
+        <p class="mt-3 text-[14px] leading-snug text-body-ink sm:basis-full" role="status">
+          Downloading a whole set at once is part of the <a href="/membership/" class="font-bold text-link underline underline-offset-4">Tracelings at Home membership</a>, with unlimited downloads and coloring on screen. Already a member? <a href="/account/" class="text-link underline underline-offset-4">Sign in</a>. Every page here is still free to print one at a time.
         </p>
       )}
     </div>

@@ -45,8 +45,8 @@ export default function Seo2ChartButton(props: { source?: string }) {
           <option value="a4">A4</option>
         </select>
       </label>
-      {done && <p class="w-full text-[14px] text-[#1f7a50]" role="status">Downloaded. Print at 100% size.</p>}
-      {failed && <p class="w-full text-[14px] text-[#b4232c]" role="alert">The letters didn’t load. Refresh the page and try again.</p>}
+      {done && <p class="w-full text-[14px] text-leaf" role="status">Downloaded. Print at 100% size.</p>}
+      {failed && <p class="w-full text-[14px] text-alert" role="alert">The letters didn’t load. Refresh the page and try again.</p>}
       <EmailGate open={gate} source={props.source ?? 'cursive-alphabet-chart'} onClose={() => setGate(false)} onDone={() => { setGate(false); save(); }} />
     </div>
   );

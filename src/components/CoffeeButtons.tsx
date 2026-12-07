@@ -74,7 +74,7 @@ export default function CoffeeButtons(props: { source: string; onStart?: () => v
       <div class="grid grid-cols-4 gap-2">
         {AMOUNTS.map((a) => (
           <button type="button" disabled={busy !== null} onClick={() => go(a, String(a))}
-            class={`rounded-lg px-2 py-2.5 text-[15px] font-bold disabled:opacity-60 ${a === 5 ? 'btn-pencil' : 'border border-rule bg-white text-ink hover:bg-[#eef4ff]'}`}>
+            class={`rounded-lg px-2 py-2.5 text-[15px] font-bold disabled:opacity-60 ${a === 5 ? 'btn-pencil' : 'border border-rule bg-white text-ink hover:bg-sky'}`}>
             {busy === String(a) ? '…' : `$${a}`}
           </button>
         ))}
@@ -87,11 +87,11 @@ export default function CoffeeButtons(props: { source: string; onStart?: () => v
             onInput={(e) => setCustom((e.target as HTMLInputElement).value)}
             class="w-full rounded-lg border border-hairline bg-white py-2.5 pl-7 pr-3 text-[15px] text-ink focus:border-rule focus:outline-none" />
         </label>
-        <button type="submit" disabled={busy !== null || !custom} class="rounded-lg border border-rule bg-white px-4 py-2.5 text-[15px] font-bold text-ink hover:bg-[#eef4ff] disabled:opacity-50">
+        <button type="submit" disabled={busy !== null || !custom} class="rounded-lg border border-rule bg-white px-4 py-2.5 text-[15px] font-bold text-ink hover:bg-sky disabled:opacity-50">
           {busy === 'custom' ? 'Opening…' : 'Tip'}
         </button>
       </form>
-      {error && <p class="mt-2 text-[13px] text-[#b4232c]" role="alert">{error}</p>}
+      {error && <p class="mt-2 text-[13px] text-alert" role="alert">{error}</p>}
       <p class="mt-2 text-[12px] text-muted">One-time tip through Square, any amount from $1 to $200. Nothing recurring.</p>
     </div>
   );

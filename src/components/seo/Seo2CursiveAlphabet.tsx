@@ -53,7 +53,7 @@ export default function Seo2CursiveAlphabet(props: { source?: string }) {
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
-      <form class="rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); request('one'); }}>
+      <form class="rounded-xl border border-hairline bg-wash p-5 sm:p-6" onSubmit={(e) => { e.preventDefault(); request('one'); }}>
         <fieldset class="mb-5">
           <legend class="text-[15px] font-bold mb-2">Letters on the sheet</legend>
           <div class="grid grid-cols-2 gap-2">
@@ -76,23 +76,23 @@ export default function Seo2CursiveAlphabet(props: { source?: string }) {
           { v: 'trace', label: 'Trace only', sub: 'every row gray' },
         ]} />
         <label class="mb-5 flex items-center gap-3 cursor-pointer text-[15px]">
-          <input id="ca-model" type="checkbox" class="size-4 accent-[#5b86d9]" checked={modelRow} onChange={(e) => setModelRow((e.target as HTMLInputElement).checked)} />
+          <input id="ca-model" type="checkbox" class="size-4 accent-rule" checked={modelRow} onChange={(e) => setModelRow((e.target as HTMLInputElement).checked)} />
           Solid example on the first row
         </label>
         <Segmented legend="Paper" name="ca-paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
         <button type="submit" disabled={!!busy || !font} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {busy === 'one' ? 'Making your PDF…' : `Download ${CURSIVE_SETS[set].label}`}
         </button>
-        <button type="button" disabled={!!busy || !font} onClick={() => request('all')} class="mt-3 w-full rounded-lg border-2 border-rule bg-white px-5 py-3 text-lg font-bold text-ink hover:bg-[#f6f8fb] disabled:opacity-60">
+        <button type="button" disabled={!!busy || !font} onClick={() => request('all')} class="mt-3 w-full rounded-lg border-2 border-rule bg-white px-5 py-3 text-lg font-bold text-ink hover:bg-mist-2 disabled:opacity-60">
           {busy === 'all' ? 'Making your PDF…' : 'Print A to Z (4 pages)'}
         </button>
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>}
         <div class="mt-4 rounded-lg border border-dashed border-rule/60 bg-white/70 p-3 text-[14px] leading-snug text-muted">
           {member.member ? (
-            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets. <a href="/class-pack/" class="text-[#2f5fc4] underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-[#2f5fc4] underline underline-offset-2">Your account</a></>
+            <><span class="font-bold text-ink">Member printing is on.</span> No footer line on your sheets. <a href="/class-pack/" class="text-link underline underline-offset-2">Make a class pack</a> · <a href="/account/" class="text-link underline underline-offset-2">Your account</a></>
           ) : (
             <><span class="font-bold text-ink">Members</span> get every printable with no footer line, a page for each of their kids in one PDF, and a weekly plan built for each child.{' '}
-            <a href="/membership/" class="text-[#2f5fc4] underline underline-offset-2">See membership</a></>
+            <a href="/membership/" class="text-link underline underline-offset-2">See membership</a></>
           )}
         </div>
       </form>

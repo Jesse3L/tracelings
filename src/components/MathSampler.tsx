@@ -51,7 +51,7 @@ export default function MathSampler(props: { source?: string }) {
   }
 
   return (
-    <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,260px)] items-start rounded-xl border border-hairline bg-[#eef2f8] p-5 sm:p-6">
+    <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,260px)] items-start rounded-xl border border-hairline bg-wash p-5 sm:p-6">
       <form onSubmit={(e) => { e.preventDefault(); !member.member && needsEmail() ? setGate(true) : save(); }}>
         <p class="text-[15px] font-bold mb-2">What's in the sampler</p>
         <ol class="mb-5 list-decimal pl-5 text-[15px] leading-relaxed text-ink">
@@ -61,15 +61,15 @@ export default function MathSampler(props: { source?: string }) {
           <span class="block text-[15px] font-bold mb-2">Child's first name <span class="font-normal text-muted">(optional)</span></span>
           <input id="sampler-name" type="text" value={name} maxLength={24} autoComplete="off" spellcheck={false} placeholder="Type a name"
             onInput={(e) => setName((e.target as HTMLInputElement).value)}
-            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink placeholder:text-[#a3acbf] focus:border-rule focus:outline-none" />
+            class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-xl text-ink placeholder:text-quiet focus:border-rule focus:outline-none" />
           <span class="block text-[13px] text-muted mt-2">Printed on every page. It stays on this device.</span>
-          {nameNote(name) && <span class="block text-[13px] text-[#b4232c] mt-1" role="status">{nameNote(name)}</span>}
+          {nameNote(name) && <span class="block text-[13px] text-alert mt-1" role="status">{nameNote(name)}</span>}
         </label>
         <Segmented legend="Paper" name="sampler-paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
         <button type="submit" disabled={!ready || busy} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
           {!ready ? 'Loading…' : busy ? 'Making your PDF…' : `Download the free sampler (${SAMPLER.length} pages)`}
         </button>
-        {done && <p class="mt-4 text-[14px] text-[#1f7a50]" role="status">{done}</p>}
+        {done && <p class="mt-4 text-[14px] text-leaf" role="status">{done}</p>}
       </form>
       <figure>
         <div class="sheet-frame overflow-hidden" dangerouslySetInnerHTML={{ __html: first }} />
