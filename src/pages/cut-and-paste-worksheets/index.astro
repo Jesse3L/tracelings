@@ -1,0 +1,122 @@
+---
+import { faqText } from '../../lib/seo';
+import Preview from '../../components/site/Preview.astro';
+import Base from '../../layouts/Base.astro';
+import CutPasteSheets from '../../components/CutPasteSheets.tsx';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import { SITE } from '../../config';
+
+const url = new URL('/cut-and-paste-worksheets/', SITE.url).href;
+const title = `Cut and Paste Worksheets for Preschool and K (Free) | ${SITE.name}`;
+const description = 'Free cut and paste worksheets for preschool and kindergarten: sort pictures, count and paste groups, and finish picture patterns. Printable one-page PDFs.';
+
+const faqs = [
+  { q: 'Where can I print free cut and paste worksheets?', a: 'Right on this page. Pick Cut and sort, Count and paste or Finish the pattern, choose preschool or kindergarten, and print a one-page PDF on US Letter or A4. Tap New page for a different theme. It is free, and the site asks for your email once before the first download, with no password.' },
+  { q: 'What age are cut and paste worksheets for?', a: 'Many kids start using child-safe scissors somewhere between 3 and 4, with a grown-up close by, and cut along straight lines more steadily between 4 and 6. The preschool pages have fewer, bigger squares to cut. Kids develop at different speeds. If you have concerns about scissor skills, ask your child\'s teacher, pediatrician or an occupational therapist.' },
+  { q: 'What is the difference between the preschool and kindergarten pages?', a: 'Preschool pages have bigger pieces and fewer of them: 6 pictures to sort, groups up to 5, and AB patterns with one missing picture. Kindergarten pages have 8 pictures to sort, groups up to 10, and AB, AAB, ABB and ABC patterns with two missing pictures.' },
+  { q: 'Do the cut and paste worksheets have answer keys?', a: 'Yes. Each page prints the answers in small type at the bottom. Fold the bottom edge under before your child starts if you do not want them to see it.' },
+  { q: 'What if my child cannot cut yet?', a: 'Cut the squares out for them and let them do the sorting, counting and gluing. The thinking part still counts. You can also let them tear along the dashed lines, which builds hand strength too.' },
+  { q: 'Are these worksheets free?', a: 'Yes. Every page type and level is free, one page at a time. Members can also print all three page types for a level in one PDF, with no footer line.', html: 'Yes. Every page type and level is free, one page at a time. <a href="/membership/">Members</a> can also print all three page types for a level in one PDF, with no footer line.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: 'Cut and paste worksheets (free generator)',
+    url,
+    learningResourceType: 'Worksheet',
+    educationalLevel: 'Preschool, Kindergarten',
+    teaches: 'Scissor skills, sorting and classifying, counting to 10, picture patterns',
+    isAccessibleForFree: true,
+    inLanguage: 'en-US',
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Worksheets', item: SITE.url + '/worksheets/' },
+      { '@type': 'ListItem', position: 3, name: 'Cut and paste worksheets', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })),
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/worksheets/" class="hover:text-ink">Worksheets</a> <span aria-hidden="true">/</span> <span aria-current="page">Cut and paste</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Cut and paste worksheets</span></h1>
+      <p class="mt-4 text-lg text-muted">Print free cut and paste worksheets for preschool and kindergarten here: sort pictures into two groups, count and paste each group next to its number, or finish a picture pattern. Every page has squares to cut along dashed lines and an answer key at the bottom. Tap New page for a new theme, from dinosaurs and ocean animals to trucks, bugs and space.</p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <CutPasteSheets client:load />
+    </div>
+    <Preview k="cut-and-paste" caption="Example: a preschool Cut and sort page, dinosaurs or ocean animals." />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <p class="text-[1.15rem]!">
+        Cut and paste worksheets do two jobs at once. Kids practice cutting and gluing, which builds the hand strength they use for writing,
+        and they have to think about where each piece goes. These pages keep the cutting simple: every piece is a square with dashed edges, and
+        every picture is a clear black and white drawing they can color in after.
+      </p>
+
+      <h2>Three kinds of cut and paste pages</h2>
+      <ul>
+        <li><strong>Cut and sort:</strong> two labeled boxes, like Dinosaurs and Ocean animals or Farm animals and Space. Kids cut out the pictures at the bottom and glue each one in the right box.</li>
+        <li><strong>Count and paste:</strong> four numbers down the side, and four boxes of pictures to cut out. Count the pictures in each box and glue it next to the matching number.</li>
+        <li><strong>Finish the pattern:</strong> four picture patterns with empty squares at the end. Cut out the pictures at the bottom and glue the ones that come next.</li>
+      </ul>
+
+      <h2>Preschool or kindergarten</h2>
+      <p>
+        The preschool pages have bigger squares and fewer of them: six pictures to sort, groups of 1 to 5, and simple AB patterns with one missing
+        picture. The kindergarten pages have eight pictures to sort, groups up to 10, and AB, AAB, ABB and ABC patterns with two missing pictures.
+      </p>
+      <p>
+        Many kids start with child-safe scissors somewhere between 3 and 4, snipping more than cutting. Cutting along a straight line usually gets
+        steadier between 4 and 6. Kids develop at different speeds. If you have concerns, ask your child's teacher or pediatrician, or an
+        occupational therapist for scissor and grip questions.
+      </p>
+
+      <h2>Tips for cutting and gluing at home</h2>
+      <ul>
+        <li><strong>Cut the strip off first.</strong> Cut the whole row of squares off the page for your child, so they only cut short straight lines.</li>
+        <li><strong>Thumb on top.</strong> Remind them "thumbs up" when holding scissors, with the paper hand turning the page.</li>
+        <li><strong>Glue sticks over liquid glue.</strong> A glue stick is less messy, and a little goes a long way. Dot the corners, then press.</li>
+        <li><strong>Talk while you glue.</strong> "Why does the crab go in the ocean box?" "How many eggs did you count?" The talking is where most of the learning happens.</li>
+      </ul>
+      <p>
+        For more scissor practice, the <a href="/shapes-worksheets/">shapes worksheets</a> include a cutting page with
+        big dashed shapes, and the <a href="/beginning-sounds-worksheets/">beginning sounds worksheets</a> have a cut and sort page by first letter.
+      </p>
+
+      <h2>A 15-minute cut and paste routine</h2>
+      <ol>
+        <li><strong>2 minutes:</strong> look at the page together and name every picture at the bottom.</li>
+        <li><strong>8 minutes:</strong> cut the squares out, one at a time, and lay them on the table.</li>
+        <li><strong>5 minutes:</strong> glue each one in place, saying why it goes there. Check with the answer key, then color the pictures.</li>
+      </ol>
+
+      <h2>More pages with the same themes</h2>
+      <p>
+        The pictures here come from our <a href="/worksheets/">themed worksheets</a>, which have counting, ten frames, addition and tracing pages
+        for the same dinosaurs, bugs, trucks and more. If your child loves one theme, print a few pages from it for a themed week.
+      </p>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about cut and paste worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>

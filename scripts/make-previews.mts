@@ -25,6 +25,7 @@ import { buildShapePage } from '../src/lib/shapes';
 import { buildReadingPage, RC_THEMES } from '../src/lib/readingComprehension';
 import { buildClockPage } from '../src/lib/clocks';
 import { buildMoneyPage } from '../src/lib/money';
+import { buildCutPage, CUT_THEMES } from '../src/lib/cutAndPaste';
 import { publishedThemes } from '../src/lib/pseoThemes';
 import { PRESETS, DEFAULT_SUBJECTS, buildSchedulePage, loadScheduleIcons } from '../src/lib/schedule';
 
@@ -223,6 +224,9 @@ jobs.push(render('telling-time', 'telling-time-worksheet-half-hour', buildClockP
   'Free telling time worksheet: nine analog clocks showing times to the half hour, with a box under each to write the time'));
 jobs.push(render('money', 'counting-coins-worksheet', buildMoneyPage({ kind: 'count', level: 'pnd', paper: 'letter', credit: true, seed: 1 }),
   'Free counting coins worksheet: groups of pennies, nickels and dimes to add up, with a box to write each amount in cents'));
+await loadThemeIcons(CUT_THEMES(), (u) => readFile(path.join(ROOT, 'public', u), 'utf8'));
+jobs.push(render('cut-and-paste', 'cut-and-paste-worksheet-sort', buildCutPage({ kind: 'sort', level: 'pre-k', paper: 'letter', credit: true, seed: 1 }),
+  'Free cut and paste worksheet for preschool: cut out six pictures and sort them into Dinosaurs and Ocean animals boxes'));
 
 const sizes = await Promise.all(jobs);
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));
