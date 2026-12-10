@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-10",
   "notes": "Ordered build queue for the every-other-day growth runs. See docs/growth-playbook.md. Keyword numbers are Ubersuggest US monthly volume and SD, pulled 2026-10-13. Oct 24, 2026: every item has a \"side\" (free = one-page tools and guide articles; program = member work in the plans). Items that add pages to weekly packs are program work. No new free multi-week packs or multi-page sets.",
   "items": [
     {
@@ -2269,6 +2269,69 @@
         "/worksheets/unicorn/"
       ],
       "linkTo": []
+    },
+    {
+      "id": "reading-comprehension-worksheets",
+      "status": "done",
+      "side": "free",
+      "needs": [],
+      "done": "2026-12-10",
+      "title": "Reading comprehension worksheet maker: 36 original stories (12 themes x Pre-K read-aloud, kindergarten, 1st grade), read and answer, first next last, read and draw, answer key on every page. Jesse picked it from the Dec 10 keyword research.",
+      "urls": [
+        "/reading-comprehension-worksheets/"
+      ],
+      "keywords": {
+        "reading comprehension worksheets": [
+          12100,
+          37
+        ],
+        "kindergarten reading worksheets": [
+          4400,
+          24
+        ],
+        "free reading comprehension worksheets": [
+          1900,
+          47
+        ],
+        "reading comprehension worksheets for kindergarten": [
+          1300,
+          30
+        ],
+        "kindergarten reading comprehension": [
+          880,
+          21
+        ],
+        "reading comprehension for kindergarten": [
+          320,
+          21
+        ]
+      },
+      "notes": "Ubersuggest returns 0 for every '1st grade' / 'first grade' phrase, a data gap. Members print all 3 pages for a story in one PDF."
+    },
+    {
+      "id": "reading-in-k-pack",
+      "status": "todo",
+      "side": "program",
+      "needs": [
+        "reading-comprehension-worksheets"
+      ],
+      "title": "Add a read-and-answer story page to the kindergarten weekly packs from the word family weeks on, themed on the child's interests (reuse buildReadingPage with the week's words).",
+      "keywords": {}
+    },
+    {
+      "id": "more-reading-stories",
+      "status": "todo",
+      "side": "free",
+      "needs": [
+        "reading-comprehension-worksheets"
+      ],
+      "title": "Second story per theme and level (24 more) for /reading-comprehension-worksheets/, plus a nonfiction set for 1st grade (animals, weather, seasons).",
+      "keywords": {
+        "reading comprehension worksheets": [
+          12100,
+          37
+        ]
+      }
     }
   ]
 }
