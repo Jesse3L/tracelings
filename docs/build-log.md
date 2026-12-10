@@ -379,3 +379,9 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 - New guide `/learn/how-to-start-homeschooling/`: six steps (check your state's rules, decide why, pick one plan, short schedule, small space, ease in over a month), what to skip, five FAQs. State rules described as varying, pointing to the state education department and HSLDA's state law pages; no state-specific claims. About 1,100 words.
 - Keywords (Ubersuggest US): how to start homeschooling 1,300 / SD 34 (CPC $14.84), homeschool requirements by state 2,400 / 31, homeschool schedule 1,600 / 34.
 - Links the homeschool plans, kindergarten plan, schedule maker and reading comprehension. Linked from `/homeschool/` and llms.txt.
+
+## 2026-12-10: Cut and paste worksheets
+- Built `/cut-and-paste-worksheets/` (`src/lib/cutAndPaste.ts`, `CutPasteSheets.tsx` on the shared SimpleSheets maker): cut and sort into two themed boxes (theme pairs with no shared pictures), count and paste groups next to numbers (1 to 5 or 1 to 10, same picture size on every card), finish the pattern (AB for preschool; AB, AAB, ABB, ABC with two blanks for kindergarten). Theme icons only, no new art. New page changes the theme. Answer key on every page.
+- QA: `scripts/qa/render-cut-paste.mts` renders 144 pages (every kind, level, paper, 12 seeds) and checks text and cut lines stay inside the margins.
+- Keywords (Ubersuggest US): cut and paste worksheets 2,900 / SD 20; for kindergarten 880; for preschool 720.
+- Linked from the Worksheets menu, `/worksheets/`, `/beginning-sounds-worksheets/`, llms.txt. Preview `cut-and-paste-worksheet-sort.webp`.
