@@ -2381,6 +2381,31 @@
       ],
       "title": "Use buildClockPage and buildMoneyPage in the 1st grade program weeks (time to the hour and half hour, coin values), and in a 2nd grade plan for five minutes and making a dollar.",
       "keywords": {}
+    },
+    {
+      "id": "guide-how-to-start-homeschooling",
+      "status": "done",
+      "side": "free",
+      "needs": [],
+      "done": "2026-12-10",
+      "title": "Guide: how to start homeschooling (state rules vary, pick one plan, short schedule, first-month ramp). From the Dec 10 keyword research.",
+      "urls": [
+        "/learn/how-to-start-homeschooling/"
+      ],
+      "keywords": {
+        "how to start homeschooling": [
+          1300,
+          34
+        ],
+        "homeschool requirements by state": [
+          2400,
+          31
+        ],
+        "homeschool schedule": [
+          1600,
+          34
+        ]
+      }
     }
   ]
 }
