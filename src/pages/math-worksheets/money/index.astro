@@ -1,0 +1,128 @@
+---
+import { faqText } from '../../../lib/seo';
+import Preview from '../../../components/site/Preview.astro';
+import Base from '../../../layouts/Base.astro';
+import MoneySheets from '../../../components/MoneySheets.tsx';
+import Faqs from '../../../components/homeschool/Faqs.astro';
+import { SITE } from '../../../config';
+
+const url = new URL('/math-worksheets/money/', SITE.url).href;
+const title = `Money Worksheets: Free Counting Coins Printables | ${SITE.name}`;
+const description = 'Free money worksheets for kids: count the coins, match the amount and which is more, from pennies to making a dollar. Printable one-page PDFs with answers.';
+
+const faqs = [
+  { q: 'Where can I print free money worksheets?', a: 'Right on this page. Pick Count the coins, Match the amount or Which is more?, choose a level from pennies up to making a dollar, and print a one-page PDF on US Letter or A4. Tap New page for different coins. It is free, and the site asks for your email once before the first download, with no password.' },
+  { q: 'What grade do kids learn to count money?', a: 'In the US Common Core standards, counting coins and dollars and solving money problems is a second grade skill. Many kids learn the coin names and values earlier, in kindergarten or first grade, especially if they handle real coins at home. Kids develop at different speeds, so go by your child, not the grade.' },
+  { q: 'Which money worksheet should we start with?', a: 'Start with Count the coins at the Pennies level, which stays under 10 cents. Then try pennies, nickels and dimes up to 50 cents, then add quarters. Make a dollar is the last step, once counting on by 25s, 10s and 5s feels easy.' },
+  { q: 'Why are the coins different sizes?', a: 'They are drawn to match real US coins, where the dime is the smallest and the quarter is the biggest. That trips kids up, because the dime is worth more than the bigger penny and nickel. Each coin also shows its value and name, so kids can check.' },
+  { q: 'Do the money worksheets have answer keys?', a: 'Yes. Each page prints the answers in small type at the bottom. Fold the bottom edge under if you do not want your child to see them.' },
+  { q: 'Are these money worksheets free?', a: 'Yes. Every page type and every level is free, one page at a time. Members can also print all three page types for a level in one PDF, with no footer line.', html: 'Yes. Every page type and every level is free, one page at a time. <a href="/membership/">Members</a> can also print all three page types for a level in one PDF, with no footer line.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: 'Money worksheets (free counting coins generator)',
+    url,
+    learningResourceType: 'Worksheet',
+    educationalLevel: 'Kindergarten, Grade 1, Grade 2',
+    teaches: 'US coin names and values, counting pennies, nickels, dimes and quarters, comparing amounts, making a dollar',
+    isAccessibleForFree: true,
+    inLanguage: 'en-US',
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Math worksheets', item: SITE.url + '/math-worksheets/kindergarten/' },
+      { '@type': 'ListItem', position: 3, name: 'Money worksheets', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })),
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/math-worksheets/kindergarten/" class="hover:text-ink">Math worksheets</a> <span aria-hidden="true">/</span> <span aria-current="page">Money</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Money worksheets</span></h1>
+      <p class="mt-4 text-lg text-muted">Print free counting coins worksheets here: count the coins and write the amount, match each group to its amount, or circle the group worth more. Start with pennies and work up to making a dollar with quarters, dimes, nickels and pennies. Each one is a one-page PDF on US Letter or A4 with an answer key at the bottom.</p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <MoneySheets client:load />
+    </div>
+    <Preview k="money" caption="Example: a Count the coins page with pennies, nickels and dimes." />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <p class="text-[1.15rem]!">
+        Counting money is two skills at once: knowing what each coin is worth, and counting on by different amounts in one group. These money
+        worksheets keep both in view. Every coin shows its value and its name, the coins are drawn at their real relative sizes, and each
+        group is lined up from the biggest value to the smallest, the order most kids count in.
+      </p>
+
+      <h2>Three kinds of money worksheets</h2>
+      <ul>
+        <li><strong>Count the coins:</strong> five groups of coins. Add up each group and write how many cents in the box.</li>
+        <li><strong>Match the amount:</strong> four groups on the left and four amounts on the right, mixed up. Draw a line from each group to its amount.</li>
+        <li><strong>Which is more?:</strong> four pairs of groups side by side. Count both and circle the one worth more. Watch for a side with fewer coins that is still worth more.</li>
+      </ul>
+
+      <h2>Four levels, from pennies to a dollar</h2>
+      <ol>
+        <li><strong>Pennies:</strong> up to 10¢. Plain counting by 1s, with the cent sign.</li>
+        <li><strong>Pennies, nickels, dimes:</strong> up to 50¢. Count the dimes by 10s, then the nickels by 5s, then the pennies by 1s.</li>
+        <li><strong>With quarters:</strong> up to 99¢. Start with 25, then 50, then count on.</li>
+        <li><strong>Make a dollar:</strong> quarters, dimes and nickels that add to $1.00, or just under or over. On the count page, kids circle every group that makes exactly one dollar.</li>
+      </ol>
+      <p>
+        In the US Common Core standards, counting coins and dollars is a second grade skill. Many kids learn coin names in kindergarten or first
+        grade, and some count small amounts earlier if they play store at home. Kids develop at different speeds. If you have concerns, ask your
+        child's teacher or pediatrician.
+      </p>
+
+      <h2>Teaching coins with real money</h2>
+      <p>
+        Real coins make this much easier. Put one penny, nickel, dime and quarter on the table and talk about each one: its color, its size, and
+        what it is worth. The dime is the tricky one, since it is the smallest coin and worth more than the penny and nickel. Then copy a row from
+        the worksheet with real coins and count it together.
+      </p>
+      <p>
+        Counting on is the big idea. With a dime, a nickel and two pennies, say "10" while touching the dime, then "15" on the nickel, then "16,
+        17." If counting by 5s and 10s is still new, practice it on its own first. The <a href="/math-worksheets/kindergarten-addition/">kindergarten addition worksheets</a> build
+        the same adding skills with pictures and a number line.
+      </p>
+      <p>
+        A pretend store is the easiest way to keep practicing. Put prices under 10¢ on a few toys for the Pennies level, and under 50¢ once
+        nickels and dimes are in. Then let your child be the shopkeeper.
+      </p>
+
+      <h2>A 10-minute money routine</h2>
+      <ol>
+        <li><strong>3 minutes:</strong> sort a handful of real coins into piles, and name each coin and its value.</li>
+        <li><strong>5 minutes:</strong> one worksheet. Do the first group together, touching each coin while you count on.</li>
+        <li><strong>2 minutes:</strong> check with the answer key, then build one wrong answer again with real coins.</li>
+      </ol>
+
+      <h2>More math to go with it</h2>
+      <p>
+        Counting by 5s also shows up on the clock, so our <a href="/math-worksheets/telling-time/">telling time worksheets</a> pair well with these.
+        Every math maker is listed on the <a href="/math-worksheets/kindergarten/">kindergarten math worksheets</a> page.
+      </p>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about money worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>

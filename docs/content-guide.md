@@ -104,6 +104,8 @@ Every article links to **2 to 4 Tracelings tools**, placed naturally where the r
 | Kindergarten subtraction worksheets (pictures, cross out, number line, facts) | `/math-worksheets/kindergarten-subtraction/` | live |
 | Mixed addition and subtraction worksheets for kindergarten (pictures, number line, facts, plus or minus) | `/math-worksheets/kindergarten-addition-and-subtraction/` | live |
 | Kindergarten word problems (read-aloud addition and subtraction stories within 5 and 10, eight themes) | `/math-worksheets/kindergarten-word-problems/` | live |
+| Telling time worksheets (read the clock, draw the hands, match; hour, half hour, quarter hour, five minutes; answer key) | `/math-worksheets/telling-time/` | live |
+| Money worksheets (count the coins, match the amount, which is more; pennies to making a dollar; answer key) | `/math-worksheets/money/` | live |
 | Themed worksheets hub (Pre-K and K, six page types per theme) | `/worksheets/` | live |
 | Beginning sounds worksheets (circle, match, write the first letter, cut and sort; 12 letters) | `/beginning-sounds-worksheets/` | live |
 | Reading comprehension worksheets (36 short stories for Pre-K read-aloud, kindergarten and 1st grade; read and answer, first next last, read and draw; answer key on each page) | `/reading-comprehension-worksheets/` | live |

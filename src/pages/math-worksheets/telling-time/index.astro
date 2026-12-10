@@ -1,0 +1,128 @@
+---
+import { faqText } from '../../../lib/seo';
+import Preview from '../../../components/site/Preview.astro';
+import Base from '../../../layouts/Base.astro';
+import TimeSheets from '../../../components/TimeSheets.tsx';
+import Faqs from '../../../components/homeschool/Faqs.astro';
+import { SITE } from '../../../config';
+
+const url = new URL('/math-worksheets/telling-time/', SITE.url).href;
+const title = `Telling Time Worksheets (Free Clock Printables) | ${SITE.name}`;
+const description = 'Free telling time worksheets: read the clock, draw the hands and match the times, to the hour, half hour, quarter hour or five minutes. One-page PDFs.';
+
+const faqs = [
+  { q: 'Where can I print free telling time worksheets?', a: 'Right on this page. Pick Read the clock, Draw the hands or Match the times, choose hour, half hour, quarter hour or five minutes, and print a one-page PDF on US Letter or A4. Tap New page for different times. It is free, and the site asks for your email once before the first download, with no password.' },
+  { q: 'What grade do kids learn to tell time?', a: 'In the US Common Core standards, telling time to the hour and half hour is a first grade skill, and telling time to the nearest five minutes comes in second grade. Many kids start noticing clocks in kindergarten, especially around daily routines. Kids develop at different speeds, so go by your child, not the grade.' },
+  { q: 'Which clock worksheet should we start with?', a: 'Start with Read the clock, to the hour. Once your child can say where the hour hand points, try Draw the hands at the same level, then move to the half hour. Quarter hour and five minutes come after the half hour feels easy.' },
+  { q: 'Do the worksheets have answer keys?', a: 'Yes. Each page prints the answers in small type at the bottom, so you can check work quickly. Fold the bottom edge under if you do not want your child to see them.' },
+  { q: 'Why does the hour hand point between two numbers?', a: 'Because a real clock works that way. At 3:30 the hour hand is halfway between 3 and 4. Our clocks draw the hour hand where it really sits, so kids learn to read the number it has just passed. That is one of the trickiest parts of telling time, and it is worth pointing out.' },
+  { q: 'Are these clock worksheets free?', a: 'Yes. Every page type and every level is free, one page at a time. Members can also print all three page types for a level in one PDF, with no footer line.', html: 'Yes. Every page type and every level is free, one page at a time. <a href="/membership/">Members</a> can also print all three page types for a level in one PDF, with no footer line.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: 'Telling time worksheets (free generator)',
+    url,
+    learningResourceType: 'Worksheet',
+    educationalLevel: 'Kindergarten, Grade 1, Grade 2',
+    teaches: 'Telling time on an analog clock to the hour, half hour, quarter hour and five minutes',
+    isAccessibleForFree: true,
+    inLanguage: 'en-US',
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Math worksheets', item: SITE.url + '/math-worksheets/kindergarten/' },
+      { '@type': 'ListItem', position: 3, name: 'Telling time worksheets', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })),
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/math-worksheets/kindergarten/" class="hover:text-ink">Math worksheets</a> <span aria-hidden="true">/</span> <span aria-current="page">Telling time</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Telling time worksheets</span></h1>
+      <p class="mt-4 text-lg text-muted">Print free clock worksheets here: read the clock and write the time, draw the hands to show a time, or match clocks to times. Pick hour, half hour, quarter hour or five minutes. Each one is a one-page PDF on US Letter or A4 with an answer key at the bottom. Tap New page for different times as often as you like.</p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <TimeSheets client:load />
+    </div>
+    <Preview k="telling-time" caption="Example: a Read the clock page, to the half hour." />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <p class="text-[1.15rem]!">
+        Telling time on an analog clock takes a few separate ideas: the short hand shows the hour, the long hand shows the minutes, and the
+        numbers mean something different for each hand. These telling time worksheets take those ideas one level at a time, with big clocks,
+        clear numbers and a tick for every minute.
+      </p>
+
+      <h2>Three kinds of clock worksheets</h2>
+      <ul>
+        <li><strong>Read the clock:</strong> nine clocks with the hands drawn in. Your child writes the hour and the minutes in two boxes under each one.</li>
+        <li><strong>Draw the hands:</strong> nine empty clocks, each with a time printed underneath. Your child draws the short hour hand and the long minute hand.</li>
+        <li><strong>Match the times:</strong> five clocks on the left and five times on the right, mixed up. Draw a line from each clock to its time.</li>
+      </ul>
+
+      <h2>Four levels, in the usual teaching order</h2>
+      <ol>
+        <li><strong>To the hour:</strong> 3:00, 7:00. The minute hand always points straight up at 12, so kids only need to read the hour hand.</li>
+        <li><strong>Half hour:</strong> 3:00 and 3:30. The minute hand points to 6, and the hour hand sits halfway to the next number.</li>
+        <li><strong>Quarter hour:</strong> 3:15 and 3:45. This is where "quarter past" and "quarter to" come from.</li>
+        <li><strong>Five minutes:</strong> any time like 3:05 or 3:50. Kids count by 5s around the clock, which ties in nicely with skip counting.</li>
+      </ol>
+      <p>
+        In the US Common Core standards, telling time to the hour and half hour is a first grade skill, and the nearest five minutes comes in
+        second grade. Many kids notice clocks earlier, in pre-K or kindergarten, around bedtime and snack time. Kids develop at different
+        speeds. If you have concerns, ask your child's teacher or pediatrician.
+      </p>
+
+      <h2>Tips for teaching the clock at home</h2>
+      <p>
+        Start with the hour hand alone. Cover the minute hand with a finger and ask "what number is the short hand pointing to?" Then add the
+        minute hand back. A real clock helps a lot here: a cheap wall clock you can take down, or a paper plate with brass fasteners for hands.
+      </p>
+      <p>
+        At the half hour, point out that the hour hand has moved past the number. At 4:30 it sits between 4 and 5, and the hour is still 4.
+        Our clocks draw the hour hand where it really sits, so this shows up on every half hour, quarter hour and five minute page.
+      </p>
+      <p>
+        Say times out loud during the day. "It's 12:00, time for lunch." "At 3:30 we'll go outside." Kids learn the clock faster when the
+        times mean something to them. A <a href="/preschool-schedule/">printable daily schedule</a> with times on it gives you a reason to
+        check the clock together every day.
+      </p>
+
+      <h2>A 10-minute clock routine</h2>
+      <ol>
+        <li><strong>3 minutes:</strong> on a real or paper plate clock, you set a time and your child reads it. Then swap.</li>
+        <li><strong>5 minutes:</strong> one worksheet. Do the first clock together out loud, then let your child try the rest.</li>
+        <li><strong>2 minutes:</strong> check with the answer key at the bottom, and redo any clock that was off by talking through where each hand points.</li>
+      </ol>
+
+      <h2>More math to go with it</h2>
+      <p>
+        Counting coins uses the same counting by 5s and 10s, and our <a href="/math-worksheets/money/">money worksheets</a> start with
+        pennies and build up to making a dollar. For adding and subtracting, the <a href="/math-worksheets/kindergarten/">kindergarten math worksheets</a> page
+        lists every maker, with a free sampler.
+      </p>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about telling time worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>

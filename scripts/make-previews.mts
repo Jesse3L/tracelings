@@ -23,6 +23,8 @@ import { buildBeginningSoundsPage, BS_THEMES } from '../src/lib/beginningSounds'
 import { buildAllAboutMePage } from '../src/lib/allAboutMe';
 import { buildShapePage } from '../src/lib/shapes';
 import { buildReadingPage, RC_THEMES } from '../src/lib/readingComprehension';
+import { buildClockPage } from '../src/lib/clocks';
+import { buildMoneyPage } from '../src/lib/money';
 import { publishedThemes } from '../src/lib/pseoThemes';
 import { PRESETS, DEFAULT_SUBJECTS, buildSchedulePage, loadScheduleIcons } from '../src/lib/schedule';
 
@@ -216,6 +218,11 @@ jobs.push(render('shapes', 'tracing-shapes-worksheet-preschool', buildShapePage(
 await loadThemeIcons(RC_THEMES(), (u) => readFile(path.join(ROOT, 'public', u), 'utf8'));
 jobs.push(render('reading-comprehension', 'reading-comprehension-worksheet-kindergarten', buildReadingPage({ kind: 'questions', level: 'kindergarten', story: 0, paper: 'letter', credit: true }),
   'Free kindergarten reading comprehension worksheet: a short story about a pig and a hen, three questions to circle, and a box to draw the story'));
+
+jobs.push(render('telling-time', 'telling-time-worksheet-half-hour', buildClockPage({ kind: 'read', level: 'half', paper: 'letter', credit: true, seed: 1 }),
+  'Free telling time worksheet: nine analog clocks showing times to the half hour, with a box under each to write the time'));
+jobs.push(render('money', 'counting-coins-worksheet', buildMoneyPage({ kind: 'count', level: 'pnd', paper: 'letter', credit: true, seed: 1 }),
+  'Free counting coins worksheet: groups of pennies, nickels and dimes to add up, with a box to write each amount in cents'));
 
 const sizes = await Promise.all(jobs);
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));

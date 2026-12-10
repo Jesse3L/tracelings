@@ -367,3 +367,10 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 - Keywords (Ubersuggest US): reading comprehension worksheets 12,100 / SD 37, kindergarten reading worksheets 4,400 / 24, free reading comprehension worksheets 1,900 / 47, reading comprehension worksheets for kindergarten 1,300 / 30, kindergarten reading comprehension 880 / 21.
 - Wired in: Worksheets menu and footer, llms.txt, content guide, links from /homeschool/kindergarten/ and /beginning-sounds-worksheets/, preview image.
 - Checks: `scripts/qa/render-reading.mts` renders all 216 pages (Letter and A4) with real Helvetica widths, 0 overflows; sample pages looked at for every level and kind. Page at 390 and 1280 px: no sideways scroll, no errors. seo-diff 416 pages, 0 problems. Impeccable: same accepted site-wide findings as the sibling generator pages, nothing new.
+
+## 2026-12-10: Telling time and money worksheets
+- Built `/math-worksheets/telling-time/` (`src/lib/clocks.ts`): read the clock, draw the hands, match the times; to the hour, half hour, quarter hour or five minutes. The hour hand sits where it really would (halfway at :30), and every page prints an answer key.
+- Built `/math-worksheets/money/` (`src/lib/money.ts`): count the coins, match the amount, which is more; pennies to 10¢, pennies nickels dimes to 50¢, with quarters to 99¢, make a dollar. Coins drawn at real relative sizes with value and name.
+- Both use a new generic maker, `src/components/SimpleSheets.tsx` (thin wrappers `TimeSheets.tsx`, `MoneySheets.tsx`). QA script `scripts/qa/render-time-money.mts` renders all 192 page combinations and checks text fits.
+- Keywords (Ubersuggest US): telling time worksheets 5,400 / SD 36, clock worksheets 2,400 / 24, money worksheets 3,600 / 27.
+- Linked from the Worksheets menu, `/math-worksheets/kindergarten/`, llms.txt. Previews `telling-time-worksheet-half-hour.webp`, `counting-coins-worksheet.webp`.
