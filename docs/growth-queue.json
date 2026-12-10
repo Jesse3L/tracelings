@@ -2332,6 +2332,55 @@
           37
         ]
       }
+    },
+    {
+      "id": "telling-time-worksheets",
+      "status": "done",
+      "side": "free",
+      "needs": [],
+      "done": "2026-12-10",
+      "title": "Telling time worksheet maker: read the clock, draw the hands, match the times; hour, half hour, quarter hour, five minutes; answer key on every page. From the Dec 10 keyword research.",
+      "urls": [
+        "/math-worksheets/telling-time/"
+      ],
+      "keywords": {
+        "telling time worksheets": [
+          5400,
+          36
+        ],
+        "clock worksheets": [
+          2400,
+          24
+        ]
+      }
+    },
+    {
+      "id": "money-worksheets",
+      "status": "done",
+      "side": "free",
+      "needs": [],
+      "done": "2026-12-10",
+      "title": "Money worksheet maker: count the coins, match the amount, which is more; pennies, pennies nickels dimes, with quarters, make a dollar; coins at real relative sizes; answer key. From the Dec 10 keyword research.",
+      "urls": [
+        "/math-worksheets/money/"
+      ],
+      "keywords": {
+        "money worksheets": [
+          3600,
+          27
+        ]
+      }
+    },
+    {
+      "id": "time-money-in-1st-grade",
+      "status": "todo",
+      "side": "program",
+      "needs": [
+        "telling-time-worksheets",
+        "money-worksheets"
+      ],
+      "title": "Use buildClockPage and buildMoneyPage in the 1st grade program weeks (time to the hour and half hour, coin values), and in a 2nd grade plan for five minutes and making a dollar.",
+      "keywords": {}
     }
   ]
 }

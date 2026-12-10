@@ -695,6 +695,12 @@
     "height": 1035,
     "alt": "Letter Z of the week letter hunt worksheet: find and circle every capital Z and lowercase z"
   },
+  "money": {
+    "src": "/previews/counting-coins-worksheet.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free counting coins worksheet: groups of pennies, nickels and dimes to add up, with a box to write each amount in cents"
+  },
   "more-or-less": {
     "src": "/previews/kindergarten-greater-than-less-than-worksheet.webp",
     "width": 800,
@@ -874,6 +880,12 @@
     "width": 800,
     "height": 1035,
     "alt": "3rd grade sight words tracing worksheet with Dolch third grade words like about, better, bring to trace on handwriting lines"
+  },
+  "telling-time": {
+    "src": "/previews/telling-time-worksheet-half-hour.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Free telling time worksheet: nine analog clocks showing times to the half hour, with a box under each to write the time"
   },
   "ten-frames": {
     "src": "/previews/ten-frame-worksheet-make-10.webp",
