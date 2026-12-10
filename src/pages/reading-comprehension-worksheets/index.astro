@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Preview from '../../components/site/Preview.astro';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import ReadingSheets from '../../components/ReadingSheets.tsx';
+import { faqText } from '../../lib/seo';
+import { SITE } from '../../config';
+import { PASSAGES } from '../../lib/readingPassages';
+
+const url = new URL('/reading-comprehension-worksheets/', SITE.url).href;
+const title = `Reading Comprehension Worksheets (Free) | ${SITE.name}`;
+const description = 'Free reading comprehension worksheets for Pre-K, kindergarten and 1st grade: short stories with questions, first-next-last and read-and-draw pages.';
+const count = PASSAGES['pre-k'].length + PASSAGES.kindergarten.length + PASSAGES['first-grade'].length;
+const kTitles = PASSAGES.kindergarten.slice(0, 4).map((p) => `"${p.title}"`).join(', ');
+
+const faqs = [
+  { q: 'What is reading comprehension?', a: 'Understanding what you read or hear: who is in the story, what happened, and in what order. Young kids practice it long before they can read on their own, by listening to a story and talking about it.' },
+  { q: 'Can a Pre-K child do reading comprehension worksheets?', a: 'Yes, as listening practice. You read the short story aloud and read each question, and your child answers by circling a picture. Pre-K pages never ask a child to read the story alone.' },
+  { q: 'How hard are the kindergarten stories?', a: 'They use mostly short, sound-it-out words like pig, mud and sun, plus common sight words like the, is and see. Each story is five short sentences, printed in big type.' },
+  { q: 'Do the worksheets have answer keys?', a: 'Yes. A small answer line at the bottom of every question and first-next-last page gives the answers for you, so checking takes a few seconds.' },
+  { q: 'Are these reading comprehension worksheets free?', a: `Yes. All ${count} stories, all three page types and all three levels are free, one page at a time. Members can also print all three pages for a story in one PDF.`, html: `Yes. All ${count} stories, all three page types and all three levels are free, one page at a time. <a href="/membership/">Members</a> can also print all three pages for a story in one PDF.` },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Reading comprehension worksheets (free generator)', url, learningResourceType: 'Worksheet', educationalLevel: ['Preschool', 'Kindergarten', 'Grade 1'], teaches: 'Reading and listening comprehension: recalling details, sequencing events, retelling a story', isAccessibleForFree: true, inLanguage: 'en-US', description },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Reading comprehension worksheets', item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })) },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Reading comprehension worksheets</span>
+    </nav>
+    <header class="pt-6 pb-8 max-w-3xl">
+      <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Reading comprehension worksheets</span></h1>
+      <p class="mt-4 text-lg text-muted">
+        Print free reading comprehension worksheets for Pre-K, kindergarten and 1st grade. Each page has a short story we wrote for
+        young kids, then questions to answer, three parts to put in order, or a picture to draw. Pick a level and a story, and print.
+      </p>
+    </header>
+
+    <div id="maker" class="scroll-mt-24">
+      <ReadingSheets client:load source="reading-comprehension" />
+    </div>
+    <Preview k="reading-comprehension" caption="Example: a kindergarten story with three questions." />
+
+    <article class="prose-tl max-w-[68ch] mt-14">
+      <p class="text-[1.15rem]!">
+        Reading comprehension means understanding a story: who is in it, what happened, and in what order. Kids build that skill
+        by listening and talking long before they read on their own, so these pages start with read-aloud stories and grow from there.
+      </p>
+
+      <h2>Three levels of reading comprehension worksheets</h2>
+      <ul>
+        <li><strong>Pre-K (read aloud):</strong> a three or four sentence story for you to read. Your child answers each question by circling one of three pictures.</li>
+        <li><strong>Kindergarten:</strong> five short sentences in big type, mostly sound-it-out words and early sight words, such as {kTitles}. Answers are short words to circle.</li>
+        <li><strong>1st grade:</strong> six to eight sentences with more detail. Three questions, plus one to answer in a full sentence on handwriting lines.</li>
+      </ul>
+
+      <h2>Three kinds of pages for every story</h2>
+      <ul>
+        <li><strong>Read and answer:</strong> three questions about who, what and where. The answers are printed small at the bottom for you.</li>
+        <li><strong>First, next, last:</strong> three sentences from the story, mixed up. Your child numbers them 1, 2 and 3, then draws the ending.</li>
+        <li><strong>Read and draw:</strong> a big box to draw the story. Kindergarten pages add a line to copy a word; 1st grade pages add a question to answer in writing.</li>
+      </ul>
+
+      <h2>How to help with reading comprehension at home</h2>
+      <p>
+        Read the story out loud first, even at the 1st grade level, then let your child read it back. Hearing it once takes the work
+        of sounding out off their plate, so they can think about what happened. Before the questions, ask "Who was in the story?" and
+        "What happened at the end?" Talking it through first makes the paper part easy.
+      </p>
+      <p>
+        If a kindergartner gets stuck on words, practice them on their own first. Our <a href="/sight-words/kindergarten/">kindergarten sight words</a> and
+        the <a href="/word-families/">word family worksheets</a> cover most of the words in these stories. Children who are still
+        learning letter sounds can start with <a href="/beginning-sounds-worksheets/">beginning sounds worksheets</a> instead.
+      </p>
+
+      <h2>When do kids start reading on their own?</h2>
+      <p>
+        Many kids begin reading short, simple sentences somewhere between 5 and 7, often during kindergarten or 1st grade, and
+        listening comprehension usually runs well ahead of reading. Kids develop at different speeds. If you have concerns, ask your
+        child's teacher or pediatrician.
+      </p>
+      <p>
+        Our <a href="/homeschool/kindergarten/">kindergarten homeschool curriculum</a> builds reading week by week, and the <a href="/program/">personalized program</a> writes
+        a new story starring your child each week, with pages themed on the things they love. Week 1 is free to try.
+      </p>
+
+      <h2>A 15-minute story routine</h2>
+      <ol>
+        <li><strong>3 minutes:</strong> read the story aloud while your child follows along with a finger.</li>
+        <li><strong>3 minutes:</strong> your child reads it back (or, in Pre-K, retells it in their own words).</li>
+        <li><strong>2 minutes:</strong> talk about it: who, what happened, and what they liked best.</li>
+        <li><strong>7 minutes:</strong> one worksheet. Check it together using the answer line at the bottom.</li>
+      </ol>
+    </article>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions about reading comprehension worksheets</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>

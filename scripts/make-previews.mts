@@ -22,6 +22,7 @@ import { buildThemeSheet } from '../src/lib/themeSheets';
 import { buildBeginningSoundsPage, BS_THEMES } from '../src/lib/beginningSounds';
 import { buildAllAboutMePage } from '../src/lib/allAboutMe';
 import { buildShapePage } from '../src/lib/shapes';
+import { buildReadingPage, RC_THEMES } from '../src/lib/readingComprehension';
 import { publishedThemes } from '../src/lib/pseoThemes';
 import { PRESETS, DEFAULT_SUBJECTS, buildSchedulePage, loadScheduleIcons } from '../src/lib/schedule';
 
@@ -211,6 +212,10 @@ jobs.push(render('all-about-me', 'all-about-me-worksheet-preschool', buildAllAbo
 
 jobs.push(render('shapes', 'tracing-shapes-worksheet-preschool', buildShapePage({ kind: 'trace-all', shape: 'circle', level: 'pre-k', paper: 'letter', credit: true, seed: 1 }),
   'Free tracing shapes worksheet for preschool: dashed circle, square, triangle and rectangle to trace, with each shape name to trace'));
+
+await loadThemeIcons(RC_THEMES(), (u) => readFile(path.join(ROOT, 'public', u), 'utf8'));
+jobs.push(render('reading-comprehension', 'reading-comprehension-worksheet-kindergarten', buildReadingPage({ kind: 'questions', level: 'kindergarten', story: 0, paper: 'letter', credit: true }),
+  'Free kindergarten reading comprehension worksheet: a short story about a pig and a hen, three questions to circle, and a box to draw the story'));
 
 const sizes = await Promise.all(jobs);
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));
