@@ -374,3 +374,7 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 - Both use a new generic maker, `src/components/SimpleSheets.tsx` (thin wrappers `TimeSheets.tsx`, `MoneySheets.tsx`). QA script `scripts/qa/render-time-money.mts` renders all 192 page combinations and checks text fits.
 - Keywords (Ubersuggest US): telling time worksheets 5,400 / SD 36, clock worksheets 2,400 / 24, money worksheets 3,600 / 27.
 - Linked from the Worksheets menu, `/math-worksheets/kindergarten/`, llms.txt. Previews `telling-time-worksheet-half-hour.webp`, `counting-coins-worksheet.webp`.
+## 2026-12-10: How to start homeschooling guide
+- New guide `/learn/how-to-start-homeschooling/`: six steps (check your state's rules, decide why, pick one plan, short schedule, small space, ease in over a month), what to skip, five FAQs. State rules described as varying, pointing to the state education department and HSLDA's state law pages; no state-specific claims. About 1,100 words.
+- Keywords (Ubersuggest US): how to start homeschooling 1,300 / SD 34 (CPC $14.84), homeschool requirements by state 2,400 / 31, homeschool schedule 1,600 / 34.
+- Links the homeschool plans, kindergarten plan, schedule maker and reading comprehension. Linked from `/homeschool/` and llms.txt.
