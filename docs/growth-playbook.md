@@ -72,3 +72,12 @@ Every item is labeled `"side": "free"` or `"side": "program"` in the queue. Good
 Never queue a free multi-week pack, a free bundle of several pages, or anything that makes weeks 2 to 36 printable without the membership.
 
 Prefer items where the main keyword has real volume and SD under about 35. Mark anything that changes pricing, adds AI, adds a faith-based track, or touches payments as `needs-approval`.
+
+## Site lessons check (added 2026-12-11 by Jesse; every run)
+
+Jesse kept fixing the same things by hand after builds. Those fixes are rules in the private repo `Jesse3L/site-lessons`, and every run follows them.
+
+1. At the start of the run, attach `Jesse3L/site-lessons` with read access (add_repo), clone it to `/home/claude/site-lessons`, and read `LESSONS.md`. Its rules apply on top of this playbook; where they conflict, the stricter rule wins, and this playbook's protections for prices, checkout, forms and SEO always win.
+2. With the other checks, run `node /home/claude/site-lessons/scripts/check-text.mjs <built folder>` and `node /home/claude/site-lessons/scripts/check-mobile.mjs <local url> <new or changed paths>` (setup in its HOW-IT-WORKS.md). A FAIL on a new or changed page is a failed check: fix it like any other. FAILs on pages this run didn't touch are not this run's job; list up to 3 under "Worth Jesse's look".
+3. Add one line to the PR description and the final message: `Lessons check: all pass`, or which rules failed and why.
+4. Never edit `site-lessons` from a scheduled run. Only fixes Jesse asks for in chat become lessons.
