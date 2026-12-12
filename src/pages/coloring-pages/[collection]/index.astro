@@ -7,6 +7,8 @@ import extra from '../../../data/coloring-extra.json';
 import CollectionDownloadAll from '../../../components/CollectionDownloadAll.tsx';
 import ThemeFreeWeekCard, { COLORING_THEMES } from '../../../components/site/ThemeFreeWeekCard.tsx';
 import { publishedThemes } from '../../../lib/pseoThemes';
+import ChristmasBookCard from '../../../components/site/ChristmasBookCard.tsx';
+import { XMAS_CARD_COLLECTIONS, christmasCardProps } from '../../../lib/christmasCard';
 
 export function getStaticPaths() {
   return getCollections().map((c) => ({ params: { collection: c.slug }, props: { c } }));
@@ -15,6 +17,7 @@ const { c } = Astro.props;
 // Matching themed worksheet page (pseo/data/themes.json), when this collection's theme has one.
 const sheets = COLORING_THEMES[c.slug] && publishedThemes().find((r) => r.theme === COLORING_THEMES[c.slug].theme);
 const n = c.pages.length;
+const xmas = XMAS_CARD_COLLECTIONS.includes(c.slug) ? christmasCardProps() : null;
 const title = c.slug === 'simple-coloring-pages'
   ? `Simple Coloring Pages for Toddlers (Free) | ${SITE.name}`
   : fitTitle(`Free Printable ${c.title}`, []);
@@ -128,6 +131,8 @@ const schema = [
       <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">{c.title}</span></h1>
       <p class="mt-4 text-lg text-muted leading-relaxed">{c.intro}</p>
     </header>
+
+    {xmas && <div class="mb-8 max-w-4xl"><ChristmasBookCard client:load thumbs={xmas.thumbs} count={xmas.count} /></div>}
 
     {c.pages.length >= 4 && (
       <div class="mb-8 max-w-4xl"><CollectionDownloadAll client:visible slug={c.slug} title={c.title} pages={c.pages.map((p) => ({ src: p.src, title: p.title }))} /></div>

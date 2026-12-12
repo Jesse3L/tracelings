@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useMember } from '../lib/member';
 import { trackEvent } from '../lib/track';
+import { bookForCollection, ownedBookToken } from '../lib/coloringBook';
 
 // Color a coloring page on a phone, tablet or computer instead of printing it (members only).
 // Two tools: Fill (tap a space and it fills, made for small fingers) and Crayon (draw with a finger, stylus or mouse).
@@ -250,23 +251,33 @@ function Board(props: { src: string; title: string; slug: string; onClose: () =>
   );
 }
 
-/** The "Color on screen" button for a coloring page. Members open the coloring board; everyone else sees what it is. */
-export default function ColorOnScreen(props: { src: string; slug: string; title: string }) {
+/** The "Color on screen" button for a coloring page. Members, and buyers of a coloring book that holds this page (on
+ *  this device), open the coloring board; everyone else sees what it is and where to get it. */
+export default function ColorOnScreen(props: { src: string; slug: string; title: string; collection?: string }) {
   const member = useMember();
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState(false);
+  const [bookOwned, setBookOwned] = useState(false);
+  const book = props.collection ? bookForCollection(props.collection) : undefined;
+  useEffect(() => { if (book) setBookOwned(Boolean(ownedBookToken(book.id))); }, [book?.id]);
+  const can = member.member || bookOwned;
   const click = () => {
-    trackEvent('color_on_screen_click', { page: props.slug, member: member.member ? 'yes' : 'no' });
-    if (member.member) setOpen(true); else setNote(true);
+    trackEvent('color_on_screen_click', { page: props.slug, member: member.member ? 'yes' : bookOwned ? 'book' : 'no' });
+    if (can) setOpen(true); else setNote(true);
   };
   return (
     <div class="rounded-xl border border-hairline bg-badge p-5">
       <p class="text-[15px] font-bold text-ink">No printer? Color it on screen.</p>
       <p class="mt-1 text-[14px] leading-snug text-body-ink">Tap to fill or draw with a finger on a tablet, phone or computer, then save the picture.</p>
       <button type="button" onClick={click} disabled={!member.loaded} class="btn-pencil mt-3 w-full px-5 py-3 text-[17px] disabled:opacity-60">
-        {!member.loaded ? 'Loading…' : member.member ? '🖍️ Color on screen' : '🖍️ Color on screen (members)'}
+        {!member.loaded ? 'Loading…' : can ? '🖍️ Color on screen' : book ? "🖍️ Color on screen (in the $5 book)" : '🖍️ Color on screen (members)'}
       </button>
-      {note && (
+      {note && book && (
+        <p class="mt-3 text-[14px] leading-snug text-body-ink" role="status">
+          This page is in our <a href={book.path} class="font-bold text-link underline underline-offset-4">{book.title} ($5)</a>. Buy the book once and every page in it can be colored on screen, plus one PDF with your child’s name on the cover. Members already have it: <a href="/account/" class="text-link underline underline-offset-4">sign in</a>. The PDF above stays free.
+        </p>
+      )}
+      {note && !book && (
         <p class="mt-3 text-[14px] leading-snug text-body-ink" role="status">
           Coloring on screen is part of the <a href="/membership/" class="font-bold text-link underline underline-offset-4">Tracelings at Home membership</a>, along with personalized homeschool weeks you can teach on a tablet. Already a member? <a href="/account/" class="text-link underline underline-offset-4">Sign in</a>. The PDF above stays free.
         </p>

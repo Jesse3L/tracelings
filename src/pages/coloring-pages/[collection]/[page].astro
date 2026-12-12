@@ -7,12 +7,15 @@ import { getCollections } from '../../../lib/coloring-data';
 import { fitTitle } from '../../../lib/seo';
 import extra from '../../../data/coloring-extra.json';
 import ThemeFreeWeekCard, { COLORING_THEMES } from '../../../components/site/ThemeFreeWeekCard.tsx';
+import ChristmasBookCard from '../../../components/site/ChristmasBookCard.tsx';
+import { XMAS_CARD_COLLECTIONS, christmasCardProps } from '../../../lib/christmasCard';
 
 export function getStaticPaths() {
   return getCollections().flatMap((c) => c.pages.map((p, i) => ({ params: { collection: c.slug, page: p.slug }, props: { c, i } })));
 }
 const { c, i } = Astro.props;
 const p = c.pages[i];
+const xmas = XMAS_CARD_COLLECTIONS.includes(c.slug) ? christmasCardProps() : null;
 const related = c.pages.filter((_, j) => j !== i).slice(0, 4);
 const all = getCollections();
 const ci = all.findIndex((o) => o.slug === c.slug);
@@ -45,8 +48,9 @@ const schema = [
         <h1 class="text-[1.9rem] sm:text-[2.3rem] font-bold leading-tight text-balance">{p.title}</h1>
         <p class="mt-4 text-[1.075rem] leading-relaxed text-body-ink">{p.description}</p>
         <div class="mt-6"><ColoringDownload client:load src={p.src} slug={p.slug} title={p.title} /></div>
-        <div class="mt-4"><ColorOnScreen client:visible src={p.view} slug={p.slug} title={p.title} /></div>
+        <div class="mt-4"><ColorOnScreen client:visible src={p.view} slug={p.slug} title={p.title} collection={c.slug} /></div>
         <p class="mt-4 text-[14px] text-muted">Free for personal and classroom use.</p>
+        {xmas && <div class="mt-6"><ChristmasBookCard client:load thumbs={xmas.thumbs} count={xmas.count} compact /></div>}
       </div>
     </div>
 

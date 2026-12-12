@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import ColoringBookShop from '../../components/ColoringBookShop.tsx';
+import { SITE } from '../../config';
+import { getCollections } from '../../lib/coloring-data';
+import { COLORING_BOOKS } from '../../lib/coloringBook';
+import { faqText } from '../../lib/seo';
+
+const book = COLORING_BOOKS.christmas;
+const all = getCollections();
+const pages = book.collections.flatMap((slug) => {
+  const c = all.find((o) => o.slug === slug);
+  return c ? c.pages.map((p) => ({ ...p, collection: slug })) : [];
+});
+const n = pages.length;
+const pick = (slug: string) => pages.find((p) => p.slug === slug) ?? pages[0];
+const fan = [pick('christmas-tree-coloring-page'), pick('santa-claus-coloring-page'), pick('reindeer-coloring-page')];
+const path = book.path;
+const url = new URL(path, SITE.url).href;
+const price = (book.cents / 100).toFixed(2);
+const title = `Christmas Coloring Book for Kids: ${n + 1} Pages, $5 | ${SITE.name}`;
+const description = `A printable Christmas coloring book with ${n} pages and a cover with your child's name. Color it on paper or on an iPad. One-time $5.`;
+
+const faqs = [
+  { q: 'What do I get for $5?', a: `One PDF with ${n} Christmas and winter coloring pages (Santa, reindeer, the tree, gingerbread, snowmen and more) and a cover with your child's name in big bubble letters. You can also color every page on an iPad, tablet or phone.` },
+  { q: 'How does coloring on the iPad work?', a: 'Open any page of the book on the iPad and tap “Color on screen”. Kids tap a space to fill it with color, or switch to the crayon and draw with a finger or an Apple Pencil. They can save the finished picture when they're done.' },
+  { q: 'I bought it on my phone. How do I open it on the iPad?', a: 'Open the link in your receipt email on the iPad. The book and the on-screen coloring work there too.' },
+  { q: 'Can I make a cover for each of my kids?', a: 'Yes. Type a different name and download again. Print the book as many times as you like for the kids in your house or your classroom.' },
+  { q: 'Is anything mailed to me?', a: 'No. It is a printable PDF that downloads right away. Print it at home on US Letter or A4 paper.' },
+  { q: 'Is this a subscription?', a: 'No. It is a one-time $5 payment and nothing renews. Members of Tracelings at Home already have the book with their membership.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: book.title, description, url,
+    image: SITE.url + fan[0].thumb,
+    brand: { '@type': 'Brand', name: SITE.name },
+    offers: { '@type': 'Offer', price, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Coloring Pages', item: SITE.url + '/coloring-pages/' },
+    { '@type': 'ListItem', position: 3, name: book.title, item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })) },
+];
+---
+<Base title={title} description={description} schema={schema} ogImage={fan[0].src}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/coloring-pages/" class="hover:text-ink">Coloring pages</a> <span aria-hidden="true">/</span> <span aria-current="page">{book.title}</span>
+    </nav>
+
+    <div class="pt-6 grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start">
+      <div>
+        <h1 class="text-[2rem] sm:text-[2.75rem] font-bold"><span class="ruled">A Christmas coloring book with your child's name on the cover</span></h1>
+        <p class="mt-4 text-[1.075rem] leading-relaxed text-body-ink">
+          {n} pages of Santa, reindeer, gingerbread, stockings and snowmen in one printable PDF, for $5.
+          Print it for the kids' table, or let them color it on the iPad with a finger or a stylus.
+        </p>
+        <div class="mt-6 lg:max-w-[460px]">
+          <ColoringBookShop client:load bookId={book.id} pages={pages.map((p) => ({ src: p.src, title: p.title }))} />
+        </div>
+      </div>
+
+      <figure class="table-band rounded-[20px] p-6 sm:p-10 order-first lg:order-none" aria-label="Three pages from the Christmas coloring book">
+        <div class="fan is-open mx-auto max-w-[480px]">
+          <div class="fan-sheet" style="top:0;right:0;width:58%;transform:rotate(5deg) translate(2%,2%)">
+            <span class="fan-tab is-paid">In the book</span>
+            <img src={fan[1].thumb} alt={fan[1].alt} width="440" height="584" loading="eager" class="w-full h-auto" />
+          </div>
+          <div class="fan-sheet" style="top:14%;left:0;width:56%;transform:rotate(-6deg) translate(-2%,0)">
+            <img src={fan[2].thumb} alt={fan[2].alt} width="440" height="584" loading="eager" class="w-full h-auto" />
+          </div>
+          <div class="fan-sheet" style="bottom:-6%;left:22%;width:56%;transform:rotate(-1.5deg)">
+            <span class="fan-tab is-paid">Color it on the iPad</span>
+            <img src={fan[0].thumb} alt={fan[0].alt} width="440" height="584" loading="eager" fetchpriority="high" class="w-full h-auto" />
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <section class="mt-16 sm:mt-24" aria-labelledby="inside">
+      <h2 id="inside" class="text-[1.7rem] sm:text-[2rem] font-bold">Every page in the book</h2>
+      <p class="mt-2 max-w-[62ch] text-muted">Tap a page to see it big. After you buy, the same page has a “Color on screen” button for the iPad.</p>
+      <ul class="mt-6 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+        {pages.map((p, i) => (
+          <li>
+            <a href={`/coloring-pages/${p.collection}/${p.slug}/`} class="group block">
+              <span class="block sheet-frame overflow-hidden group-hover:border-rule">
+                <img src={p.thumb} alt={p.alt} width="440" height="584" loading={i < 7 ? 'eager' : 'lazy'} decoding="async" class="w-full h-auto" />
+              </span>
+              <span class="mt-1.5 block text-[14px] leading-snug text-ink group-hover:underline decoration-rule underline-offset-4">{p.title.replace(/ Coloring Page$/i, '')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-16 sm:mt-24 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-start">
+      <div class="prose-tl">
+        <h2>Want a story too?</h2>
+        <p>The <a href="/personalized-christmas-book/">personalized Christmas storybook</a> puts your child in a Christmas story with Pip the reindeer and Flake the snowman. It's also $5, and its pictures are line art to color.</p>
+        <p>Only need one or two pages? Every page here is free to print one at a time from our <a href="/coloring-pages/christmas-coloring-pages/">Christmas coloring pages</a>.</p>
+      </div>
+      <div>
+        <h2 class="text-[1.7rem] font-bold">Questions</h2>
+        <div class="mt-4 divide-y divide-hairline border-y border-hairline">
+          {faqs.map((f) => (
+            <details class="group py-4">
+              <summary class="cursor-pointer list-none flex justify-between gap-4 font-bold text-[1.075rem] text-ink">{f.q}<span aria-hidden="true" class="shrink-0 self-start text-muted group-open:rotate-45 transition-transform">+</span></summary>
+              <p class="mt-3 mb-0 text-body-ink leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
