@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-12",
   "items": [
     {
       "id": 2,
@@ -296,7 +296,7 @@
     },
     {
       "id": 11,
-      "status": "todo",
+      "status": "published",
       "publishAfter": "2026-12-01",
       "primaryKeyword": "gingerbread man activities for preschool",
       "volume": 260,
@@ -308,7 +308,10 @@
         "/number-tracing/1-10/",
         "/coloring-pages/christmas-coloring-pages/"
       ],
-      "season": "christmas"
+      "season": "christmas",
+      "slug": "gingerbread-man-activities-for-preschool",
+      "publishedOn": "2026-12-12",
+      "source": "backlog"
     },
     {
       "id": 13,
@@ -907,6 +910,23 @@
         "/coloring-pages/"
       ],
       "season": "mothers-day",
+      "source": "ubersuggest"
+    },
+    {
+      "id": 58,
+      "status": "todo",
+      "publishAfter": "2027-01-05",
+      "primaryKeyword": "valentine crafts for preschoolers",
+      "volume": 6600,
+      "sd": 25,
+      "workingTitle": "Valentine Crafts for Preschoolers With Their Name on Them",
+      "angle": "Simple valentine crafts (paper heart name banner, handprint heart, torn paper card) each with a trace-the-name step; supplies and 3 vs 5 year old notes.",
+      "linkTo": [
+        "/name-tracing/",
+        "/coloring-pages/valentines-day-coloring-pages/",
+        "/name-coloring-pages/"
+      ],
+      "season": "valentines",
       "source": "ubersuggest"
     }
   ]

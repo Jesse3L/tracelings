@@ -385,3 +385,6 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 - QA: `scripts/qa/render-cut-paste.mts` renders 144 pages (every kind, level, paper, 12 seeds) and checks text and cut lines stay inside the margins.
 - Keywords (Ubersuggest US): cut and paste worksheets 2,900 / SD 20; for kindergarten 880; for preschool 720.
 - Linked from the Worksheets menu, `/worksheets/`, `/beginning-sounds-worksheets/`, llms.txt. Preview `cut-and-paste-worksheet-sort.webp`.
+
+## 2026-12-12: Gingerbread man activities for preschool
+- Published "Gingerbread Man Activities for Preschool: Story, Letters and Counting" at https://tracelings.com/learn/gingerbread-man-activities-for-preschool/. Keyword: gingerbread man activities for preschool (260/mo US, SD 25; Dec 2025 peak 1,600). Source: backlog item 11.
