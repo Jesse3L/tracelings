@@ -1,5 +1,7 @@
 # Email (Resend)
 
+**No personal name, ever (Jesse, Dec 12, 2026):** Jesse's name must not appear anywhere in a Tracelings email. Sign every email "The Tracelings team" (the template sign-offs do this). Weekly content files and new templates must not add a name either.
+
 How Tracelings email works, for future sessions.
 
 - **Provider:** Resend. Sends from `hello@tracelings.com` (tracelings.com is verified in Resend). Plan: free marketing tier (1,000 contacts, 3 segments; Resend's own "General" segment uses one).

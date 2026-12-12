@@ -82,7 +82,7 @@ function blockHtml(b: Block, e: Email): string {
       + `<p style="margin:8px 0 0;font-family:${FONT};font-size:14px;line-height:1.45;color:${C.muted};">${esc(pic.caption)}</p></td>`).join('');
     return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:4px -6px 20px;"><tr>${cells}</tr></table>`;
   }
-  return `<p style="${P}margin-top:8px;">Jesse at Tracelings</p>`;
+  return `<p style="${P}margin-top:8px;">The Tracelings team</p>`;
 }
 
 function blockText(b: Block, e: Email): string {
@@ -92,7 +92,7 @@ function blockText(b: Block, e: Email): string {
   if ('list' in b) return b.list.map((li) => `- ${inlineText(li, e.medium, e.campaign)}`).join('\n');
   if ('button' in b) return `${b.button.label}: ${link(b.button.path, e.medium, e.campaign)}`;
   if ('pictures' in b) return b.pictures.map((p) => `[Picture: ${p.alt}]`).join('\n');
-  return 'Jesse at Tracelings';
+  return 'The Tracelings team';
 }
 
 function render(e: Email): EmailContent {
@@ -292,7 +292,7 @@ function sectionHtml(s: PlaySection, e: PlayEmail): string {
     case 'note':
       return row(`<p style="margin:0;font-family:${FONT};font-size:14px;line-height:1.55;color:${PLAY.muted};text-align:center;">${inlineHtml(s.body, e.medium, e.campaign)}</p>`, '14px 32px');
     case 'sign':
-      return row(`<div style="text-align:center;">${confetti()}<p style="margin:14px 0 0;font-family:${HEAD};font-size:20px;font-weight:700;color:${PLAY.ink};">Happy coloring!</p><p style="margin:4px 0 0;font-family:${FONT};font-size:16px;color:${PLAY.body};">Jesse at Tracelings</p></div>`, '18px 32px 30px', '#ffffff', 'border-radius:0 0 24px 24px;');
+      return row(`<div style="text-align:center;">${confetti()}<p style="margin:14px 0 0;font-family:${HEAD};font-size:20px;font-weight:700;color:${PLAY.ink};">Happy coloring!</p><p style="margin:4px 0 0;font-family:${FONT};font-size:16px;color:${PLAY.body};">The Tracelings team</p></div>`, '18px 32px 30px', '#ffffff', 'border-radius:0 0 24px 24px;');
   }
 }
 
@@ -311,7 +311,7 @@ function sectionText(s: PlaySection, e: PlayEmail): string {
     case 'blank': return [s.title.toUpperCase(), ...s.steps.map((st) => `- ${st.title}: ${t(st.body)}`)].join('\n');
     case 'forward': return `Know a family who would like these? Forward this email or send them to ${link('/coloring-pages/', e.medium, e.campaign)}. Every page is free to print.`;
     case 'note': return t(s.body);
-    case 'sign': return 'Happy coloring!\nJesse at Tracelings';
+    case 'sign': return 'Happy coloring!\nThe Tracelings team';
   }
 }
 
