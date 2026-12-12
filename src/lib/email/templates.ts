@@ -795,6 +795,33 @@ export function xmasBookB(): EmailContent {
   });
 }
 
+// ---------- Christmas coloring book broadcast (Dec 2026) ----------
+// The $5 Christmas coloring book (/christmas-coloring-book/): 28 Christmas and winter pages plus a cover with the
+// child's name, colorable on a tablet. Families only. Sent once, after Jesse approves the test copy.
+
+export function xmasColoringBook(): EmailContent {
+  return renderPlay({
+    subject: "A Christmas coloring book with your child's name on the cover", preview: '28 pages for $5, and they can color it on the iPad too.',
+    medium: 'broadcast', campaign: 'xmas-coloring-book', why: WHY_LIST,
+    sections: [
+      { kind: 'hero', kicker: 'New for Christmas', title: 'A Christmas coloring book with their name on the cover', image: { src: '/email/christmas-coloring-book-hero.jpg', alt: 'Three pages from the Christmas coloring book: a reindeer, a Christmas tree and Santa, ready to color' } },
+      { kind: 'text', paras: [
+        'Hi there,',
+        'Lots of you have been printing our Christmas coloring pages, so we put them together into one book.',
+        'The **Tracelings Christmas Coloring Book** has 28 pages of Santa, reindeer, gingerbread, stockings and snowmen, plus a cover with your child\'s name in big bubble letters. It\'s one PDF, ready to print for the kids\' table or a quiet afternoon at home.',
+      ] },
+      { kind: 'spotlight', tint: 'mint', kicker: 'No printer?', title: 'Color it on the iPad', paras: [
+        'Kids can color every page on an iPad, tablet or phone with a finger or a stylus. Open the link in your receipt on the tablet and the pages are ready there too.',
+      ], image: { src: '/email/color-on-screen-phone.png', alt: 'A coloring page being colored in on a phone screen', width: 140 } },
+      { kind: 'offer', kicker: '$5, one time', title: 'Get the Christmas coloring book', paras: [
+        'Print it as many times as you like, and make a cover for each child. It downloads right away, so there is no shipping to wait on.',
+      ], button: { label: 'Get the Christmas coloring book', path: '/christmas-coloring-book/' }, small: 'The name stays on your device. Nothing renews.' },
+      { kind: 'note', body: 'Want a story too? Our [personalized Christmas storybook](/personalized-christmas-book/) puts your child in a story with Pip the reindeer and Flake the snowman. It\'s also $5.' },
+      { kind: 'sign' },
+    ],
+  });
+}
+
 // ---------- weekly email (from Nov 2026) ----------
 // One email a week to families (`prospects`), built from a content file in src/data/weekly/<Sunday>.json that a
 // scheduled task writes each week: a short note, the free printables worth printing this week, one paid offer
@@ -916,7 +943,7 @@ export function weeklyProblems(c: Partial<WeeklyContent>): string[] {
   return out;
 }
 
-export type LaunchKey = 'launch-a' | 'launch-a-teacher' | 'launch-b' | 'launch-c' | 'xmas-book-a' | 'xmas-book-b';
+export type LaunchKey = 'launch-a' | 'launch-a-teacher' | 'launch-b' | 'launch-c' | 'xmas-book-a' | 'xmas-book-b' | 'xmas-coloring-book';
 /** Built-in broadcast templates and the segment each one is meant for. */
 export const LAUNCH: Record<LaunchKey, { segment: 'prospects' | 'teachers'; build: () => EmailContent; name: string; sendAfterDays: number }> = {
   'launch-a': { segment: 'prospects', build: launchA, name: 'Launch A: program intro (families)', sendAfterDays: 0 },
@@ -925,6 +952,7 @@ export const LAUNCH: Record<LaunchKey, { segment: 'prospects' | 'teachers'; buil
   'launch-c': { segment: 'prospects', build: launchC, name: 'Launch C: offer (families)', sendAfterDays: 8 },
   'xmas-book-a': { segment: 'prospects', build: xmasBookA, name: 'Christmas storybook A: intro (families)', sendAfterDays: 0 },
   'xmas-book-b': { segment: 'prospects', build: xmasBookB, name: 'Christmas storybook B: reminder (families)', sendAfterDays: 9 },
+  'xmas-coloring-book': { segment: 'prospects', build: xmasColoringBook, name: 'Christmas coloring book (families)', sendAfterDays: 0 },
 };
 
 /** Every template by key, for previews, test sends and the Resend template sync. */
