@@ -11,7 +11,11 @@ function gitDates(root) {
     const out = run(['log', '--format=@%cI %H', '--name-only', '--no-renames', '--', 'src']);
     // In a shallow clone the oldest commit we can see claims every file it contains, so its dates mean nothing.
     const shallow = run(['rev-parse', '--is-shallow-repository']).trim() === 'true';
-    const boundary = shallow ? new Set(run(['rev-parse', '--shallow']).split('\n').filter(Boolean).map((l) => l.trim())) : new Set();
+    // The boundary commits are listed in .git/shallow (git has no rev-parse flag that prints them).
+    const shallowFile = path.resolve(root, run(['rev-parse', '--git-path', 'shallow']).trim());
+    const boundary = shallow && existsSync(shallowFile)
+      ? new Set(readFileSync(shallowFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean))
+      : new Set();
     let date = null, skip = false;
     for (const line of out.split('\n')) {
       if (line.startsWith('@')) { const [d, h] = line.slice(1).split(' '); date = d; skip = boundary.has(h); continue; }
