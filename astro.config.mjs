@@ -43,7 +43,7 @@ export default defineConfig({
   integrations: [
     preact(),
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.includes('/404') && !page.includes('/account/') && !page.includes('/class-pack/') && !page.includes('/support/thank-you'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/404') && !page.includes('/account/') && !page.includes('/class-pack/') && !page.includes('/support/thank-you') && !page.includes('/unlock/'),
       serialize: (item) => {
         const lastmod = lastmodFor(item.url);
         const { lastmod: _drop, ...rest } = item;
