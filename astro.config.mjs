@@ -38,6 +38,8 @@ function lastmodFor(url) {
 export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
+  // Dec 2026: the 26 single bubble letter pages were combined into /bubble-letters/ (Jesse approved Dec 17).
+  redirects: Object.fromEntries('abcdefghijklmnopqrstuvwxyz'.split('').map((l) => [`/bubble-letters/${l}/`, { status: 301, destination: '/bubble-letters/' }])),
   output: 'static',
   adapter: vercel(),
   integrations: [

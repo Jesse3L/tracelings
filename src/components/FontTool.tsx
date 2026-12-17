@@ -28,6 +28,8 @@ export default function FontTool(props: {
   /** Overrides the text box label and placeholder. */
   label?: string;
   placeholder?: string;
+  /** Read a single letter from the page hash (#letter-b) and on hash changes. */
+  hashPreset?: boolean;
 }) {
   const kind = props.kind;
   const [font, setFont] = useState<LoadedFont | null>(null);
@@ -53,12 +55,22 @@ export default function FontTool(props: {
 
   useEffect(() => {
     loadFont(kind === 'cursive' ? 'cursive' : 'bubble').then(setFont).catch(() => setFailed(true));
-    if (!props.preset) {
+    const fromHash = () => {
+      const m = props.hashPreset ? location.hash.match(/^#letter-([a-z])$/i) : null;
+      if (!m) return false;
+      setText(m[1].toUpperCase());
+      document.getElementById('generator')?.scrollIntoView({ block: 'start' });
+      return true;
+    };
+    if (!props.preset && !fromHash()) {
       try {
         const n = sessionStorage.getItem('tl-name');
         if (n) setText(n);
       } catch { /* storage unavailable */ }
     }
+    if (!props.hashPreset) return;
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
   }, []);
 
   const page: Page | null = useMemo(() => {

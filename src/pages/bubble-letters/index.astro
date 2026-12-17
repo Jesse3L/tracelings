@@ -3,15 +3,28 @@ import Base from '../../layouts/Base.astro';
 import FontTool from '../../components/FontTool.tsx';
 import { SITE } from '../../config';
 import letters from '../../data/letters.json';
+import previews from '../../data/previews.json';
+
+const prev = previews as Record<string, { src: string; width: number; height: number; alt: string }>;
+// Drawing notes: which parts of each capital to round off when you draw it by hand.
+const corners: Record<string, string> = {
+  A: 'the point at the top and the two feet', B: 'where the two bumps meet the straight back', C: 'the two open ends',
+  D: 'where the curve meets the straight back', E: 'the ends of the three arms', F: 'the ends of the two arms',
+  G: 'the open end and the little shelf', H: 'the four ends and where the crossbar meets the sides', I: 'the top and bottom of the line',
+  J: 'the top and the end of the hook', K: 'where the two slanted lines meet the back', L: 'the corner at the bottom',
+  M: 'the two peaks and the V in the middle', N: 'the two sharp turns', O: 'nothing, just keep the outline smooth',
+  P: 'where the bump meets the straight back', Q: 'the little tail', R: 'the bump and the leg that kicks out',
+  S: 'the two ends of the curve', T: 'the ends of the top bar and the bottom of the stem', U: 'the two tops',
+  V: 'the point at the bottom', W: 'the three points', X: 'the four ends and the crossing in the middle',
+  Y: 'where the two arms meet the stem', Z: 'the two sharp corners',
+};
 
 const title = `Printable Bubble Letters A-Z + Free Generator | ${SITE.name}`;
-const description = 'Free printable bubble letters A to Z, plus a bubble letter generator for any word or name. Big outlines to color, cut out or trace. Free PDF.';
+const description = 'Free printable bubble letters A to Z on one page: tap any letter to print it, or type a word or name. Big outlines to color, cut out or trace.';
 const url = new URL('/bubble-letters/', SITE.url).href;
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Bubble Letter Generator', url, applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     description: 'Type any word or name up to 24 characters and download it in big printable bubble letters, with or without shapes to color.' },
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Bubble letters A to Z', url, description,
-    hasPart: letters.map((l) => ({ '@type': 'LearningResource', name: `Bubble letter ${l.letter.toUpperCase()}`, url: `${SITE.url}/bubble-letters/${l.letter}/` })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
     { '@type': 'ListItem', position: 2, name: 'Bubble Letters', item: url },
@@ -25,22 +38,36 @@ const schema = [
     </nav>
     <header class="pt-6 pb-8 max-w-3xl">
       <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Printable bubble letters and a free bubble letter generator</span></h1>
-      <p class="mt-4 text-lg text-muted">Type any word or name to make it in bubble letters, or pick a single letter from A to Z below. Every page prints on Letter or A4.</p>
+      <p class="mt-4 text-lg text-muted">Tap any letter from A to Z to print it as one big outline, or type a word or name. Every page prints on Letter or A4.</p>
     </header>
 
-    <section aria-labelledby="generator">
-      <h2 id="generator" class="text-[1.6rem] font-bold">Bubble letter generator</h2>
-      <p class="mt-2 mb-6 text-muted max-w-[68ch]">Type a word or name, up to 24 letters. Keep the page plain for clean outlines, or add stars, hearts, flowers or bubbles around it.</p>
-      <FontTool client:load kind="coloring" source="bubble-letters" plainOption defaultTheme="plain" label="Word or name" placeholder="Type a word or name" />
+    <section aria-labelledby="a-to-z">
+      <h2 id="a-to-z" class="text-[1.6rem] font-bold">Printable bubble letters A to Z</h2>
+      <p class="mt-2 mb-6 text-muted max-w-[68ch]">One big letter per page. Tap a letter and it loads in the maker below, ready to print. Switch to lowercase or add shapes around it there.</p>
+      <ul class="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-7 lg:grid-cols-9">
+        {letters.map((l) => {
+          const p = prev[`bubble-${l.letter}`];
+          return (
+            <li>
+              <a href={`#letter-${l.letter}`} class="group block">
+                {p && (
+                  <span class="block aspect-[4/5] overflow-hidden rounded-sm border border-sheet-edge bg-white shadow-thumb-sm transition-transform group-hover:-translate-y-1">
+                    <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" class="block w-full h-auto" />
+                  </span>
+                )}
+                <span class="mt-2 block text-center font-bold text-ink underline decoration-rule decoration-2 underline-offset-4 group-hover:decoration-mid">{l.letter.toUpperCase()}<span class="sr-only"> bubble letter</span></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </section>
 
-    <h2 id="a-to-z" class="mt-14 text-[1.6rem] font-bold">Printable bubble letters A to Z</h2>
-    <p class="mt-2 mb-6 text-muted max-w-[68ch]">One big letter per page. Pick a letter to color, cut out or decorate.</p>
-    <ul class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-13 gap-2">
-      {letters.map((l) => (
-        <li><a href={`/bubble-letters/${l.letter}/`} class="block rounded-lg border border-hairline bg-white py-4 text-center text-3xl font-bold text-ink hover:border-rule">{l.letter.toUpperCase()}<span class="sr-only"> bubble letter</span></a></li>
-      ))}
-    </ul>
+    <section class="mt-14 scroll-mt-6" id="generator" aria-labelledby="generator-title">
+      <h2 id="generator-title" class="text-[1.6rem] font-bold">Bubble letter maker</h2>
+      <p class="mt-2 mb-6 text-muted max-w-[68ch]">Type one letter, a word or a name, up to 24 letters. Keep the page plain for clean outlines, or add stars, hearts, flowers or bubbles around it.</p>
+      <FontTool client:load kind="coloring" source="bubble-letters" plainOption defaultTheme="plain" hashPreset label="Letter, word or name" placeholder="Type a letter or a name" />
+    </section>
 
     <article class="prose-tl max-w-[68ch] mt-12">
       <p class="text-[1.15rem]!">
@@ -61,6 +88,28 @@ const schema = [
         direction you would write the letter, then do the same with a crayon, staying between the lines. The wide outline gives little hands
         room to wobble while they learn the shape. When that feels easy, move on to dotted <a href="/letter-tracing/">letter tracing worksheets</a> with starting dots and handwriting lines.
       </p>
+      <h2>How to draw bubble letters by hand</h2>
+      <ol>
+        <li>Lightly write the letter in pencil, a little smaller than you want it. This is the skeleton.</li>
+        <li>Draw an outline around the whole letter, keeping about a finger's width of space on every side.</li>
+        <li>Round off the sharp parts (the table below says which ones for each capital).</li>
+        <li>If the letter has a closed hole, like A, B, D, O, P, Q and R, draw a small rounded shape inside so the hole stays open. Then erase the pencil skeleton.</li>
+      </ol>
+      <p>Lowercase letters work the same way. Lowercase a, b, d, e, g, o, p and q have a hole too. Thick markers make the outline easier to see, and a bigger gap makes a puffier letter.</p>
+    </article>
+    <div class="max-w-[68ch] mt-6 overflow-x-auto">
+      <table class="w-full text-left text-[15px]">
+        <caption class="sr-only">What to round off on each capital bubble letter</caption>
+        <thead><tr class="border-b border-hairline"><th scope="col" class="py-2 pr-4">Letter</th><th scope="col" class="py-2">Round off</th></tr></thead>
+        <tbody>
+          {letters.map((l) => {
+            const U = l.letter.toUpperCase();
+            return <tr class="border-b border-hairline"><th scope="row" class="py-2 pr-4 font-bold"><a href={`#letter-${l.letter}`} class="text-link underline underline-offset-4">{U}</a></th><td class="py-2 text-muted">{corners[U]}</td></tr>;
+          })}
+        </tbody>
+      </table>
+    </div>
+    <article class="prose-tl max-w-[68ch] mt-12">
       <h2>Whole names in bubble letters</h2>
       <p>For a full name on one page, with stars, hearts or flowers around it, use the <a href="/name-coloring-pages/">name coloring page maker</a>. To practice writing the same letters, try our <a href="/letter-tracing/">letter tracing worksheets</a>, or make a <a href="/name-tracing/">trace your name worksheet</a> with the same name in dotted letters.</p>
     </article>
