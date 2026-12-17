@@ -50,6 +50,26 @@ const schema = [
     </HeroTracer>
   </section>
 
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 -mt-4 pb-10 sm:mt-0 sm:pb-12" aria-labelledby="start-h">
+    <h2 id="start-h" class="sr-only">The two most printed worksheets</h2>
+    <div class="grid gap-3 sm:gap-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <a href="/name-tracing/" class="group grid grid-cols-[56px_minmax(0,1fr)] sm:grid-cols-[96px_minmax(0,1fr)] items-center gap-4 sm:gap-5 rounded-[20px] bg-white p-3 sm:p-5 ring-1 ring-hairline hover:ring-rule">
+        {thumb('name-tracing') && <img src={thumb('name-tracing')} alt="" width="96" height="124" loading="lazy" class="w-14 sm:w-24 h-auto -rotate-3 rounded-sm border border-sheet-edge bg-white shadow-thumb transition-transform group-hover:rotate-0" />}
+        <span>
+          <span class="block font-bold text-xl text-ink underline decoration-rule decoration-2 underline-offset-4 group-hover:decoration-mid">Name tracing worksheets</span>
+          <span class="mt-1.5 hidden sm:block text-muted leading-relaxed">Type any name, see the sheet as you type, print it in one tap. Capital first, ALL CAPS or lowercase.</span>
+        </span>
+      </a>
+      <a href="/letter-tracing/" class="group grid grid-cols-[56px_minmax(0,1fr)] sm:grid-cols-[96px_minmax(0,1fr)] items-center gap-4 sm:gap-5 rounded-[20px] bg-white p-3 sm:p-5 ring-1 ring-hairline hover:ring-rule">
+        {thumb('letter-a') && <img src={thumb('letter-a')} alt="" width="96" height="124" loading="lazy" class="w-14 sm:w-24 h-auto rotate-2 rounded-sm border border-sheet-edge bg-white shadow-thumb transition-transform group-hover:rotate-0" />}
+        <span>
+          <span class="block font-bold text-xl text-ink underline decoration-rule decoration-2 underline-offset-4 group-hover:decoration-mid">Letter tracing A to Z</span>
+          <span class="mt-1.5 hidden sm:block text-muted leading-relaxed">Every letter, capital and lowercase, with a preview of each sheet. Print the whole alphabet at once.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <InterestPicker spot="home-picker" />
 
   <WeekShelf spot="home-shelf" />
@@ -100,9 +120,9 @@ const schema = [
 
   <section id="tools" class="mx-auto max-w-6xl px-4 sm:px-6 pt-16">
     <h2 class="text-[1.9rem] font-bold">Free printable tools</h2>
-    <p class="mt-2 text-muted">Every tool is free to print, and the name you type stays on your device.</p>
+    <p class="mt-2 text-muted">Every tool is free to print, and the name you type stays on your device. Name and letter tracing are at the top of the page.</p>
     <ul class="mt-8 grid gap-x-10 gap-y-2 sm:grid-cols-2">
-      {tools.map((t) => {
+      {tools.filter((t) => t.href !== '/name-tracing/' && t.href !== '/letter-tracing/').map((t) => {
         const src = t.img ?? thumb(t.k);
         return (
           <li>
