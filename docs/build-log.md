@@ -398,3 +398,7 @@ Google had not crawled 17 of the 26 single bubble letter pages (61% shared text,
 ## 2026-12-17: Letter and number tracing singles get their own facts
 
 From the approved keep/improve/combine list. Each letter page now has "About the letter X" (vowel or consonant, where the lowercase letter sits on the lines, same or different shape in capital and lowercase, and the lowercase letters formed the same way, linked). Each number page has "Ways to show N" (ten frame, tally marks, number word, before and after, odd or even, and the pair that makes 10). Shared text with the closest sibling went from about 42% to 41% (letters) and 41% to 36% (numbers); hand-written content per page would lower it further.
+
+## 2026-12-17: 133 single coloring pages hidden from Google
+
+Jesse chose (Dec 17) to keep the 133 single coloring pages Google never crawled live for members, downloads, Color on screen and emails, but to noindex them and take them out of the sitemap. The list is src/data/coloring-noindex.json; remove a path to offer that page to Google again. Sitemap went from 393 to 260 URLs. The 47 single coloring pages already indexed are unchanged.
