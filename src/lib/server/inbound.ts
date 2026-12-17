@@ -35,7 +35,42 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /** "Jane Doe <jane@x.com>" or "jane@x.com" -> "jane@x.com" */
 const addressOf = (s: string) => (s.match(/<([^>]+)>/)?.[1] ?? s).trim();
 
-export async function forwardReceived(emailId: string): Promise<'forwarded' | 'skipped'> {
+// Fake bank alerts. The From name says a bank or card company but the address is someone else's domain, or the
+// subject is a classic account-scare line and the mail failed every sender check (SPF, DKIM, DMARC). These are not
+// forwarded; they stay in Resend's received list (Emails > Receiving) so nothing is deleted.
+const BRANDS: { name: RegExp; domains: string[] }[] = [
+  { name: /american\s*express|\bamex\b/i, domains: ['americanexpress.com', 'aexp.com', 'amex.com', 'welcome.americanexpress.com'] },
+  { name: /credit\s*one/i, domains: ['creditonebank.com'] },
+  { name: /capital\s*one/i, domains: ['capitalone.com'] },
+  { name: /^chase$|chase\s*(bank|card|alerts?|online|sapphire|freedom)|jp\s*morgan/i, domains: ['chase.com', 'jpmorgan.com', 'jpmchase.com'] },
+  { name: /wells\s*fargo/i, domains: ['wellsfargo.com'] },
+  { name: /bank\s*of\s*america/i, domains: ['bankofamerica.com', 'bofa.com'] },
+  { name: /\bciti(bank)?\b/i, domains: ['citi.com', 'citibank.com'] },
+  { name: /^discover$|discover\s*(card|bank|it)\b/i, domains: ['discover.com', 'discovercard.com'] },
+  { name: /\bsynchrony\b/i, domains: ['synchrony.com', 'synchronybank.com'] },
+  { name: /\bus\s*bank\b/i, domains: ['usbank.com'] },
+  { name: /\bpaypal\b/i, domains: ['paypal.com'] },
+  { name: /\bvenmo\b/i, domains: ['venmo.com'] },
+  { name: /\bzelle\b/i, domains: ['zellepay.com'] },
+];
+const LURE = /(placed on hold|account (has been |is )?(on hold|suspended|locked|restricted|limited)|locked your (online )?access|disputed transaction|payment reversal|purchase (is )?under review|credit has been issued|unusual (sign.?in|activity)|verify your (account|identity)|update your (account|billing|payment) (details|information))/i;
+const domainOf = (addr: string) => addr.split('@')[1]?.toLowerCase().replace(/>$/, '') ?? '';
+const ownedBy = (domain: string, list: string[]) => list.some((d) => domain === d || domain.endsWith('.' + d));
+/** "Acme <a@b.com>" -> "Acme"; bare address -> "". */
+const displayName = (s: string) => (s.includes('<') ? s.slice(0, s.indexOf('<')).replace(/["']/g, '').trim() : '');
+
+export function looksLikeBankPhish(m: { fromHeader: string; fromAddress: string; subject: string; auth?: { spf?: string; dkim?: string; dmarc?: string } | null }): boolean {
+  const domain = domainOf(m.fromAddress);
+  const name = displayName(m.fromHeader);
+  for (const b of BRANDS) if (b.name.test(name) && !ownedBy(domain, b.domains)) return true;
+  const a = m.auth;
+  const nothingPassed = !!a && a.spf !== 'pass' && a.dkim !== 'pass' && a.dmarc !== 'pass';
+  if (nothingPassed && LURE.test(m.subject)) return true;
+  if (nothingPassed && BRANDS.some((b) => b.name.test(m.subject))) return true;
+  return false;
+}
+
+export async function forwardReceived(emailId: string): Promise<'forwarded' | 'skipped' | 'filtered'> {
   const owner = env('OWNER_EMAIL');
   if (!owner) return 'skipped';
   const e = await rs<any>(`/emails/receiving/${encodeURIComponent(emailId)}`);
@@ -49,6 +84,8 @@ export async function forwardReceived(emailId: string): Promise<'forwarded' | 's
   if (/@tracelings\.com>?$/i.test(addressOf(sender))) return 'skipped';
   const auth = e.authentication;
   if (auth && auth.spf === 'fail' && auth.dkim === 'fail') return 'skipped';
+  const fromHeader = typeof e.headers?.from === 'string' ? e.headers.from : sender;
+  if (looksLikeBankPhish({ fromHeader, fromAddress: addressOf(sender), subject: String(e.subject ?? ''), auth })) return 'filtered';
 
   let attachments: { filename: string; content: string; content_type?: string }[] = [];
   try {
