@@ -58,6 +58,8 @@ const combinedRedirects = {
   },
 };
 
+const hiddenColoring = new Set(JSON.parse(readFileSync(new URL('./src/data/coloring-noindex.json', import.meta.url), 'utf8')).paths);
+
 export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
@@ -67,7 +69,7 @@ export default defineConfig({
     preact(),
     combinedRedirects,
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.includes('/404') && !page.includes('/account/') && !page.includes('/class-pack/') && !page.includes('/support/thank-you') && !page.includes('/unlock/'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/404') && !page.includes('/account/') && !page.includes('/class-pack/') && !page.includes('/support/thank-you') && !page.includes('/unlock/') && !hiddenColoring.has(new URL(page).pathname),
       serialize: (item) => {
         const lastmod = lastmodFor(item.url);
         const { lastmod: _drop, ...rest } = item;

@@ -6,6 +6,7 @@ import { SITE } from '../../../config';
 import { getCollections } from '../../../lib/coloring-data';
 import { fitTitle } from '../../../lib/seo';
 import extra from '../../../data/coloring-extra.json';
+import hidden from '../../../data/coloring-noindex.json';
 import ThemeFreeWeekCard, { COLORING_THEMES } from '../../../components/site/ThemeFreeWeekCard.tsx';
 import ChristmasBookCard from '../../../components/site/ChristmasBookCard.tsx';
 import { XMAS_CARD_COLLECTIONS, christmasCardProps } from '../../../lib/christmasCard';
@@ -22,6 +23,8 @@ const ci = all.findIndex((o) => o.slug === c.slug);
 const other = all[(ci + 1) % all.length];
 const url = new URL(`/coloring-pages/${c.slug}/${p.slug}/`, SITE.url).href;
 const title = fitTitle(p.title);
+// Kept live for members and emails, but not offered to Google (Jesse, Dec 17 2026).
+const noindex = hidden.paths.includes(`/coloring-pages/${c.slug}/${p.slug}/`);
 const x = (extra.pages as Record<string, { talkAbout: string; colorTips: string; learning: string }>)[p.slug];
 const description = p.description.length > 155 ? p.description.slice(0, 152).replace(/\s+\S*$/, '') + '…' : p.description;
 const schema = [
@@ -35,7 +38,7 @@ const schema = [
   ] },
 ];
 ---
-<Base title={title} description={description} schema={schema} ogImage={p.src}>
+<Base title={title} description={description} schema={schema} ogImage={p.src} noindex={noindex}>
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
       <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/coloring-pages/" class="hover:text-ink">Coloring pages</a> <span aria-hidden="true">/</span> <a href={`/coloring-pages/${c.slug}/`} class="hover:text-ink">{c.title}</a> <span aria-hidden="true">/</span> <span aria-current="page">{p.title}</span>
