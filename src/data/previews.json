@@ -737,6 +737,18 @@
     "height": 1035,
     "alt": "Name tracing worksheet for the name Emma, with a solid example row, dotted rows to trace and blank lines to write"
   },
+  "name-tracing-caps": {
+    "src": "/previews/name-tracing-caps-sample.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Name tracing worksheet for the name LEO in all capital letters, with dotted rows to trace and blank lines to write"
+  },
+  "name-tracing-lower": {
+    "src": "/previews/name-tracing-lowercase-sample.webp",
+    "width": 800,
+    "height": 1035,
+    "alt": "Name tracing worksheet for the name sofia in lowercase letters on medium handwriting lines, every row dotted to trace"
+  },
   "number-0": {
     "src": "/previews/number-tracing-0.webp",
     "width": 800,

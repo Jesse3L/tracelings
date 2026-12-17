@@ -122,6 +122,10 @@ for (const lvl of sightLevels) {
 // Name samples.
 jobs.push(render('name-tracing', 'name-tracing-sample', buildSheet({ ...TRACER, name: 'Emma' }),
   'Name tracing worksheet for the name Emma, with a solid example row, dotted rows to trace and blank lines to write'));
+jobs.push(render('name-tracing-caps', 'name-tracing-caps-sample', buildSheet({ ...TRACER, name: 'Leo', style: 'caps' }),
+  'Name tracing worksheet for the name LEO in all capital letters, with dotted rows to trace and blank lines to write'));
+jobs.push(render('name-tracing-lower', 'name-tracing-lowercase-sample', buildSheet({ ...TRACER, name: 'Sofia', style: 'lower', size: 'medium', practice: 'trace' }),
+  'Name tracing worksheet for the name sofia in lowercase letters on medium handwriting lines, every row dotted to trace'));
 jobs.push(render('cursive-name', 'cursive-name-sample',
   buildCursiveSheet(cursiveFont, { text: 'Emma', size: 'large', paper: 'letter', practice: 'trace-write', modelRow: true, credit: true }),
   'Cursive name tracing worksheet for the name Emma, with joined cursive letters to trace on handwriting lines'));

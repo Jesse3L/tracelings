@@ -3,6 +3,7 @@ import { useHydrated } from '../lib/hydrated';
 import { buildSheet, rowKinds, styleName, nameNote, type LetterStyle, type LineSize, type Page, type Paper, type Practice } from '../lib/sheet';
 import { pageToSvg, pagesToPdf } from '../lib/render';
 import { needsEmail, countDownload } from '../lib/gate';
+import { printPdf, preparePrintTab, printNote, type PrintTab } from '../lib/print';
 import { tracerWhat } from '../lib/what';
 import EmailGate from './EmailGate';
 import { useMember } from '../lib/member';
@@ -65,9 +66,9 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
   const [practice, setPractice] = useState<Practice>('trace-write');
   const [startDots, setStartDots] = useState(true);
   const [modelRow, setModelRow] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [gate, setGate] = useState(false);
-  const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState<'print' | 'download' | null>(null);
+  const [gate, setGate] = useState<'print' | 'download' | null>(null);
+  const [done, setDone] = useState('');
   const allWords = props.words ?? [];
   const [chosen, setChosen] = useState<string[]>(() => allWords.slice(0, 8));
   const source = props.source ?? `${mode}-tracing`;
@@ -132,36 +133,46 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
     : mode === 'words' ? `${props.value ? `${props.value}-` : ''}sight-words-tracing-worksheet`
     : `number-${value}-tracing-worksheet`;
 
-  async function save() {
-    setBusy(true);
+  async function save(action: 'print' | 'download' = 'download', tab: PrintTab = null) {
+    setBusy(action);
+    setDone('');
     try {
       const listPages = listNames.map((n) => buildSheet({ name: n, style, size, paper, practice, startDots, modelRow, credit, rowTexts }));
       const bytes = mode === 'words' ? await pagesToPdf(pages, 'Sight word tracing worksheet')
         : listPages.length ? await pagesToPdf(listPages, 'Class name tracing worksheets')
         : await pagesToPdf([page]);
-      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = listNames.length ? 'class-name-tracing-worksheets.pdf' : `${fileBase}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      const filename = listNames.length ? 'class-name-tracing-worksheets.pdf' : `${fileBase}.pdf`;
+      let how = 'Downloaded. Check your downloads folder, then print at 100% size.';
+      if (action === 'print') {
+        how = printNote(printPdf(bytes, filename, tab));
+      } else {
+        const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
       // The storybook offer after this download can show the same name (kept in this tab only, never sent).
       if (mode === 'name' && !listNames.length && name.trim()) { try { sessionStorage.setItem('tl-story-name', name.trim()); } catch { /* ignore */ } }
       countDownload(mode === 'words' ? pages.length : listPages.length || 1,
         tracerWhat({ mode, value, style, letterCase, size, practice, list: listPages.length, group: props.value, chosen: chosen.length, total: allWords.length }));
-      setDone(true);
+      setDone(how);
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
+  function request(action: 'print' | 'download') {
+    if (noWords) return;
+    if (!member.member && needsEmail()) setGate(action);
+    else save(action, action === 'print' ? preparePrintTab() : null);
+  }
   function requestDownload(e: Event) {
     e.preventDefault();
-    if (noWords) return;
-    if (!member.member && needsEmail()) setGate(true);
-    else save();
+    request('print');
   }
 
   return (
@@ -210,7 +221,7 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
             legend="Words on the sheet"
             words={allWords}
             selected={chosen}
-            onChange={(next) => { setChosen(next); setDone(false); }}
+            onChange={(next) => { setChosen(next); setDone(''); }}
             hint="One word per row. Extra words go on extra pages."
           />
         )}
@@ -269,11 +280,15 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
         <Segmented legend="Paper" name="paper" value={paper} onChange={setPaper} options={[{ v: 'letter', label: 'US Letter' }, { v: 'a4', label: 'A4' }]} />
 
         {noWords && <p class="mb-3 text-[14px] text-alert" role="alert">Choose at least one word to make a sheet.</p>}
-        <button type="submit" disabled={!ready || busy || noWords} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
-          {!ready ? 'Loading…' : busy ? 'Making your PDF…' : listNames.length ? `Download ${listNames.length} sheets` : 'Download PDF'}
+        <button type="submit" disabled={!ready || busy !== null || noWords} class="btn-pencil w-full px-5 py-3.5 text-lg disabled:opacity-60">
+          {!ready ? 'Loading…' : busy === 'print' ? 'Getting it ready…' : listNames.length ? `Print ${listNames.length} sheets` : 'Print now'}
+        </button>
+        <button type="button" disabled={!ready || busy !== null || noWords} onClick={() => request('download')}
+          class="mt-3 w-full rounded-[10px] border border-field-edge bg-white px-5 py-3 text-[16px] font-bold text-ink hover:border-ink disabled:opacity-60">
+          {busy === 'download' ? 'Making your PDF…' : 'Download PDF'}
         </button>
         {done ? (
-          <p class="mt-4 text-[14px] text-leaf" role="status">Downloaded. Check your downloads folder, then print at 100% size.</p>
+          <p class="mt-4 text-[14px] text-leaf" role="status">{done}</p>
         ) : null}
         <div class="mt-4 rounded-lg border border-dashed border-rule/60 bg-white/70 p-3 text-[14px] leading-snug text-muted">
           {member.member ? (
@@ -292,7 +307,7 @@ export default function Tracer(props: { mode?: Mode; value?: string; pick?: bool
         </figcaption>
       </figure>
 
-      <EmailGate open={gate} source={source} onClose={() => setGate(false)} onDone={() => { setGate(false); save(); }} />
+      <EmailGate open={gate !== null} source={source} onClose={() => setGate(null)} onDone={() => { const a = gate ?? 'print'; setGate(null); save(a); }} />
     </div>
   );
 }

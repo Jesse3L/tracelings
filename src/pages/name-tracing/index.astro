@@ -5,13 +5,14 @@ import NextSteps from '../../components/site/NextSteps.astro';
 import Base from '../../layouts/Base.astro';
 import Tracer from '../../components/Tracer.tsx';
 import { SITE } from '../../config';
+import previews from '../../data/previews.json';
 
 const title = `Name Tracing Worksheets: Free Traceable Name Maker | ${SITE.name}`;
-const description = 'Free name tracing worksheets: type any name and get a traceable name in dotted letters on handwriting lines. Trace your name sheets for preschool and K.';
+const description = 'Free name tracing worksheets: type any name, see the sheet as you type and print it in one tap. Three letter styles, three line sizes, tips by age.';
 const url = new URL('/name-tracing/', SITE.url).href;
 
 const faqs: { q: string; a: string; html?: string }[] = [
-  { q: 'Where can I make free name tracing worksheets with my child’s name?', a: 'Right on this page. Type the name in the box at the top, pick a letter style, line size and number of rows, and download a PDF for US Letter or A4. It’s free for as many names as you like, one page at a time. You add your email once before the first download, and there’s no password.' },
+  { q: 'Where can I make free name tracing worksheets with my child’s name?', a: 'Right on this page. Type the name in the box at the top, pick a letter style, line size and number of rows, and tap Print now. On a computer the print window opens straight away; on a phone or tablet the sheet opens in a new tab with a Print or Share button. Download PDF is there too, for US Letter or A4. It’s free for as many names as you like, one page at a time. You add your email once before the first print, and there’s no password.' },
   { q: 'What is a traceable name?', a: 'A traceable name is a child’s name printed in dotted or light letters on handwriting lines, so they can go over each letter with a crayon or pencil. Tracing lets them feel the shape and order of their own letters before they write the name from memory. Type a name above to make one.' },
   { q: 'Can I make a cursive name tracing worksheet?', a: 'Yes. The cursive name tracing maker works the same way: type the name and print it in connected cursive on handwriting lines, free. It suits kids who already print their name well.', html: 'Yes. The <a href="/cursive-name-tracing/">cursive name tracing maker</a> works the same way: type the name and print it in connected cursive on handwriting lines, free. It suits kids who already print their name well.' },
   { q: 'Can I make a name coloring page too?', a: 'Yes. The name coloring page maker prints your child’s name in big outline letters to color, free, on the same paper sizes.', html: 'Yes. The <a href="/name-coloring-pages/">name coloring page maker</a> prints your child’s name in big outline letters to color, free, on the same paper sizes.' },
@@ -26,6 +27,19 @@ const faqs: { q: string; a: string; html?: string }[] = [
   { q: 'Should my child learn lowercase or capital letters first?', a: 'Most teachers start with a capital first letter followed by lowercase, because that’s how names are written in school. ALL CAPS can be easier for very young kids. If your preschool uses one style, match it at home.' },
   { q: 'Is my child’s name stored anywhere?', a: 'No. The worksheet is built right in your browser, and the name never leaves your device. We don’t save it, send it or see it.' },
   { q: 'Can I use these name tracing sheets in my classroom?', a: 'Yes. The worksheets are free for personal and classroom use, so print as many copies as your students need.' },
+];
+
+const prev = previews as Record<string, { src: string; width: number; height: number; alt: string }>;
+const styles = [
+  { k: 'name-tracing', t: 'Capital first', p: 'Emma, large lines. How most schools write names, and the default here.' },
+  { k: 'name-tracing-caps', t: 'ALL CAPS', p: 'LEO, large lines. Capitals are mostly straight lines, so some younger kids find them easier.' },
+  { k: 'name-tracing-lower', t: 'lowercase', p: 'sofia, medium lines, every row dotted. For practice on the small letters.' },
+];
+const ages = [
+  { age: 'Around 3 to 4', lines: 'Large lines', html: 'Their first name only, Trace only, starting dots on. Many kids this age start with the first letter and recognize the rest before they can write it. ALL CAPS is fine if that is what their preschool uses.' },
+  { age: 'Around 4 to 5', lines: 'Large lines', html: 'Capital first, then lowercase, with Trace, then write. The blank rows at the bottom are where they try it alone.' },
+  { age: 'Around 5 to 6', lines: 'Medium lines', html: 'Turn the starting dots off once each letter starts in the right place. Add the last name, with a space, when the first name feels easy.' },
+  { age: '6 and up', lines: 'Small lines', html: 'Neat letters and even spacing. Kids who print their name well can try a <a href="/cursive-name-tracing/" class="text-link underline underline-offset-2">cursive name tracing sheet</a>.' },
 ];
 
 const schema = [
@@ -63,7 +77,7 @@ const schema = [
     </nav>
     <header class="pt-6 pb-8 max-w-3xl">
       <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold"><span class="ruled">Free name tracing worksheets: type a name, trace it today</span></h1>
-      <p class="mt-4 text-lg text-muted">Type your child's name to make a traceable name worksheet: a free page of dotted letters on handwriting lines, with green starting dots, in US Letter or A4. Choose capital first letter, ALL CAPS or lowercase and a line size for ages 3 to 6 and up. The name never leaves your browser.</p>
+      <p class="mt-4 text-lg text-muted">Type your child's name and the sheet appears as you type: dotted letters on handwriting lines, with green dots where each stroke starts. Tap Print now and it goes straight to your printer, in US Letter or A4. The name never leaves your browser.</p>
     </header>
 
     <Tracer client:load mode="name" source="name-tracing" />
@@ -74,11 +88,45 @@ const schema = [
     ]} />
     <InterestPicker spot="name-tracing-picker" heading="Ready for more than their name?" compact inset id="name-tracing-picker" />
 
+    <section class="mt-16 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] items-center" aria-labelledby="styles">
+      <div>
+        <h2 id="styles" class="text-[1.6rem] font-bold">The same name, three ways</h2>
+        <p class="mt-2 text-muted max-w-[46ch]">Pick the letter style that matches how your child's school or preschool writes their name. These are real sheets from the maker above, as they print.</p>
+        <ul class="mt-5 grid gap-3">
+          {styles.map((st) => (<li><span class="font-bold text-ink">{st.t}:</span> <span class="text-muted">{st.p}</span></li>))}
+        </ul>
+      </div>
+      <div class="table-band rounded-[20px] px-4 py-8 sm:p-10">
+        <div class="grid grid-cols-3 gap-3 sm:gap-5">
+          {styles.map((st, n) => { const p = prev[st.k]; return p && (
+            <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async"
+              class={`block w-full h-auto rounded-sm border border-sheet-edge bg-white shadow-sheet ${n === 0 ? '-rotate-3' : n === 1 ? 'rotate-1 translate-y-3' : 'rotate-3'}`} />
+          ); })}
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-16 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] items-start" aria-labelledby="ages">
+      <div>
+        <h2 id="ages" class="text-[1.6rem] font-bold">Name tracing by age</h2>
+        <p class="mt-2 text-muted max-w-[52ch]">Go by what your child can do now, not their age on paper. These are loose ranges, and kids get to each step at different times. If you have concerns about grip or writing, ask your child's teacher or pediatrician.</p>
+        <p class="mt-4 text-muted max-w-[52ch]">Not sure which line size? Start one size larger than you think. If you're wondering whether your preschooler is ready at all, read <a href="/learn/can-4-year-olds-write-their-name/" class="text-link underline underline-offset-2">can 4 year olds write their name?</a></p>
+      </div>
+      <dl class="divide-y divide-hairline rounded-[20px] border border-hairline bg-white">
+        {ages.map((a) => (
+          <div class="grid gap-1 p-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4 sm:p-5">
+            <dt class="font-bold text-ink">{a.age}<span class="block text-[14px] font-normal text-muted">{a.lines}</span></dt>
+            <dd class="text-body-ink leading-relaxed" set:html={a.html} />
+          </div>
+        ))}
+      </dl>
+    </section>
+
     <article class="prose-tl max-w-[68ch] mt-12">
       <p class="text-[1.15rem]!">
         {SITE.name} is a free name tracing worksheet generator. Type your child's name to make editable name tracing sheets with dotted
-        letters on handwriting lines, then choose capital first letter, all caps or lowercase and pick a line size for their age. The PDF
-        downloads in seconds, prints on Letter or A4, and only needs your email, never a password.
+        letters on handwriting lines, then choose capital first letter, all caps or lowercase and pick a line size for their age. It prints
+        in one tap on Letter or A4, and only needs your email, never a password.
       </p>
 
       <h2>How to make a name tracing worksheet</h2>
@@ -86,7 +134,7 @@ const schema = [
         <li><strong>Type the name.</strong> Enter your child's first name, or a full name if they're ready for it.</li>
         <li><strong>Choose a letter style.</strong> Pick Capital first letter (Emma), ALL CAPS (EMMA), or lowercase (emma).</li>
         <li><strong>Set the line size and rows.</strong> Large lines suit ages 3 to 4, medium fits ages 5 to 6, and small works for kids 6 and up. Then choose trace-only rows, or tracing followed by blank rows for writing on their own.</li>
-        <li><strong>Download and print.</strong> Save the PDF and print it on regular paper. That's it.</li>
+        <li><strong>Print it.</strong> Tap Print now and the print window opens, or tap Download PDF to keep a copy. Regular paper is fine.</li>
       </ol>
 
       <h2>Trace your name worksheets that grow with your child</h2>
@@ -108,15 +156,8 @@ const schema = [
       <p><strong>Trace, then copy, then write on their own.</strong> Begin with the dotted letters. Once tracing feels easy, have them copy the name on the blank rows at the bottom. The last step is writing it from memory with no model at all.</p>
       <p><strong>Praise the effort, not the perfection.</strong> Wobbly letters are normal for a long time. Point out the letter they got right and let the rest go for today.</p>
 
-      <h2>Name tracing for preschool, kindergarten and first grade</h2>
-      <p>Pick the line size that matches where your child is now, not their age on paper.</p>
-      <ul>
-        <li><strong>Large (ages 3 to 4):</strong> Big letters and wide lines for preschoolers who are still building control with a crayon or chunky pencil.</li>
-        <li><strong>Medium (ages 5 to 6):</strong> A good fit for most kindergarten name tracing. Letters are still roomy but closer to the size kids use in class.</li>
-        <li><strong>Small (ages 6 and up):</strong> For first graders and older kids who write comfortably and need practice with neatness and spacing.</li>
-      </ul>
-      <p>Not sure? Start one size larger than you think. Moving down a size later feels like a win. If you're wondering whether your preschooler is ready at all, read <a href="/learn/can-4-year-olds-write-their-name/">can 4 year olds write their name?</a></p>
-      <p>Older kids who already print their name well can try a <a href="/cursive-name-tracing/">cursive name tracing worksheet</a> next.</p>
+      <h2>Name tracing for a whole class</h2>
+      <p>Teachers can make one sheet per child for free, one name at a time. <a href="/membership/">Members</a> save the class list once and print every child's sheet in one PDF. Every sheet also pairs well with the <a href="/letter-tracing/">letter tracing worksheets</a>: once a child can trace their name, the letters in it are a natural place to start the rest of the alphabet.</p>
 
       <h2>Frequently asked questions</h2>
       <div class="divide-y divide-hairline border-y border-hairline">

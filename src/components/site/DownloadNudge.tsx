@@ -120,7 +120,7 @@ export default function DownloadNudge() {
           <button type="button" onClick={closeStory} class="absolute right-2.5 top-2.5 inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-wash hover:text-ink" aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           </button>
-          <p class="pr-8 text-[13px] font-bold text-leaf">Your PDF is downloading</p>
+          <p class="pr-8 text-[13px] font-bold text-leaf">Your sheet is on its way</p>
           <div class="mt-3 flex gap-3.5">
             <img src={story.xmas ? '/storybook/christmas/open-friends-thumb.webp' : '/program/scenes/dinosaurs/open-friends-thumb.webp'} alt="" width="480" height="360" class="h-[66px] w-[88px] shrink-0 rounded-md border border-hairline object-cover" />
             <div class="min-w-0">
@@ -144,7 +144,7 @@ export default function DownloadNudge() {
           <button type="button" onClick={closeProgram} class="absolute right-2.5 top-2.5 inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-wash hover:text-ink" aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           </button>
-          <p class="pr-8 text-[13px] font-bold text-leaf">Your PDF is downloading</p>
+          <p class="pr-8 text-[13px] font-bold text-leaf">Your sheet is on its way</p>
           <div class="mt-3 flex gap-3.5">
             <img src="/program/scenes/dinosaurs/find-egg-thumb.webp" alt="A picture book page: a little T-rex finds a spotted egg" width="480" height="360" class="h-[66px] w-[88px] shrink-0 rounded-md border border-hairline object-cover" />
             <div class="min-w-0">
@@ -168,7 +168,7 @@ export default function DownloadNudge() {
           <button type="button" onClick={closeCoffee} class="absolute right-2.5 top-2.5 inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-wash hover:text-ink" aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           </button>
-          <p class="pr-8 text-[13px] font-bold text-leaf">Your PDF is downloading</p>
+          <p class="pr-8 text-[13px] font-bold text-leaf">Your sheet is on its way</p>
           <p class="mt-2 text-[17px] font-bold leading-snug text-ink">Enjoying the free printables?</p>
           <p class="mt-1.5 text-[15px] leading-relaxed text-muted">Tracelings is free for every family, and we want to keep it that way while we build more homeschool weeks and worksheets. If it's helped you, you can buy us a coffee.</p>
           <div class="mt-4"><CoffeeButtons source="download-card" /></div>
@@ -185,7 +185,7 @@ export default function DownloadNudge() {
         <button type="button" onClick={close} class="absolute right-2.5 top-2.5 inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-wash hover:text-ink" aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
         </button>
-        <p class="pr-8 text-[13px] font-bold text-leaf">Your PDF is downloading</p>
+        <p class="pr-8 text-[13px] font-bold text-leaf">Your sheet is on its way</p>
         {names ? (
           <>
             <p class="mt-2 text-[17px] font-bold leading-snug text-ink">Teaching at home?</p>
