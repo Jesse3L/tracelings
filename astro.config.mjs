@@ -35,6 +35,29 @@ function lastmodFor(url) {
   return gitLastmod(path);
 }
 
+
+// Pages combined into a parent page (Jesse approved Dec 17, 2026). Astro's own `redirects` emit
+// routes without the trailing slash on Vercel, so /x/ would 404; add the 301s to the Vercel
+// output directly, after the adapter has written it.
+const COMBINED = [
+  { src: '^/bubble-letters/[a-z]/?$', to: '/bubble-letters/' },
+];
+const combinedRedirects = {
+  name: 'combined-redirects',
+  hooks: {
+    'astro:build:done': async () => {
+      const file = new URL('./.vercel/output/config.json', import.meta.url);
+      const fs = await import('node:fs');
+      if (!fs.existsSync(file)) return;
+      const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const at = cfg.routes.findIndex((r) => r.handle);
+      const routes = COMBINED.map((c) => ({ src: c.src, headers: { Location: c.to }, status: 301 }));
+      cfg.routes.splice(at < 0 ? cfg.routes.length : at, 0, ...routes);
+      fs.writeFileSync(file, JSON.stringify(cfg, null, 2));
+    },
+  },
+};
+
 export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
@@ -42,6 +65,7 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     preact(),
+    combinedRedirects,
     sitemap({
       filter: (page) => !page.includes('/api/') && !page.includes('/404') && !page.includes('/account/') && !page.includes('/class-pack/') && !page.includes('/support/thank-you') && !page.includes('/unlock/'),
       serialize: (item) => {

@@ -82,7 +82,7 @@ Every article links to **2 to 4 Tracelings tools**, placed naturally where the r
 | Cursive name tracing | `/cursive-name-tracing/` | live |
 | Cursive alphabet | `/cursive-alphabet/` | live |
 | Single cursive letter | `/cursive-alphabet/a/` ... `/cursive-alphabet/z/` | live |
-| Bubble letters | `/bubble-letters/`, `/bubble-letters/a/` ... `/bubble-letters/z/` | live |
+| Bubble letters | `/bubble-letters/` (A to Z on one page; the 26 letter URLs 301 to it since Dec 2026) | live |
 | Name coloring pages | `/name-coloring-pages/` | live |
 | Coloring pages | `/coloring-pages/` | live |
 | Coloring collections | `/coloring-pages/<collection>/` (see below; the dinosaur, unicorn, car and truck, ocean animal, bug, space, farm animal, horse, dog and cat collections and their pages have a card under the coloring that offers a free week themed on the same thing, `/program/?interest=<theme>#placement`) | live |
