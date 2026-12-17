@@ -394,3 +394,7 @@ One entry per growth run, newest last. Keep each entry to a few lines.
 ## 2026-12-17: Bubble letters combined into one page
 
 Google had not crawled 17 of the 26 single bubble letter pages (61% shared text, a clone set under site-lessons S1). Jesse approved combining them. /bubble-letters/ now shows all 26 letter previews; tapping one loads it in the maker (`#letter-x`, read by FontTool's `hashPreset`). The per-letter "round off" drawing notes moved to a table on the hub. The 26 old URLs 301 to /bubble-letters/ (astro.config.mjs `redirects`). Letter tracing, letter of the week and cursive pages now link to `/bubble-letters/#letter-x`.
+
+## 2026-12-17: Letter and number tracing singles get their own facts
+
+From the approved keep/improve/combine list. Each letter page now has "About the letter X" (vowel or consonant, where the lowercase letter sits on the lines, same or different shape in capital and lowercase, and the lowercase letters formed the same way, linked). Each number page has "Ways to show N" (ten frame, tally marks, number word, before and after, odd or even, and the pair that makes 10). Shared text with the closest sibling went from about 42% to 41% (letters) and 41% to 36% (numbers); hand-written content per page would lower it further.
