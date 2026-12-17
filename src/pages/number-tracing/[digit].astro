@@ -14,6 +14,12 @@ const N = numbers[i];
 const prev = numbers[(i + 9) % 10];
 const next = numbers[(i + 1) % 10];
 const url = new URL(`/number-tracing/${N.digit}/`, SITE.url).href;
+// Ways to show the number, worked out from the number itself.
+const v = Number(N.digit);
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+// Tally groups: 5 = four lines crossed by a fifth.
+const groups = Array.from({ length: Math.ceil(v / 5) }, (_, g) => Math.min(5, v - g * 5));
+const makeTen = 10 - v;
 const title = fitTitle(`Number ${N.digit} Tracing Worksheets`, ['(Free Printable)', 'Free']);
 const schema = [
   {
@@ -59,6 +65,37 @@ const schema = [
       </p>
       <h2>How to write the number {N.digit}</h2>
       <ol>{N.steps.map((s) => <li>{s}</li>)}</ol>
+      <h2>Ways to show {N.digit}</h2>
+      <div class="not-prose my-4 flex flex-wrap items-start gap-8">
+        <figure>
+          <div class="grid grid-cols-5 gap-1 rounded-md border-2 border-ink p-1 w-[196px]" role="img" aria-label={`Ten frame showing ${v}: ${v} filled boxes and ${makeTen} empty boxes`}>
+            {Array.from({ length: 10 }, (_, k) => (
+              <span class="flex size-9 items-center justify-center border border-hairline bg-white">{k < v && <span class="size-6 rounded-full bg-rule"></span>}</span>
+            ))}
+          </div>
+          <figcaption class="mt-2 text-[14px] text-muted">A ten frame with {v} {v === 1 ? 'dot' : 'dots'}</figcaption>
+        </figure>
+        {v > 0 && (
+          <figure>
+            <svg width={groups.length * 56} height="48" viewBox={`0 0 ${groups.length * 56} 48`} role="img" aria-label={`${v} tally ${v === 1 ? 'mark' : 'marks'}`} class="text-ink">
+              {groups.map((n, g) => (
+                <g transform={`translate(${g * 56 + 6} 4)`} stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                  {Array.from({ length: Math.min(n, 4) }, (_, k) => <line x1={k * 10} y1="0" x2={k * 10} y2="40" />)}
+                  {n === 5 && <line x1="-5" y1="34" x2="36" y2="6" />}
+                </g>
+              ))}
+            </svg>
+            <figcaption class="mt-2 text-[14px] text-muted">{v} as tally marks{v >= 5 ? ' (a bundle of five, crossed through)' : ''}</figcaption>
+          </figure>
+        )}
+      </div>
+      <ul>
+        <li>The number word is <strong>{N.word}</strong>. Older kids can trace the word under the number.</li>
+        <li>{v === 0 ? 'Zero comes just before 1. It means none at all.' : `${v} comes after ${v - 1}${v < 9 ? ` and before ${v + 1}` : ', and 10 comes next'}.`}</li>
+        <li>{v === 0 ? 'Zero is an even number.' : `${v} is an ${v % 2 === 0 ? 'even' : 'odd'} number: ${v % 2 === 0 ? `${v} things can be shared out in pairs with none left over` : `share ${v} things out in pairs and there is one left over`}.`}</li>
+        <li>{makeTen === 10 ? 'Zero and 10 make 10.' : `${v} and ${makeTen} make 10. On the ten frame, count the empty boxes to see the ${words[makeTen]}.`}</li>
+      </ul>
+
       <h2>Teaching tip for {N.digit}</h2>
       <p>{N.tip}</p>
       <h2>Count to {N.digit} with real things</h2>

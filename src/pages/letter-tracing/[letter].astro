@@ -17,6 +17,25 @@ const next = letters[(i + 1) % 26];
 const url = new URL(`/letter-tracing/${L.letter}/`, SITE.url).href;
 const title = fitTitle(`Letter ${U} Tracing Worksheets`, ['(Free Printable)', 'Free']);
 
+// Facts about the letter's shape, worked out from the alphabet itself.
+const l = L.letter;
+const vowel = 'aeiou'.includes(l);
+const height = 'bdfhklt'.includes(l) ? 'tall' : 'gjpqy'.includes(l) ? 'tail' : 'short';
+const heightText = {
+  tall: `Lowercase ${l} is a tall letter. It reaches all the way up to the top line, just like capital ${U}.`,
+  short: `Lowercase ${l} is a short letter. It sits between the middle dashed line and the bottom line, so it is about half as tall as capital ${U}.`,
+  tail: `Lowercase ${l} has a tail. The body sits between the middle dashed line and the bottom line, and the tail drops below the bottom line.`,
+}[height];
+const sameShape = 'cosuvwxz'.includes(l);
+const families = [
+  { start: 'start with the same curve as c', set: 'acdgoq' },
+  { start: 'start with a line down, then go back up and over', set: 'bhmnpr' },
+  { start: 'are made with slanted lines', set: 'kvwxyz' },
+  { start: 'start with a straight line down', set: 'ijlt' },
+];
+const fam = families.find((f) => f.set.includes(l));
+const sibs = fam ? fam.set.split('').filter((x) => x !== l) : [];
+
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -66,6 +85,18 @@ const schema = [
 
       <h2>How to write a lowercase {L.letter}</h2>
       <ol>{L.lowerSteps.map((s) => <li>{s}</li>)}</ol>
+
+      <h2>About the letter {U}</h2>
+      <ul>
+        <li>{U} is a {vowel ? 'vowel' : 'consonant'}.</li>
+        <li>{heightText}</li>
+        <li>{sameShape ? `Capital ${U} and lowercase ${l} are the same shape in two sizes, so kids who can write one can usually write the other.` : `Capital ${U} and lowercase ${l} are different shapes, so practice them as two separate letters.`}</li>
+        {fam && (
+          <li>
+            Lowercase {l} belongs with {sibs.map((x, j) => <>{j > 0 && (j === sibs.length - 1 ? ' and ' : ', ')}<a href={`/letter-tracing/${x}/`}>{x}</a></>)}: they all {fam.start}. Practicing them together helps the motion stick.
+          </li>
+        )}
+      </ul>
 
       <h2>Teaching tip for {U}</h2>
       <p>{L.tip}</p>
