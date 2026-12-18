@@ -1,7 +1,8 @@
 // Who can print which week of the 36-week homeschool plans (Pre-K, kindergarten, the faith track and the
 // letter of the week packs). Decided by Jesse on Oct 24, 2026:
 //  - week 1 is free for everyone (email gate as before);
-//  - weeks 2 to 36 are part of the membership (Tracelings at Home, Personalized);
+//  - weeks 2 to 36 are part of the membership (Tracelings at Home, Personalized), opening week by week from the day
+//    the member joined (Dec 18, 2026, see lib/weekUnlock.ts);
 //  - devices that were already using the free plans keep printing every week free until the end of
 //    Nov 30, 2026 (America/Chicago), with a banner.
 //
@@ -49,9 +50,9 @@ export function graceActive(now = Date.now()): boolean {
   return now < GRACE_ENDS_AT && graceEligible();
 }
 
-/** Can this visitor print week n of a plan? */
-export function canPrintWeek(n: number, member: boolean, now = Date.now()): boolean {
-  return member || n <= FREE_WEEKS || graceActive(now);
+/** Can this visitor print week n of a plan? Members get weeks up to `openThrough` (rolling, see lib/weekUnlock.ts). */
+export function canPrintWeek(n: number, member: boolean, now = Date.now(), openThrough = Infinity): boolean {
+  return (member && n <= openThrough) || n <= FREE_WEEKS || graceActive(now);
 }
 
 /** Notes a weekly pack download on this device (no names, no week, just when). */

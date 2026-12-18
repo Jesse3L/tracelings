@@ -195,6 +195,18 @@ export async function activeMembership(customerIds: string[], kind: MembershipKi
   return usable[0];
 }
 
+/**
+ * The day (Chicago, YYYY-MM-DD) these customers first joined the program: the earliest program subscription of any
+ * status, so a member who cancels and comes back keeps their place. Sets the rolling week unlock (lib/weekUnlock.ts).
+ */
+export async function memberSince(customerIds: string[]): Promise<string | undefined> {
+  const clubId = (await clubVariation())?.id;
+  const subs = (await subscriptionsFor(customerIds)).filter((s) => s.plan_variation_id !== clubId && s.created_at);
+  const program = (await Promise.all(subs.map(async (s) => ((await planForVariation(s.plan_variation_id)) ? s : undefined)))).filter((s): s is Sub => Boolean(s));
+  const first = program.map((s) => s.created_at!).sort()[0];
+  return first ? chicagoToday(new Date(first)) : undefined;
+}
+
 /** A renewal that locked these customers out (ACTIVE in Square, unpaid past the grace period), for the account page. */
 export async function lockedRenewal(customerIds: string[]): Promise<PastDue | undefined> {
   const subs = (await subscriptionsFor(customerIds)).filter((s) => s.status === 'ACTIVE');

@@ -9,6 +9,8 @@ export interface MemberState {
   maxNames?: number;
   maxChildren?: number; // child profiles in the personalized program
   program?: boolean; // the plan includes the personalized program (every active plan does)
+  /** The day (YYYY-MM-DD) they first joined; homeschool weeks open on a rolling schedule from it (lib/weekUnlock.ts). */
+  since?: string | null;
   status?: string;
   paidThrough?: string | null;
   cancelsOn?: string | null;
