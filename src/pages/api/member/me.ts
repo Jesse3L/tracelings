@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { squareConfigured, activeMembership, lockedRenewal, PLANS, MAX_CHILDREN } from '../../../lib/server/square';
+import { squareConfigured, activeMembership, lockedRenewal, memberSince, PLANS, MAX_CHILDREN } from '../../../lib/server/square';
 import { json, readSession } from '../../../lib/server/session';
 import { markMember } from '../../../lib/server/email';
 
@@ -20,6 +20,8 @@ export const GET: APIRoute = async ({ cookies }) => {
       return json(200, { member: false, available: true, email: s.email, club, lapsed: !club, pastDue: billing(locked) });
     }
     const plan = sub.plan;
+    // The day they first joined sets which homeschool weeks are open (lib/weekUnlock.ts). Unknown: every week stays open.
+    const since = (await memberSince(s.cids).catch(() => undefined)) ?? null;
     // Tag the email-list contact as a member (once per instance every few hours; never fails the request).
     await markMember(s.email, 1500);
     return json(200, {
@@ -31,6 +33,7 @@ export const GET: APIRoute = async ({ cookies }) => {
       maxNames: plan ? PLANS[plan].maxNames : 8,
       maxChildren: MAX_CHILDREN,
       program: true, // every active plan, old or new, includes the personalized program
+      since,
       status: sub.status,
       paidThrough: sub.charged_through_date ?? (sub.status === 'PENDING' ? sub.start_date ?? null : null),
       cancelsOn: sub.canceled_date ?? null,

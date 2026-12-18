@@ -7,6 +7,7 @@ import { weekPackWhat } from '../lib/what';
 import { needsEmail, subscribe, markEmailOk } from '../lib/gate';
 import { useMember } from '../lib/member';
 import { canPrintWeek, graceActive, markPackUsed, FREE_WEEKS, GRACE_LABEL } from '../lib/homeschoolAccess';
+import { unlockedThrough, unlockDate, shortDate, AHEAD_WEEKS } from '../lib/weekUnlock';
 import { useRoster } from '../lib/roster';
 import { loadFont, type LoadedFont } from '../lib/fontshape';
 import { PLANS, buildWeekPack, type Level } from '../lib/homeschool';
@@ -21,7 +22,8 @@ const MATH_KEY = 'tl-prek-extra-math';
 /**
  * A weekly homeschool pack: a plan page for the grown-up, then one printable for each day.
  * Week 1 is free (email once). Weeks 2 to 36 are part of the membership; members can also print every child on
- * their saved list, or four weeks at once. Devices that used the free plans before Oct 24, 2026 keep every week
+ * their saved list, or up to four open weeks at once. Members' weeks open on a rolling schedule from the day they
+ * joined: the current week plus two ahead (lib/weekUnlock.ts). Devices that used the free plans before Oct 24, 2026 keep every week
  * free until the end of Nov 30 (see lib/homeschoolAccess.ts). This is a browser-side lock.
  */
 export default function WeekPack(props: { level?: Level; week?: number; fixedLevel?: boolean; source?: string; heading?: string; faith?: boolean }) {
@@ -70,13 +72,19 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
   useEffect(() => { setShown(0); setDone(''); }, [level, weekN]);
   const svgs = useMemo(() => pages.map(pageToSvg), [pages]);
   const listNames = member.member ? roster.slice(0, member.maxNames ?? 8) : [];
-  const open = member.member || week.n <= FREE_WEEKS || grace;
+  // Members: weeks open week by week from the day they joined, with AHEAD_WEEKS ready early (lib/weekUnlock.ts).
+  const openThrough = Math.min(plan.weeks.length, unlockedThrough(member.since));
+  const memberOpen = member.member && week.n <= openThrough;
+  const open = memberOpen || week.n <= FREE_WEEKS || (grace && !member.member);
   const locked = !open;
+  const waiting = member.member && locked; // a member's week that hasn't opened yet
+  const opensOn = (n: number) => (member.since ? shortDate(unlockDate(n, member.since)) : '');
+  const monthTo = Math.min(openThrough, week.n + 3);
   const slug = (s: string) => toLatin(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   async function save(kind: 'week' | 'list' | 'month') {
     if (kind !== 'week' && !member.member) return;
-    if (!canPrintWeek(week.n, member.member)) return;
+    if (!canPrintWeek(week.n, member.member, Date.now(), openThrough)) return;
     setBusy(true);
     try {
       if (kind === 'list') {
@@ -84,7 +92,7 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
         await savePdf(all, `${slug(plan.label)}-week-${week.n}-${listNames.length}-kids.pdf`, `${plan.label} at home, week ${week.n}`, weekPackWhat({ level, week: week.n, faith, math: Boolean(extraMath), list: listNames.length }));
         setDone(`Downloaded week ${week.n} for ${listNames.length} kids.`);
       } else if (kind === 'month') {
-        const weeks = plan.weeks.slice(week.n - 1, week.n + 3);
+        const weeks = plan.weeks.slice(week.n - 1, monthTo);
         const all: Page[] = weeks.flatMap((w) => buildWeekPack({ level, week: w, name, paper, credit, bubble: font, faith, extraMath }));
         await savePdf(all, `${slug(plan.label)}-weeks-${weeks[0].n}-to-${weeks[weeks.length - 1].n}.pdf`, `${plan.label} at home, weeks ${weeks[0].n} to ${weeks[weeks.length - 1].n}`, weekPackWhat({ level, week: weeks[0].n, toWeek: weeks[weeks.length - 1].n, faith, math: Boolean(extraMath) }));
         setDone(`Downloaded weeks ${weeks[0].n} to ${weeks[weeks.length - 1].n}.`);
@@ -142,7 +150,7 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
             onChange={(e) => setWeekN(Number((e.target as HTMLSelectElement).value))}
             class="w-full rounded-lg border border-hairline bg-white px-4 py-3 text-lg text-ink focus:border-rule focus:outline-none"
           >
-            {plan.weeks.map((w) => <option value={String(w.n)}>Week {w.n}: {w.title}{w.n <= FREE_WEEKS ? ' (free)' : !member.member && !grace ? ' (members)' : ''}</option>)}
+            {plan.weeks.map((w) => <option value={String(w.n)}>Week {w.n}: {w.title}{w.n <= FREE_WEEKS ? ' (free)' : member.member ? (w.n > openThrough ? ` (opens ${opensOn(w.n)})` : '') : !grace ? ' (members)' : ''}</option>)}
           </select>
         </label>
 
@@ -170,12 +178,18 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
 
         {locked && !member.loaded ? (
           <button type="button" disabled class="btn-pencil w-full px-5 py-3.5 text-lg opacity-60">Checking your membership…</button>
+        ) : waiting ? (
+          <div id="pack-waiting" class="rounded-lg border border-rule bg-white p-4" role="status">
+            <p class="font-bold text-ink">Week {week.n} opens on {opensOn(week.n)}</p>
+            <p class="mt-1 text-[14px] leading-snug text-muted">A new week opens every week you're a member, and you can always print {AHEAD_WEEKS} weeks ahead. You can print up to week {openThrough} right now.</p>
+            <button type="button" onClick={() => setWeekN(openThrough)} class="btn-pencil mt-3 w-full px-4 py-3 text-center text-[16px]">Go to week {openThrough}</button>
+          </div>
         ) : locked ? (
           <div id="pack-locked" class="rounded-lg border border-rule bg-white p-4" role="status">
             <p class="font-bold text-ink">Week {week.n} is part of Tracelings at Home</p>
-            <p class="mt-1 text-[14px] leading-snug text-muted">Week 1 is free to print. Members print all {plan.weeks.length} weeks of this plan, plus a personalized plan for each child.</p>
+            <p class="mt-1 text-[14px] leading-snug text-muted">Week 1 is free to print. Members get all {plan.weeks.length} weeks of this plan, a new week each week, plus a personalized plan for each child.</p>
             <div class="mt-3 grid gap-2">
-              <a href="/membership/" class="btn-pencil px-4 py-3 text-center text-[16px]">Get all {plan.weeks.length} weeks</a>
+              <a href="/membership/" class="btn-pencil px-4 py-3 text-center text-[16px]">Keep going with membership</a>
               <button type="button" onClick={() => setWeekN(1)} class="rounded-lg border border-rule bg-white px-4 py-3 text-[16px] font-bold text-ink">Try week 1 free</button>
             </div>
             <p class="mt-3 text-[13px] text-muted">Already a member? <a href="/account/" class={link}>Sign in</a></p>
@@ -204,15 +218,15 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
                 <button type="button" disabled={busy || listNames.length === 0} onClick={() => save('list')} class="rounded-lg border border-rule bg-white px-4 py-2.5 text-left text-[15px] font-bold text-ink disabled:opacity-50">
                   {listNames.length ? `Week ${week.n} for all ${listNames.length} kids` : 'Week for every kid on your list'}
                 </button>
-                <button type="button" disabled={busy || week.n > plan.weeks.length - 1} onClick={() => save('month')} class="rounded-lg border border-rule bg-white px-4 py-2.5 text-left text-[15px] font-bold text-ink disabled:opacity-50">
-                  Weeks {week.n} to {Math.min(plan.weeks.length, week.n + 3)} in one PDF
+                <button type="button" disabled={busy || monthTo <= week.n} onClick={() => save('month')} class="rounded-lg border border-rule bg-white px-4 py-2.5 text-left text-[15px] font-bold text-ink disabled:opacity-50">
+                  {monthTo > week.n ? `Weeks ${week.n} to ${monthTo} in one PDF` : 'Next weeks in one PDF (when they open)'}
                 </button>
               </div>
               {listNames.length === 0 && <p class="mt-2">Save your kids' names once in <a class={link} href="/name-tracing/">name tracing</a> and they show up here.</p>}
             </>
           ) : (
             <>
-              <span class="font-bold text-ink">Want the whole year?</span> Members print all 36 weeks, for every kid at once or a month of weeks in one PDF, with no footer line, plus a plan built around each child.{' '}
+              <span class="font-bold text-ink">Want the whole year?</span> Members get all 36 weeks, a new one each week with two ready ahead, printed for every kid at once with no footer line, plus a plan built around each child.{' '}
               <a href="/membership/" class={link}>See membership</a>
             </>
           )}

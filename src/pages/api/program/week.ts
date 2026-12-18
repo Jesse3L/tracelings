@@ -8,6 +8,7 @@ import {
   REDOS_PER_WEEK, FAMILY_MONTHLY_CAP, GLOBAL_MONTHLY_CAP,
 } from '../../../lib/server/programStore';
 import type { FamilyDoc } from '../../../lib/program/types';
+import { unlockedThrough, unlockDate } from '../../../lib/weekUnlock';
 
 export const prerender = false;
 
@@ -60,11 +61,11 @@ export const POST: APIRoute = async ({ request, url, cookies }) => {
   if (!childIdOk(body.childId)) return json(400, { error: 'bad_child_id' });
   if (!Number.isInteger(body.weekIndex) || body.weekIndex < 1 || body.weekIndex > 60) return json(400, { error: 'bad_week' });
   if (body.redo !== undefined && typeof body.redo !== 'boolean') return json(400, { error: 'bad_redo' });
-  return weekFor(key, body.childId, body.weekIndex, body.redo === true);
+  return weekFor(key, body.childId, body.weekIndex, body.redo === true, { since: m.ctx.since });
 };
 
 /** The week request after the checks above: returns the saved week or makes it. Exported for tests (caller). */
-export async function weekFor(key: string, childId: string, weekIndex: number, redo: boolean, opts: { caller?: Caller } = {}): Promise<Response> {
+export async function weekFor(key: string, childId: string, weekIndex: number, redo: boolean, opts: { caller?: Caller; since?: string } = {}): Promise<Response> {
   const wk = weekKey(childId, weekIndex);
   try {
     const { doc } = await loadFamily(key);
@@ -82,6 +83,9 @@ export async function weekFor(key: string, childId: string, weekIndex: number, r
     const template = (): WeekContent => ({ ...templateContentFor(child, week), source: 'template' });
 
     if (cached && !redo) return reply(cached, true, used);
+    // Weeks open on a rolling schedule from the day the member joined (lib/weekUnlock.ts). A week they already have
+    // (saved above) still opens; anything new past the open weeks waits for its date.
+    if (weekIndex > unlockedThrough(opts.since)) return json(403, { error: 'week_locked', opensOn: unlockDate(weekIndex, opts.since!) });
     if (redo && used >= REDOS_PER_WEEK) return reply(cached ?? template(), Boolean(cached), used, 'redo-limit');
     if (weekIndex > plan.current + AHEAD) return reply(template(), false, used, 'not-yet');
     if (doc.usage.generations >= FAMILY_MONTHLY_CAP || failedToday(doc) >= FAILED_PER_DAY) return reply(cached ?? template(), Boolean(cached), used, 'limit');

@@ -1,7 +1,7 @@
 // Shared checks for /api/program/*: signed-in, active membership, same-origin POSTs, body size and rate limits.
 // Usage logs carry counts only, never content, profiles or names.
 import type { AstroCookies } from 'astro';
-import { squareConfigured, activeMembership } from './square';
+import { squareConfigured, activeMembership, memberSince } from './square';
 import { json, readSession, type Session } from './session';
 import { familyKey } from './programStore';
 
@@ -38,7 +38,7 @@ export async function readJson(request: Request): Promise<{ ok: true; body: any 
   try { return { ok: true, body: JSON.parse(text) }; } catch { return { ok: false, res: json(400, { error: 'bad_json' }) }; }
 }
 
-export interface MemberCtx { session: Session; key: string }
+export interface MemberCtx { session: Session; key: string; /** First joined (YYYY-MM-DD), for the rolling week unlock. */ since?: string }
 
 /** Signed in AND an active (or pending) Square subscription right now. Otherwise a 401/403 Response. */
 export async function requireMember(cookies: AstroCookies): Promise<{ ok: true; ctx: MemberCtx } | { ok: false; res: Response }> {
@@ -46,15 +46,17 @@ export async function requireMember(cookies: AstroCookies): Promise<{ ok: true; 
   let session: Session | null = null;
   try { session = readSession(cookies); } catch { return { ok: false, res: json(503, { error: 'not_configured' }) }; }
   if (!session) return { ok: false, res: json(401, { error: 'signed_out' }) };
+  let since: string | undefined;
   try {
     const sub = await activeMembership(session.cids);
     if (!sub) return { ok: false, res: json(403, { error: 'not_member' }) };
+    since = await memberSince(session.cids).catch(() => undefined);
   } catch (e) {
     // Unlike the read-only /api/member/me, program endpoints spend money, so they fail closed.
     console.error('program: membership check failed', (e as Error).message);
     return { ok: false, res: json(503, { error: 'membership_check_failed' }) };
   }
-  return { ok: true, ctx: { session, key: familyKey(session.email) } };
+  return { ok: true, ctx: { session, key: familyKey(session.email), since } };
 }
 
 export { json };

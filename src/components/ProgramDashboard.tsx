@@ -11,6 +11,8 @@ import { loadThemeIcons } from '../lib/program/themes';
 import { loadFont, type LoadedFont } from '../lib/fontshape';
 import { buildProgressReport, SKILL_LABELS } from '../lib/program/report';
 import { PLANS } from '../lib/homeschool';
+import { useMember } from '../lib/member';
+import { unlockedThrough, unlockDate, shortDate } from '../lib/weekUnlock';
 import { savePdf } from '../lib/download';
 import { whatLabel } from '../lib/what';
 import { pageToSvg, imagesIn, loadImages } from '../lib/render';
@@ -55,6 +57,7 @@ const TRACK: Record<string, string> = { 'pre-k': 'Pre-K track', kindergarten: 'K
 const weekTitle = (wk: ProgramWeek) => (PLANS[wk.level].weeks[wk.baseWeek - 1] ? engineWeekTitle(wk) : `Week ${wk.baseWeek}`);
 
 export default function ProgramDashboard() {
+  const member = useMember();
   const [book, setBook] = useState<Page[]>([]);
   const [screen, setScreen] = useState<{ parts: ProgramWeekParts; title: string; key: string } | null>(null);
   const [fam, setFam] = useState<FamilyResponse | null>(null);
@@ -180,7 +183,7 @@ export default function ProgramDashboard() {
     const r = await api<WeekResponse>('/api/program/week/', { childId: kid.profile.id, weekIndex: wk.index, ...(redo ? { redo: true } : {}) });
     if (!r.ok) {
       setBusy('');
-      setMsg({ kind: 'error', text: r.error === 'busy' ? 'That week is still being made. Try again in a few seconds.' : r.status === 401 || r.status === 403 ? 'Please sign in again to print member weeks.' : 'We couldn’t get that week just now. Please try again in a minute.' });
+      setMsg({ kind: 'error', text: r.error === 'busy' ? 'That week is still being made. Try again in a few seconds.' : r.error === 'week_locked' ? `Week ${wk.index} opens on ${shortDate(r.data?.opensOn ?? '')}. New weeks open each week you're a member.` : r.status === 401 || r.status === 403 ? 'Please sign in again to print member weeks.' : 'We couldn’t get that week just now. Please try again in a minute.' });
       return;
     }
     const k = `${kid.profile.id}:${wk.index}`;
@@ -221,7 +224,7 @@ export default function ProgramDashboard() {
     const r = await api<WeekResponse>('/api/program/week/', { childId: kid.profile.id, weekIndex: wk.index });
     if (!r.ok) {
       setBusy('');
-      setMsg({ kind: 'error', text: r.error === 'busy' ? 'That week is still being made. Try again in a few seconds.' : r.status === 401 || r.status === 403 ? 'Please sign in again to open member weeks.' : 'We couldn’t get that week just now. Please try again in a minute.' });
+      setMsg({ kind: 'error', text: r.error === 'busy' ? 'That week is still being made. Try again in a few seconds.' : r.error === 'week_locked' ? `Week ${wk.index} opens on ${shortDate(r.data?.opensOn ?? '')}. New weeks open each week you're a member.` : r.status === 401 || r.status === 403 ? 'Please sign in again to open member weeks.' : 'We couldn’t get that week just now. Please try again in a minute.' });
       return;
     }
     setRedosLeft((s) => ({ ...s, [`${kid.profile.id}:${wk.index}`]: r.data.redosLeft }));
@@ -329,6 +332,8 @@ export default function ProgramDashboard() {
   }
 
   const focus = week?.focus ?? [];
+  // Weeks past this one open on a rolling schedule from the day they joined (lib/weekUnlock.ts); the server checks too.
+  const openThrough = unlockedThrough(member.since);
   const timeline = plan ? (showAll ? plan.weeks : plan.weeks.slice(Math.max(0, plan.current - 3), plan.current + 5)) : [];
 
   return (
@@ -466,11 +471,15 @@ export default function ProgramDashboard() {
                   {wk.index === plan.current && <span class="ml-1 rounded-full bg-sky px-2 py-0.5 text-[12px] font-bold text-ink">now</span>}
                   <span class="block text-[13px] text-muted">{THEME_NAMES[wk.theme] ?? wk.theme}</span>
                 </span>
-                <span class="flex gap-3 text-[14px]">
-                  {wk.index !== plan.current && <button type="button" disabled={Boolean(busy)} onClick={() => moveTo(wk.index)} class={link}>Make current</button>}
-                  <button type="button" disabled={Boolean(busy)} onClick={() => openOnScreen(wk)} class={link}>{busy === `screen-${wk.index}` ? 'Opening…' : 'On screen'}</button>
-                  <button type="button" disabled={Boolean(busy)} onClick={() => printWeek(wk)} class={link}>{busy === `week-${wk.index}` ? 'Making…' : 'Print'}</button>
-                </span>
+                {wk.index > openThrough && member.since ? (
+                  <span class="text-[14px] text-muted">Opens {shortDate(unlockDate(wk.index, member.since))}</span>
+                ) : (
+                  <span class="flex gap-3 text-[14px]">
+                    {wk.index !== plan.current && <button type="button" disabled={Boolean(busy)} onClick={() => moveTo(wk.index)} class={link}>Make current</button>}
+                    <button type="button" disabled={Boolean(busy)} onClick={() => openOnScreen(wk)} class={link}>{busy === `screen-${wk.index}` ? 'Opening…' : 'On screen'}</button>
+                    <button type="button" disabled={Boolean(busy)} onClick={() => printWeek(wk)} class={link}>{busy === `week-${wk.index}` ? 'Making…' : 'Print'}</button>
+                  </span>
+                )}
               </li>
             ))}
           </ol>
@@ -533,7 +542,7 @@ function OfflineWeek({ local, paper, setPaper, font }: { local: { children: Chil
   if (!kid || !plan) {
     return (
       <div class="rounded-xl border border-hairline bg-white p-5 sm:p-6 text-[15px]">
-        <p class="text-muted">No kids are saved on this device yet. Meanwhile, every week of the <a href="/homeschool/" class={link}>36-week homeschool plans</a> is ready to print with your membership.</p>
+        <p class="text-muted">No kids are saved on this device yet. Meanwhile, the <a href="/homeschool/" class={link}>36-week homeschool plans</a> are ready to print with your membership, a new week each week.</p>
       </div>
     );
   }
