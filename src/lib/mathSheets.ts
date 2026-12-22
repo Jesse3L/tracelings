@@ -185,9 +185,10 @@ function tenFramePage(o: MathOptions): Page {
     : 'Count the dots in each ten frame. Write how many in the box.') + 12;
   const rand = rng(`tf-${o.range}-${o.seed}`);
   const bottom = h - M - 30;
+  let nums: number[];
   if (big) {
     // One problem per row: two frames side by side (a double ten frame), then the answer box.
-    const nums = pickNumbers(rand, 20, 5, o.series === 'ten-frames' ? 11 : 6); // the ten frames page keeps 1 to 20 to the teens
+    nums = pickNumbers(rand, 20, 5, o.series === 'ten-frames' ? 11 : 6); // the ten frames page keeps 1 to 20 to the teens
     const rowH = (bottom - y0) / nums.length;
     const cell = Math.min(34, (rowH - 22) / 2);
     nums.forEach((n, i) => {
@@ -198,7 +199,7 @@ function tenFramePage(o: MathOptions): Page {
     });
   } else {
     // Six problems in two columns.
-    const nums = pickNumbers(rand, o.range, 6);
+    nums = pickNumbers(rand, o.range, 6);
     const rowH = (bottom - y0) / 3;
     const colW = (w - 2 * M) / 2;
     const cell = Math.min(36, (colW - 90) / 5);
@@ -210,7 +211,7 @@ function tenFramePage(o: MathOptions): Page {
     });
   }
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: nums.map(String) };
 }
 
 /** Lays out `n` shapes in rows of 5 (groups of five are easier to count), centered on cx. */
@@ -268,10 +269,12 @@ function moreLessPage(o: MathOptions): Page {
   const rowH = (h - M - 30 - y0) / rows;
   const half = (w - 2 * M - 24) / 2;
   const cap = Math.min(o.range, 15); // past 15 the groups get too crowded to count on paper
+  const ans: string[] = []; // which side to circle
   for (let i = 0; i < rows; i++) {
     const a = 1 + Math.floor(rand() * cap);
     let b = 1 + Math.floor(rand() * cap);
     while (b === a) b = 1 + Math.floor(rand() * cap);
+    ans.push((a > b) === (o.compare === 'more') ? 'left' : 'right');
     const yT = y0 + i * rowH + 8;
     const bh = rowH - 16;
     const s = SHAPES[(i + o.seed) % SHAPES.length];
@@ -283,7 +286,7 @@ function moreLessPage(o: MathOptions): Page {
     });
   }
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: ans };
 }
 
 function missingPage(o: MathOptions): Page {
@@ -418,7 +421,7 @@ function makeTenPage(o: MathOptions): Page {
     say(items, '=  10', sx + 140, ty, 26);
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: nums.map((n) => String(10 - n)) };
 }
 
 /** Ten frame addition: blue dots plus orange dots, write the sum. Sums up to 5, 10 or 20. */
@@ -464,7 +467,7 @@ function tfAddPage(o: MathOptions): Page {
     items.push({ kind: 'path', d: box(bx, y + cell - 26, 62, 52, 8), color: INK, width: 1.5 });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: pairs.map(([a, b]) => String(a + b)) };
 }
 
 // ---------- Kindergarten more or less ----------
@@ -531,7 +534,7 @@ function compareNumbersPage(o: MathOptions): Page {
     });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map(([a, b]) => String(o.compare === 'more' ? Math.max(a, b) : Math.min(a, b))) };
 }
 
 /** Greater than, less than: write >, < or = in the circle between two numbers. */
@@ -572,7 +575,7 @@ function compareSymbolsPage(o: MathOptions): Page {
     }
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map(([a, b]) => (a > b ? '>' : a < b ? '<' : '=')) };
 }
 
 /** One more, one less: write the number that comes before and after. */
@@ -602,7 +605,7 @@ function oneMoreLessPage(o: MathOptions): Page {
     });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: nums.map((n) => `${n - 1} and ${n + 1}`) };
 }
 
 // ---------- Kindergarten addition and subtraction ----------
@@ -686,7 +689,7 @@ function addPicturesPage(o: MathOptions): Page {
     items.push({ kind: 'path', d: box(x + (w - M - x - bw) / 2, cy - 28, bw, 56, 8), color: INK, width: 1.6 });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map(([a, b]) => String(a + b)) };
 }
 
 /** Number line addition (or subtraction): start on the dot, hop forward (or back), write where you land. */
@@ -726,7 +729,7 @@ function numberLinePage(o: MathOptions, sub = false): Page {
     items.push({ kind: 'dot', cx: x0 + a * step, cy: ly, r: 5.5, color: DOT });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map(([a, b]) => String(sub ? a - b : a + b)) };
 }
 
 /** Addition (or subtraction) facts: twelve number sentences in two columns. */
@@ -753,7 +756,7 @@ function factsPage(o: MathOptions, sub = false): Page {
     items.push({ kind: 'path', d: box(bx, cy - 27, 62, 54, 8), color: INK, width: 1.5 });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map(([a, b]) => String(sub ? a - b : a + b)) };
 }
 
 /**
@@ -805,7 +808,7 @@ function subtractPicturesPage(o: MathOptions, self = false): Page {
     items.push({ kind: 'path', d: box(sx + (wide ? 118 : 104), cy - 26, 58, 52, 8), color: INK, width: 1.5 });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map(([a, b]) => String(a - b)) };
 }
 
 // ---------- Kindergarten mixed addition and subtraction ----------
@@ -885,7 +888,7 @@ function mixedPicturesPage(o: MathOptions): Page {
     items.push({ kind: 'path', d: box(sx + (wide ? 118 : 104), cy - 26, 58, 52, 8), color: INK, width: 1.5 });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map((p) => String(answer(p))) };
 }
 
 /** Mixed number line: hop forward for +, back for -. */
@@ -921,7 +924,7 @@ function mixedNumberLinePage(o: MathOptions): Page {
     items.push({ kind: 'dot', cx: x0 + p.a * step, cy: ly, r: 5.5, color: DOT });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map((p) => String(answer(p))) };
 }
 
 /** Mixed facts: twelve number sentences, six adding and six taking away, in two columns. */
@@ -946,7 +949,7 @@ function mixedFactsPage(o: MathOptions): Page {
     items.push({ kind: 'path', d: box(x + (wide ? 138 : 122), cy - 27, 62, 54, 8), color: INK, width: 1.5 });
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map((p) => String(answer(p))) };
 }
 
 /** Plus or minus?: the answer is given; write + or - in the circle so the number sentence is true. */
@@ -978,7 +981,7 @@ function plusMinusPage(o: MathOptions): Page {
     say(items, String(answer(p)), ccx + 30 + aw + 52, cy + size * 0.35, size);
   });
   footer(items, w, h, o.credit, labelFor(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map((p) => p.op) };
 }
 
 /**

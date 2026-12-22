@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import PackShop from '../../components/PackShop.tsx';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import { SITE } from '../../config';
+import { PACKS, PACK_SAMPLES, packPrice } from '../../lib/pack';
+import { faqText } from '../../lib/seo';
+
+const pack = PACKS.kindergarten;
+const n = pack.pages.letter;
+const price = packPrice(pack);
+const url = new URL(pack.path, SITE.url).href;
+const title = `Kindergarten Worksheet Pack: ${n} Pages, ${price} | ${SITE.name}`;
+const description = `A printable kindergarten worksheet pack with your child's name on the pages: word families, sight words and math within 10. ${n} pages, ${price} once.`;
+const src = (file: string) => `/previews/kindergarten-pack-${file}.webp`;
+const sample = (file: (typeof PACK_SAMPLES)[number]['file']) => PACK_SAMPLES.find((s) => s.file === file)!;
+const fan = [sample('cover'), sample('word-family-house'), sample('word-problems')];
+
+const contents = [
+  { what: 'Word families', pages: 102, detail: 'The 17 short vowel families, from -at to -ed. Each one gets six pages: read, trace, find, sort, a word house and a cut-out slider.' },
+  { what: 'Sight words', pages: 15, detail: 'The 52 kindergarten words on the Dolch list, on tracing pages and as cut-out flash cards.' },
+  { what: 'Ten frames', pages: 14, detail: 'Count the dots, draw the number, make 10, and a first look at the teens.' },
+  { what: 'More or less', pages: 9, detail: 'Bigger and smaller numbers, one more and one less, then the > and < signs.' },
+  { what: 'Addition and subtraction', pages: 28, detail: 'Pictures first, then number lines, then plain facts. Within 5, then within 10, then both signs on one page.' },
+  { what: 'Word problems', pages: 6, detail: 'Short stories to read out loud, with farm animals, dinosaurs, trucks and more to count.' },
+  { what: 'Cover, page list, progress chart and answer key', pages: 5, detail: 'The answer key covers the math pages that have one right answer.' },
+];
+
+const faqs = [
+  { q: 'Aren’t your worksheets free?', a: 'Yes, one page at a time, and they stay free. The pack is for having the whole set in one PDF: the pages are already picked, put in order and numbered, with an answer key and a progress chart. If you only need a page or two, use the free makers.', html: 'Yes, one page at a time, and they stay free. The pack is for having the whole set in one PDF: the pages are already picked, put in order and numbered, with an answer key and a progress chart. If you only need a page or two, use the free <a href="/word-families/">word family</a>, <a href="/sight-words/">sight word</a> and <a href="/math-worksheets/kindergarten/">kindergarten math</a> makers.' },
+  { q: 'Can I print it for more than one child?', a: 'Yes. Type a different name and download it again, as many times as you need, for the kids at home or in your own classroom. You can also leave the name empty and write it by hand.' },
+  { q: 'Is this a full kindergarten curriculum?', a: 'No. It is practice for reading and math, with no daily lesson plan. If you want a plan for each week, look at the 36-week kindergarten plan, where the first week is free.', html: 'No. It is practice for reading and math, with no daily lesson plan. If you want a plan for each week, look at the 36-week <a href="/homeschool/kindergarten/">kindergarten plan</a>, where the first week is free.' },
+  { q: 'What age is it for?', a: 'Many kids work on these skills between ages 5 and 6, some earlier and some later. Each section starts easy, so begin where your child feels sure and skip what they already know. If you have concerns, ask your child’s teacher or pediatrician.' },
+  { q: 'How do I get the PDF?', a: `It downloads on this page right after you pay, and a link goes to your email so you can open it on another device. It has ${pack.pages.letter} pages on US Letter and ${pack.pages.a4} on A4. Nothing is mailed.` },
+  { q: 'Is this a subscription?', a: `No. It is one payment of ${price} and nothing renews. Members of Tracelings at Home already have the pack with their membership.` },
+  { q: 'How were the pages made?', a: 'With software and AI tools. The layout, handwriting lines and number problems are drawn by our own page maker, and AI tools helped write the sentences and draw the small pictures.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: pack.title, description, url,
+    image: SITE.url + src('cover'),
+    brand: { '@type': 'Brand', name: SITE.name },
+    offers: { '@type': 'Offer', price: (pack.cents / 100).toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Kindergarten worksheet pack', item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })) },
+];
+if (contents.reduce((t, c) => t + c.pages, 0) !== n) throw new Error('Kindergarten pack: the page counts on the sales page do not add up to the pack total');
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Kindergarten worksheet pack</span>
+    </nav>
+
+    <div class="pt-6 grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start">
+      <div>
+        <h1 class="text-[2rem] sm:text-[2.75rem] font-bold"><span class="ruled">A kindergarten worksheet pack with your child's name on it</span></h1>
+        <p class="mt-4 text-[1.075rem] leading-relaxed text-body-ink">
+          {n} pages of word families, sight words and math within 10, in one printable PDF for {price}. Type a name once and it's on the worksheets when you print.
+        </p>
+        <div class="mt-6 lg:max-w-[460px]">
+          <PackShop client:load packId={pack.id} />
+        </div>
+      </div>
+
+      <figure class="table-band rounded-[20px] p-6 sm:p-10" aria-label="Three pages from the kindergarten worksheet pack">
+        <div class="fan is-open mx-auto max-w-[480px]">
+          <div class="fan-sheet" style="top:0;right:0;width:50%;transform:rotate(5deg) translate(2%,2%)">
+            <span class="fan-tab is-paid">Math with pictures</span>
+            <img src={src(fan[2].file)} alt={fan[2].alt} width="800" height="1035" loading="eager" class="w-full h-auto" />
+          </div>
+          <div class="fan-sheet" style="top:10%;left:0;width:50%;transform:rotate(-6deg) translate(-2%,0)">
+            <img src={src(fan[1].file)} alt={fan[1].alt} width="800" height="1035" loading="eager" class="w-full h-auto" />
+          </div>
+          <div class="fan-sheet" style="bottom:-4%;left:27%;width:50%;transform:rotate(-1.5deg)">
+            <span class="fan-tab is-paid">Their name on the cover</span>
+            <img src={src(fan[0].file)} alt={fan[0].alt} width="800" height="1035" loading="eager" fetchpriority="high" class="w-full h-auto" />
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <section class="mt-16 sm:mt-24" aria-labelledby="inside">
+      <h2 id="inside" class="text-[1.7rem] sm:text-[2rem] font-bold">What's in the {n} pages</h2>
+      <dl class="mt-6 border-y border-hairline divide-y divide-hairline">
+        {contents.map((c) => (
+          <div class="py-4 grid gap-x-6 gap-y-1 grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_auto]">
+            <dt class="font-bold text-ink">{c.what}</dt>
+            <dd class="col-span-2 row-start-2 sm:col-span-1 sm:row-start-auto text-body-ink leading-relaxed">{c.detail}</dd>
+            <dd class="col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto text-right text-muted whitespace-nowrap">{c.pages} pages</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-16 sm:mt-24" aria-labelledby="pages">
+      <h2 id="pages" class="text-[1.7rem] sm:text-[2rem] font-bold">Look at the real pages first</h2>
+      <p class="mt-2 max-w-[62ch] text-muted">These are straight from the PDF, made with the name Emma. Tap one to see it big.</p>
+      <ul class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        {PACK_SAMPLES.map((s) => (
+          <li>
+            <a href={src(s.file)} target="_blank" rel="noopener" class="group block">
+              <span class="block sheet-frame overflow-hidden group-hover:border-rule">
+                <img src={src(s.file)} alt={s.alt} width="800" height="1035" loading="lazy" decoding="async" class="w-full h-auto" />
+              </span>
+              <span class="mt-1.5 block text-[14px] leading-snug text-ink group-hover:underline decoration-rule underline-offset-4">{s.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-16 sm:mt-24 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-start">
+      <div class="prose-tl">
+        <h2 class="mt-0!">How to use it</h2>
+        <p>Print a few pages at a time. One word family page, a row of sight words and one math page is plenty for a sitting.</p>
+        <p>Stay on one word family for a few days before the next. The math sections start with pictures and get harder as they go, so buttons or dry pasta help early on.</p>
+        <p>Page 3 is a chart of every word family and sight word. Your child colors a box when the words feel easy.</p>
+      </div>
+      <div>
+        <h2 class="text-[1.7rem] font-bold">Questions</h2>
+        <div class="mt-4"><Faqs faqs={faqs} /></div>
+      </div>
+    </section>
+  </div>
+</Base>
