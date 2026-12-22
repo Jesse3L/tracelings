@@ -265,7 +265,7 @@ export function buildWordProblemPage(o: WPOptions): Page {
     sentence(items, w - M - SENTENCE_W, midY, o.kind === 'wp-mixed' ? 'blank' : p.op);
   });
   footer(items, w, h, o.credit, wpLabel(o));
-  return { w, h, items };
+  return { w, h, items, answers: list.map((p) => String(p.op === '+' ? p.a + p.b : p.a - p.b)) };
 }
 
 /** Several different pages (members print a short set at once). */

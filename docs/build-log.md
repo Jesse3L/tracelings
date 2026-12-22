@@ -406,3 +406,8 @@ Jesse chose (Dec 17) to keep the 133 single coloring pages Google never crawled 
 ## 2026-12-22: Free homeschool week with no email step (/free-homeschool-week/)
 
 Jesse approved (Dec 22) one free sampler page with no email step, so "free homeschool resources" roundups that only list no-sign-up downloads (and the AI assistants that cite them) can link Tracelings. The page prints week 1 of the Pre-K or kindergarten plan with `WeekPack noEmail` (only week 1; every other download on the site still asks for an email once). Linked from the /program/ hero ("Rather skip the questions?") and the /homeschool/ free list; added to llms.txt. The Monday AI search check was switched back on the same day.
+
+## 2026-12-22: Kindergarten Reading and Math Pack (/kindergarten-worksheet-pack/), one-time purchase
+
+Jesse chose (Dec 22) to sell a pack on Tracelings instead of Teachers Pay Teachers or Etsy. 179 pages on US Letter (178 on A4), built in the buyer's browser by `src/lib/kinderPack.ts` from the existing makers, with an answer key (`Page.answers`, never drawn on the sheet itself). Price and page counts live in `src/lib/pack.ts`. Buying copies the $5 coloring book: Square card form on the page, signed receipt kept on the device, link by email, included for members. Linked from /word-families/ and /math-worksheets/kindergarten/; added to llms.txt. No new keyword research; the page is named for "kindergarten worksheet pack".
+Checks: `scripts/render-kinder-pack.mts` (margins, answers, page counts, long names), `scripts/qa/pack-flow.mjs` (buy, declined card, download, emailed link, members). Sample images: `scripts/make-pack-previews.mts`.

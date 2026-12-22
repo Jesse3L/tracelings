@@ -30,7 +30,11 @@ export type Item =
   // embeds the bytes loaded with loadImages (render.ts), the on-screen SVG links the URL.
   | { kind: 'image'; x: number; y: number; w: number; h: number; src: string };
 
-export interface Page { w: number; h: number; items: Item[] }
+export interface Page {
+  w: number; h: number; items: Item[];
+  /** The answers in reading order, on pages that have right answers (the paid pack prints them as an answer key). Never drawn on the page itself. */
+  answers?: string[];
+}
 
 export const PAPER: Record<Paper, { w: number; h: number }> = {
   letter: { w: 612, h: 792 },

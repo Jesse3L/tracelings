@@ -122,6 +122,17 @@ http.createServer(async (req, res) => {
   if (cust) { const id = decodeURIComponent(cust[1]); const email = Object.entries(people).find(([, p]) => p.cids.includes(id))?.[0]; return email ? send(res, 200, { customer: { id, email_address: email } }) : send(res, 404, { errors: [{ code: 'NOT_FOUND' }] }); }
   const m = u.pathname.match(/^\/v2\/subscriptions\/([^/]+)\/cancel$/);
   if (m) { const s = subs.find((x) => x.id === decodeURIComponent(m[1])); if (!s) return send(res, 404, { errors: [{ code: 'NOT_FOUND' }] }); s.canceled_date = s.charged_through_date ?? '2026-11-16'; return send(res, 200, { subscription: { ...s, plan_variation_id: s.variation ?? varIdFor(s.plan) } }); }
+  // In-page one-time purchases (payItemInPlace): an order, then a payment. A token containing "declined" is refused.
+  if (u.pathname === '/v2/orders' && req.method === 'POST') {
+    const id = `ORDER_ITEM_${++orderN}`; const o = JSON.parse(b).order;
+    orders[id] = { ...o, id, state: 'OPEN' };
+    return send(res, 200, { order: orders[id] });
+  }
+  if (u.pathname === '/v2/payments' && req.method === 'POST') {
+    const p = JSON.parse(b);
+    if (/declined/.test(p.source_id)) return send(res, 402, { errors: [{ category: 'PAYMENT_METHOD_ERROR', code: 'CARD_DECLINED', detail: 'Declined' }] });
+    return send(res, 200, { payment: { id: `PAY_${orderN}`, status: 'COMPLETED', order_id: p.order_id, amount_money: p.amount_money } });
+  }
   if (u.pathname === '/v2/cards') return send(res, 200, { cards: (cards[u.searchParams.get('customer_id') ?? ''] ?? []).map((l) => ({ last_4: l, enabled: true })) });
   send(res, 404, { errors: [{ code: 'NOT_FOUND' }] });
 }).listen(Number(process.env.SQ_PORT ?? 4110), '127.0.0.1');
