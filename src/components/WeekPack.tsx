@@ -25,8 +25,9 @@ const MATH_KEY = 'tl-prek-extra-math';
  * their saved list, or up to four open weeks at once. Members' weeks open on a rolling schedule from the day they
  * joined: the current week plus two ahead (lib/weekUnlock.ts). Devices that used the free plans before Oct 24, 2026 keep every week
  * free until the end of Nov 30 (see lib/homeschoolAccess.ts). This is a browser-side lock.
+ * With noEmail, week 1 prints without the email step (Jesse, Dec 22, 2026: one no-email sampler page).
  */
-export default function WeekPack(props: { level?: Level; week?: number; fixedLevel?: boolean; source?: string; heading?: string; faith?: boolean }) {
+export default function WeekPack(props: { level?: Level; week?: number; fixedLevel?: boolean; source?: string; heading?: string; faith?: boolean; noEmail?: boolean }) {
   const [level, setLevel] = useState<Level>(props.level ?? 'pre-k');
   const [weekN, setWeekN] = useState(props.week ?? 1);
   const [name, setName] = useState('');
@@ -106,7 +107,8 @@ export default function WeekPack(props: { level?: Level; week?: number; fixedLev
       setBusy(false);
     }
   }
-  const ask = (kind: 'week' | 'list' | 'month') => (!member.member && needsEmail() ? setGate(kind) : save(kind));
+  // noEmail (the /free-homeschool-week/ sampler): the free week prints with no email step. Other kinds are member-only anyway.
+  const ask = (kind: 'week' | 'list' | 'month') => (!member.member && needsEmail() && !(props.noEmail && kind === 'week') ? setGate(kind) : save(kind));
 
   return (
     <div class="grid gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">

@@ -402,3 +402,7 @@ From the approved keep/improve/combine list. Each letter page now has "About the
 ## 2026-12-17: 133 single coloring pages hidden from Google
 
 Jesse chose (Dec 17) to keep the 133 single coloring pages Google never crawled live for members, downloads, Color on screen and emails, but to noindex them and take them out of the sitemap. The list is src/data/coloring-noindex.json; remove a path to offer that page to Google again. Sitemap went from 393 to 260 URLs. The 47 single coloring pages already indexed are unchanged.
+
+## 2026-12-22: Free homeschool week with no email step (/free-homeschool-week/)
+
+Jesse approved (Dec 22) one free sampler page with no email step, so "free homeschool resources" roundups that only list no-sign-up downloads (and the AI assistants that cite them) can link Tracelings. The page prints week 1 of the Pre-K or kindergarten plan with `WeekPack noEmail` (only week 1; every other download on the site still asks for an email once). Linked from the /program/ hero ("Rather skip the questions?") and the /homeschool/ free list; added to llms.txt. The Monday AI search check was switched back on the same day.

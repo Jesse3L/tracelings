@@ -1,0 +1,126 @@
+---
+// A no-email sampler (Jesse, Dec 22, 2026): week 1 of the Pre-K or kindergarten plan prints with no email step,
+// so "free homeschool resources" roundups that only list no-sign-up downloads can link to it. Everything else on
+// the site keeps the email step.
+import { faqText } from '../../lib/seo';
+import Base from '../../layouts/Base.astro';
+import WeekPack from '../../components/WeekPack.tsx';
+import FreeTools from '../../components/homeschool/FreeTools.astro';
+import Faqs from '../../components/homeschool/Faqs.astro';
+import { SITE } from '../../config';
+
+const url = new URL('/free-homeschool-week/', SITE.url).href;
+const title = `Free Homeschool Week for Pre-K and K, No Email | ${SITE.name}`;
+const description = 'Print a free week of homeschool for preschool or kindergarten: a plan page and five short daily pages with your child\'s name. No email or sign-up needed.';
+
+const days = [
+  { d: 'Plan page', p: 'The whole week on one sheet for you: what to do each day, how to teach it, and three ideas away from the paper.' },
+  { d: 'Monday', p: 'Trace their name on handwriting lines, with green dots where each stroke starts.' },
+  { d: 'Tuesday', p: 'A letter hunt: circle every letter that is in their name.' },
+  { d: 'Wednesday', p: 'Color their name in big bubble letters and talk about the first letter and its sound.' },
+  { d: 'Thursday', p: 'A counting page to trace a number, count the dots and color that many.' },
+  { d: 'Friday', p: 'Pre-K traces their name again to see how much steadier it is. Kindergarten traces the first two sight words, a and and.' },
+];
+
+const faqs = [
+  { q: 'Do I need to give an email to print this week?', a: 'No. This page prints week 1 with no email, no account and no card. Type your child\'s name, pick Pre-K or kindergarten and paper size, and download the PDF.' },
+  { q: 'What age is the free week for?', a: 'The Pre-K week suits many kids ages 3 to 5. The kindergarten week suits many kids ages 5 to 6. Kids develop at different speeds, so pick the one that feels right and switch if it is too easy or too hard.' },
+  { q: 'How long does each day take?', a: 'About 10 to 15 minutes for the page, plus a few minutes of the ideas away from the paper. Stop while it is still fun.' },
+  { q: 'Does my child\'s name get sent anywhere?', a: 'No. The PDF is built in your browser. The name is never sent to our server, never stored and never put in a link.' },
+  { q: 'What comes after week 1?', a: 'Weeks 2 to 36 of the Pre-K and kindergarten plans are part of Tracelings at Home, $14.99 a month or $99 a year for up to 4 kids, which also builds a plan around your child\'s level and interests. Every one-page printable on Tracelings stays free.', html: 'Weeks 2 to 36 of the <a href="/homeschool/preschool/">Pre-K</a> and <a href="/homeschool/kindergarten/">kindergarten</a> plans are part of <a href="/program/">Tracelings at Home</a>, $14.99 a month or $99 a year for up to 4 kids, which also builds a plan around your child\'s level and interests. Every one-page printable on Tracelings stays free.' },
+  { q: 'Can I share this page with other parents or my homeschool group?', a: 'Yes. Link to this page and anyone can print their own free week with their child\'s name, no sign-up needed.' },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: 'Free homeschool week for Pre-K and kindergarten',
+    url,
+    learningResourceType: 'Worksheet',
+    educationalLevel: 'Preschool, Pre-kindergarten, Kindergarten',
+    teaches: 'Name writing, letter recognition, counting',
+    isAccessibleForFree: true,
+    inLanguage: 'en-US',
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Homeschool', item: SITE.url + '/homeschool/' },
+      { '@type': 'ListItem', position: 3, name: 'Free homeschool week', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqText(f) } })),
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[14px] text-muted">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/homeschool/" class="hover:text-ink">Homeschool</a> <span aria-hidden="true">/</span> <span aria-current="page">Free homeschool week</span>
+    </nav>
+
+    <header class="pt-6 pb-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center">
+      <div>
+        <h1 class="text-[2.1rem] sm:text-[2.8rem] font-bold leading-tight"><span class="ruled">A free homeschool week, no email needed</span></h1>
+        <p class="mt-4 text-lg text-muted leading-relaxed">
+          Print week 1 of our Pre-K or kindergarten homeschool plan for free, with your child's name on every page.
+          You get a plan page for you and five short daily pages, about 10 to 15 minutes a day. No email, no account and no card.
+        </p>
+        <a href="#print" class="btn-pencil mt-6 inline-block px-6 py-3.5 text-lg">Print the free week</a>
+      </div>
+      <div class="table-band -mx-4 sm:mx-0 sm:rounded-3xl px-6 py-8 sm:p-10" aria-hidden="true">
+        <div class="fan is-open mx-auto max-w-[460px]" style="aspect-ratio: 1 / .95">
+          <div class="fan-sheet" style="top:0; left:2%; width:50%; transform: rotate(-5deg)"><span class="fan-tab">Plan for you</span><img src="/previews/homeschool-preschool-week-2.webp" alt="" width="800" height="1035" class="block w-full h-auto" /></div>
+          <div class="fan-sheet" style="top:6%; right:0; width:50%; transform: rotate(4deg)"><span class="fan-tab">Counting</span><img src="/previews/dinosaur-worksheet-preschool-counting.webp" alt="" width="800" height="1035" class="block w-full h-auto" /></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] items-start" aria-labelledby="inside-h">
+      <div>
+        <h2 id="inside-h" class="text-[1.6rem] font-bold">What's in the free week</h2>
+        <p class="mt-2 text-muted leading-relaxed">Week 1 is about your child's own name, the word most kids want to write first. It is the same week 1 that starts our 36-week plans, so you can see exactly how the plans work.</p>
+      </div>
+      <ol class="divide-y divide-hairline border-y border-hairline">
+        {days.map((x) => (
+          <li class="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-3">
+            <span class="font-bold text-ink">{x.d}</span>
+            <span class="text-[15px] text-muted leading-relaxed">{x.p}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="print" class="mt-14 scroll-mt-24" aria-labelledby="print-h">
+      <h2 id="print-h" class="text-[1.6rem] sm:text-[1.9rem] font-bold">Print week 1</h2>
+      <p class="mt-1 mb-6 text-muted">Pick Pre-K or kindergarten, type your child's name and download. The PDF is made on your device.</p>
+      <WeekPack client:load level="pre-k" week={1} noEmail source="free-week" />
+      <noscript><p class="mt-4 text-muted">The free week needs JavaScript turned on.</p></noscript>
+    </section>
+
+    <section class="prose-tl max-w-[68ch] mt-14" aria-labelledby="next-h">
+      <h2 id="next-h">After week 1</h2>
+      <p>
+        If the week works for your family, weeks 2 to 36 continue with a letter or two each week in phonics order, a number of the week, and
+        name practice, then word families, sight words and adding within 10 in kindergarten.
+        They come with <a href="/program/">Tracelings at Home</a> ($14.99 a month or $99 a year for up to 4 kids), which also builds each child a plan
+        themed on what they love.
+        You can see every week of the <a href="/homeschool/preschool/">Pre-K plan</a> and the <a href="/homeschool/kindergarten/">kindergarten plan</a> before you decide.
+      </p>
+    </section>
+
+    <FreeTools />
+
+    <section class="prose-tl max-w-[68ch] mt-14 mb-4" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <Faqs faqs={faqs} />
+    </section>
+  </div>
+</Base>
