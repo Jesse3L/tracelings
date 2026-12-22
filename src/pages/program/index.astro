@@ -6,6 +6,9 @@ import Faqs from '../../components/homeschool/Faqs.astro';
 import WeekShelf from '../../components/site/WeekShelf.astro';
 import { SITE } from '../../config';
 import { THEMES, THEME_IDS, coverUrl, iconUrl } from '../../lib/program/themes';
+import { PACKS, packPrice } from '../../lib/pack';
+
+const kPack = PACKS.kindergarten;
 
 const url = new URL('/program/', SITE.url).href;
 const title = `Personalized Homeschool Program for Pre-K and K | ${SITE.name}`;
@@ -90,6 +93,7 @@ const strip = ['dinosaurs', 'unicorns', 'trucks', 'ocean', 'space', 'farm'] as c
         </div>
         <p class="mt-3 text-[14px] text-muted">About 5 minutes. No card needed. Names stay on your device.</p>
         <p class="mt-2 text-[15px] text-muted">Rather skip the questions? <a href="/free-homeschool-week/" class="text-link underline underline-offset-2">Print a ready-made week 1</a> now, no email needed.</p>
+        <p class="mt-2 text-[15px] text-muted">Not ready for a plan? The <a href={kPack.path} class="text-link underline underline-offset-2">kindergarten reading and math pack</a> is {packPrice(kPack)} once, and members already get it.</p>
       </div>
       <div class="table-band -mx-4 sm:mx-0 sm:rounded-3xl px-6 py-8 sm:p-10" aria-hidden="true">
         <div class="fan is-open mx-auto max-w-[520px]" style="aspect-ratio: 1 / .95">
