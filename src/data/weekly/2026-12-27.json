@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-27",
+  "subject": "A goals page for 2027, clock worksheets and a fresh start for January",
+  "preview": "Free pages for the week after Christmas: three goals to color, telling time, short stories and name tracing.",
+  "hero": {
+    "kicker": "Fresh start",
+    "title": "Easy pages for a fresh start in January"
+  },
+  "intro": "The new year is almost here, and January is a natural time to start a new routine at home or in class. This week's pages are short and easy to fit into a morning. **Every page comes blank**, to print free or to color on a tablet if you are a member.",
+  "free": [
+    {
+      "title": "New Year's goals page",
+      "path": "/coloring-pages/new-years-coloring-pages/new-year-goals-coloring-page/",
+      "blurb": "Three big stars to fill with three small goals for 2027, drawn or written.",
+      "image": "/email/thumbs/new-year-goals-coloring-page.jpg",
+      "alt": "Blank coloring page with the words My Goals and three empty stars"
+    },
+    {
+      "title": "Telling time worksheets",
+      "path": "/math-worksheets/telling-time/",
+      "blurb": "Read the clock, draw the hands or match the times, from the hour up to five minutes.",
+      "image": "/email/card-telling-time.jpg",
+      "alt": "Telling time worksheet with clocks showing half hour times and boxes to write the time"
+    },
+    {
+      "title": "Reading comprehension",
+      "path": "/reading-comprehension-worksheets/",
+      "blurb": "Short stories for Pre-K, kindergarten and 1st grade, with questions to answer or a picture to draw.",
+      "image": "/email/card-reading-comprehension.jpg",
+      "alt": "Kindergarten reading worksheet with a short story about a pig and a hen and three questions"
+    },
+    {
+      "title": "Name tracing",
+      "badge": "Updated",
+      "path": "/name-tracing/",
+      "blurb": "Practice their name before they sign thank-you notes, now with one-tap printing and three letter styles.",
+      "image": "/email/card-name-tracing.jpg",
+      "alt": "Name tracing worksheet with a sample name in dotted letters"
+    }
+  ],
+  "blank": {
+    "page": "new-years-coloring-pages/midnight-clock-coloring-page"
+  },
+  "colorOnScreen": {
+    "path": "/coloring-pages/new-years-coloring-pages/midnight-clock-coloring-page/",
+    "focus": "homeschool"
+  },
+  "feature": "program",
+  "tip": {
+    "title": "Three small goals",
+    "body": "Print the [New Year's goals page](/coloring-pages/new-years-coloring-pages/new-year-goals-coloring-page/) and pick three small goals together, like zipping a coat or writing their name. Your child draws one goal in each star while you write the words underneath. Hang it on the fridge and check in at the end of January."
+  },
+  "panels": [
+    {
+      "tint": "lilac",
+      "kicker": "We are listening",
+      "title": "Tell us what to build next",
+      "body": "We are growing the homeschool section, and first grade is the next big piece we are building. Reply to this email and tell us what your child is working on, or what would make your mornings easier. Members: tell us what you need and we will build it. Want a peek first? The [free homeschool week](/free-homeschool-week/) prints with no email step."
+    },
+    {
+      "tint": "sky",
+      "kicker": "For teachers",
+      "title": "Easy starts for the first week back",
+      "body": "The telling time and reading comprehension pages are free to print for your classroom, on US Letter or A4. The clock pages and the story question pages print an answer key in small type at the bottom, and New page gives you a fresh set of clocks for each table.",
+      "button": {
+        "label": "See all worksheets",
+        "path": "/worksheets/"
+      }
+    }
+  ],
+  "chips": {
+    "title": "More for January",
+    "items": [
+      {
+        "label": "Money",
+        "path": "/math-worksheets/money/"
+      },
+      {
+        "label": "Sight words",
+        "path": "/sight-words/"
+      },
+      {
+        "label": "Winter",
+        "path": "/coloring-pages/winter-coloring-pages/"
+      },
+      {
+        "label": "Homeschool",
+        "path": "/homeschool/"
+      }
+    ]
+  }
+}
