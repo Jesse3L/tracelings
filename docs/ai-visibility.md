@@ -21,12 +21,13 @@ Assistants quote and link pages that answer the question in the first lines, in 
 
 ## Tracked questions (Ubersuggest AI Search Visibility)
 
-Project `tracelings.com` (id `23b66d76e9beadf9fc2fea3dede9501f5f8acee847a16950c7948fffb9a94b99`), brand "Tracelings", set up Oct 28, 2026. Answers in ChatGPT, Gemini and Google AI Overviews are checked about every two weeks (BI_WEEKLY on this plan), so some Mondays show no new data. Competitors compared: Education.com, Twinkl, K5 Learning, Superstar Worksheets, Homeschool Preschool, The Measured Mom. The plan allows 15 prompts per brand; all 15 are used.
+Project `tracelings.com` (id `23b66d76e9beadf9fc2fea3dede9501f5f8acee847a16950c7948fffb9a94b99`), brand "Tracelings", set up Oct 28, 2026. Answers in ChatGPT, Gemini and Google AI Overviews are checked about every two weeks (BI_WEEKLY on this plan), so some Mondays show no new data. Competitors compared: Education.com, Twinkl, K5 Learning, Superstar Worksheets, Homeschool Preschool, The Measured Mom. The plan allows 20 prompts per brand; all 20 are used since Dec 28, 2026 (Jesse asked for the spare slots to be filled).
 
 - Name and handwriting worksheets: What's the best free name tracing worksheet generator? · Where can I make free name tracing worksheets with my child's name? · Where can I print free letter tracing worksheets for preschool? · Is there a free cursive name tracing worksheet maker? · Where can I make a free name coloring page with my kid's name?
 - Homeschool preschool and kindergarten: What is a good free homeschool preschool curriculum? · What is the best kindergarten homeschool curriculum with a free trial week? · Is there a Christian homeschool curriculum for preschool with a weekly Bible verse? · How do I start homeschooling my preschooler? · Is there a letter of the week preschool curriculum I can print?
 - Kindergarten math printables: Where can I get free printable kindergarten math worksheets? · Where can I find printable kindergarten word problems with pictures? · Where can I print free ten frame worksheets?
 - Early reading printables: Where can I find free sight word worksheets for kindergarten? · Where can I find free word family worksheets for kindergarten?
+- Added Dec 28, 2026: Where can I print free number tracing worksheets 1 to 10? (in Name and handwriting) · Coloring pages and preschool activities: Where can I print free simple coloring pages for toddlers? · Where can I print free coloring pages for preschoolers? · Where can I find free cut and paste worksheets for preschool? · Where can I get a free printable morning routine chart for preschoolers with pictures?
 
 The project also tracks 18 Google keywords (name tracing worksheets, homeschool preschool curriculum, kindergarten math worksheets and others) against the same competitors.
 
