@@ -411,3 +411,7 @@ Jesse approved (Dec 22) one free sampler page with no email step, so "free homes
 
 Jesse chose (Dec 22) to sell a pack on Tracelings instead of Teachers Pay Teachers or Etsy. 179 pages on US Letter (178 on A4), built in the buyer's browser by `src/lib/kinderPack.ts` from the existing makers, with an answer key (`Page.answers`, never drawn on the sheet itself). Price and page counts live in `src/lib/pack.ts`. Buying copies the $5 coloring book: Square card form on the page, signed receipt kept on the device, link by email, included for members. Linked from /word-families/ and /math-worksheets/kindergarten/; added to llms.txt. No new keyword research; the page is named for "kindergarten worksheet pack".
 Checks: `scripts/render-kinder-pack.mts` (margins, answers, page counts, long names), `scripts/qa/pack-flow.mjs` (buy, declined card, download, emailed link, members). Sample images: `scripts/make-pack-previews.mts`.
+
+## 2026-12-28: AI visibility, simple and New Year's coloring hubs
+
+Monday AI search check (docs/ai-visibility.md). ChatGPT sent most of its visitors this week to coloring pages, so the two top AI landing pages, /coloring-pages/simple-coloring-pages/ and /coloring-pages/new-years-coloring-pages/, got answer-first openings (the eight pages, ages, US Letter or A4) and two new FAQs each with FAQ schema (src/data/coloring-plan.json intro, src/data/coloring-extra.json faq). No new URLs. Ubersuggest now tracks 20 prompts (5 added).
