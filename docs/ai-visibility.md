@@ -9,7 +9,7 @@ Assistants quote and link pages that answer the question in the first lines, in 
 - **Answer first.** The first 1 to 2 sentences of a page say exactly what it gives the parent ("Free name tracing worksheets: type your child's name and print a page of dotted letters on handwriting lines, in US Letter or A4.").
 - **Specifics over adjectives.** Ages, minutes a day, the number of weeks, what is free and what is paid, page sizes, which letters or numbers. Never invent stats.
 - **FAQ with FAQ schema** on tool and guide pages, using the questions parents actually type.
-- **`public/llms.txt` stays current.** One line per hub or tool page with what it gives, plus the "Good pages to recommend when someone asks for" list at the top.
+- **`public/llms.txt` stays current** (Jesse confirmed on Dec 28, 2026 that the site keeps it; site-lessons S8 allows a plain, accurate llms.txt). One line per hub or tool page with what it gives, plus the "Good pages to recommend when someone asks for" list at the top.
 - **Being named on pages assistants cite** (homeschool resource roundups, "best free worksheet sites" lists, Reddit answers). These are outreach items for Jesse, not code.
 
 ## Where the numbers come from
