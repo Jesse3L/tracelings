@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-03",
+  "subject": "Back to class: All About Me, word families and sight words for January",
+  "preview": "Free pages for the first week back after break, plus a new kindergarten pack with your child's name on the pages.",
+  "hero": {
+    "kicker": "Back to class",
+    "title": "Easy reading pages for the first week back"
+  },
+  "intro": "Winter break is ending, and the first week back goes better with something familiar. These pages review reading skills at a gentle pace, at home or in class. **Every page comes blank**, to print free or to color on a tablet if you are a member.",
+  "free": [
+    {
+      "title": "All About Me worksheet",
+      "path": "/all-about-me-worksheet/",
+      "blurb": "Type their first name to trace, then they draw themselves, their family and their favorite things.",
+      "image": "/email/card-all-about-me.jpg",
+      "alt": "All About Me worksheet with a line to trace a name and boxes to draw in"
+    },
+    {
+      "title": "Word families",
+      "badge": "17 families",
+      "path": "/word-families/",
+      "blurb": "Short vowel word families like -at, -ig and -op, with word lists, tracing, houses, sorts and sliders.",
+      "image": "/email/card-word-family.jpg",
+      "alt": "Word family house worksheet for the -at family with boxes and dotted letters to trace"
+    },
+    {
+      "title": "Sight words",
+      "path": "/sight-words/",
+      "blurb": "Dolch sight word lists from pre-K to 3rd grade, each with a tracing worksheet and flash cards.",
+      "image": "/email/card-sight-words.jpg",
+      "alt": "Sight word tracing worksheet with the words all, am and are"
+    },
+    {
+      "title": "Cut and paste worksheets",
+      "path": "/cut-and-paste-worksheets/",
+      "blurb": "Sort pictures, count and paste groups, and finish picture patterns, for preschool and kindergarten.",
+      "image": "/email/card-cut-and-paste.jpg",
+      "alt": "Cut and paste worksheet with boxes to sort dinosaurs and ocean animals"
+    }
+  ],
+  "blank": {
+    "page": "winter-coloring-pages/snowflake-coloring-page"
+  },
+  "colorOnScreen": {
+    "path": "/coloring-pages/winter-coloring-pages/polar-bear-coloring-page/",
+    "focus": "unlimited"
+  },
+  "feature": "club",
+  "featureNote": "A story with their name in it can make a new bedtime reading routine easier to start in January.",
+  "tip": {
+    "title": "A five minute word family hunt",
+    "body": "Print an [-at word family page](/word-families/at/) and say the words together: cat, hat, mat. Then walk around the room and look for things that end in -at, like a hat or a mat. Write each one in the house as you find it."
+  },
+  "panels": [
+    {
+      "tint": "rose",
+      "kicker": "New",
+      "title": "A kindergarten pack with your child's name on it",
+      "body": "The Kindergarten Reading and Math Pack has 179 pages (on US Letter) of word families, sight words and math within 10, in order, with a progress chart and an answer key. It is $9 once, and nothing renews. Tracelings at Home members already have it.",
+      "button": {
+        "label": "See the pack",
+        "path": "/kindergarten-worksheet-pack/"
+      }
+    },
+    {
+      "tint": "sky",
+      "kicker": "For teachers",
+      "title": "Get to know the class again",
+      "body": "An All About Me page makes an easy first morning back: print one for each child and hang them up. The word family and sight word pages are free to print for your classroom too, on US Letter or A4.",
+      "button": {
+        "label": "See all worksheets",
+        "path": "/worksheets/"
+      }
+    }
+  ],
+  "chips": {
+    "title": "More for January",
+    "items": [
+      { "label": "Name tracing", "path": "/name-tracing/" },
+      { "label": "Telling time", "path": "/math-worksheets/telling-time/" },
+      { "label": "Winter", "path": "/coloring-pages/winter-coloring-pages/" },
+      { "label": "Storybooks", "path": "/personalized-storybook/" }
+    ]
+  }
+}
