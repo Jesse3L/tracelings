@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import type { ChildPlan, FamilyDoc, FamilyResponse } from '../../../lib/program/types';
 import { placeChild, rebasePlan, placeLevel } from '../../../lib/program/engine';
 import { requireMember, sameOrigin, readJson, rateLimited, json } from '../../../lib/server/programApi';
+import { checkInDue, ensureWeekly, forgetChild } from '../../../lib/program/weekly';
+import { chicagoYmd } from '../../../lib/weekUnlock';
 import { loadFamily, updateFamily, cleanProfile, cleanPlan, childIdOk, InvalidInput, MAX_CHILDREN, REDOS_PER_WEEK, cachedKeys } from '../../../lib/server/programStore';
 
 export const prerender = false;
@@ -13,6 +15,7 @@ const view = (doc: FamilyDoc): FamilyResponse => ({
   cached: cachedKeys(doc),
   redos: doc.usage.redos,
   limits: { maxChildren: MAX_CHILDREN, redosPerWeek: REDOS_PER_WEEK },
+  checkInDue: Object.fromEntries(doc.children.flatMap((c) => { const n = checkInDue(doc, c.id); return n ? [[c.id, n]] : []; })),
 });
 
 export const GET: APIRoute = async ({ cookies }) => {
@@ -70,6 +73,7 @@ export const POST: APIRoute = async ({ request, url, cookies }) => {
         doc.children = doc.children.filter((c) => c.id !== id);
         delete doc.plans[id];
         doc.checkIns = doc.checkIns.filter((c) => c.childId !== id);
+        forgetChild(doc, id);
         for (const k of Object.keys(doc.content)) if (k.startsWith(`${id}:`)) { delete doc.content[k]; delete doc.contentFor?.[k]; }
       }
       for (const p of incoming) {
@@ -90,7 +94,9 @@ export const POST: APIRoute = async ({ request, url, cookies }) => {
         else if (changed) {
           // Check-ins are kept either way: they are the child's record (progress report). Saved weeks are matched
           // to the plan by what they were made for (week.ts), so a moved week never gets the wrong content.
-          doc.plans[p.id] = cleanPlan(rebasePlan(prev, old, p).plan, p);
+          const next = rebasePlan(prev, old, p);
+          if (next.restarted) forgetChild(doc, p.id);
+          doc.plans[p.id] = cleanPlan(next.plan, p);
         }
       }
       for (const [id, raw] of Object.entries(plansIn)) {
@@ -103,6 +109,11 @@ export const POST: APIRoute = async ({ request, url, cookies }) => {
         // Own keys only: "__proto__" must not reach Object.prototype (a 400, not a crash that looks like storage down).
         const plan: ChildPlan | undefined = childIdOk(id) && Object.hasOwn(doc.plans, id) ? doc.plans[id] : undefined;
         if (!plan || !Number.isInteger(n) || (n as number) < 1 || (n as number) > plan.weeks.length) throw new InvalidInput('bad_current');
+        if (n === plan.current) continue;
+        const w = ensureWeekly(doc, chicagoYmd());
+        // Going back more than a week is starting again from there: later weeks wait until they are opened again.
+        if ((n as number) < plan.current - 1) for (const k of Object.keys(w.opened)) if (k.startsWith(`${id}:`) && Number(k.split(':')[1]) > (n as number)) delete w.opened[k];
+        w.moved[id] = { on: chicagoYmd(), auto: false };
         plan.current = n as number;
       }
     });

@@ -12,6 +12,14 @@
     {
       "path": "/api/cron/billing-check/",
       "schedule": "20 15 * * *"
+    },
+    {
+      "path": "/api/cron/program-week/",
+      "schedule": "10 8 * * *"
+    },
+    {
+      "path": "/api/cron/monday-email/",
+      "schedule": "0 13 * * 1"
     }
   ]
 }

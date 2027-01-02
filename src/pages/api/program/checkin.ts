@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
-import { applyCheckIn } from '../../../lib/program/engine';
 import { requireMember, sameOrigin, readJson, rateLimited, json } from '../../../lib/server/programApi';
-import { updateFamily, cleanCheckIn, cleanPlan, childIdOk, InvalidInput } from '../../../lib/server/programStore';
+import { childIdOk, InvalidInput } from '../../../lib/server/programStore';
+import { saveCheckIn } from '../../../lib/server/checkin';
 
 export const prerender = false;
 
@@ -17,21 +17,7 @@ export const POST: APIRoute = async ({ request, url, cookies }) => {
   const body = parsed.body;
   if (!body || typeof body !== 'object' || !childIdOk(body.childId)) return json(400, { error: 'bad_child_id' });
   try {
-    const { result } = await updateFamily(m.ctx.key, (doc) => {
-      const child = doc.children.find((c) => c.id === body.childId);
-      const plan = doc.plans[body.childId];
-      if (!child || !plan) throw new InvalidInput('unknown_child');
-      const checkIn = cleanCheckIn(body, plan);
-      // Only this week, or last week (a late check-in), never a week ahead.
-      if (checkIn.weekIndex > plan.current) throw new InvalidInput('future_week');
-      if (checkIn.weekIndex < plan.current - 1) throw new InvalidInput('too_late');
-      // One check-in per child-week: a second one replaces the first.
-      doc.checkIns = doc.checkIns.filter((c) => !(c.childId === checkIn.childId && c.weekIndex === checkIn.weekIndex));
-      doc.checkIns.push(checkIn);
-      const next = cleanPlan(applyCheckIn(plan, checkIn), child);
-      doc.plans[child.id] = next;
-      return { plan: next, checkIn };
-    });
+    const result = await saveCheckIn(m.ctx.key, body);
     console.log('program checkin saved');
     return json(200, result);
   } catch (e) {

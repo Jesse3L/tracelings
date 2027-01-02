@@ -140,7 +140,10 @@ export default function ProgramDashboard() {
   const maxKids = fam?.limits.maxChildren ?? 4;
   const potty: StickerTheme = pottyTheme || (kid ? pottyThemeFor(kid.profile) : 'stars');
   const pottyWord = stickerThemeWord(potty);
-  const lastCheck: CheckIn | undefined = plan && fam ? fam.checkIns.filter((c) => c.childId === plan.childId && c.weekIndex === plan.current).at(-1) : undefined;
+  // When the plan moved on by itself, the check-in asks about the week just finished first.
+  const dueWeek = plan && fam?.checkInDue?.[plan.childId];
+  const checkWeek = plan?.weeks[(dueWeek || plan.current) - 1];
+  const lastCheck: CheckIn | undefined = plan && fam ? fam.checkIns.filter((c) => c.childId === plan.childId && c.weekIndex === checkWeek?.index).at(-1) : undefined;
 
   /** Saves a profile. restart: the parent agreed that new answers which change the track start the plan over. */
   async function sync(p: ChildProfile, restart = false) {
@@ -258,10 +261,10 @@ export default function ProgramDashboard() {
 
   async function sendCheckIn(e: Event) {
     e.preventDefault();
-    if (!plan || !Object.keys(check).length) return;
+    if (!plan || !checkWeek || !Object.keys(check).length) return;
     setBusy('checkin');
     setMsg(null);
-    const r = await api<{ plan: ChildPlan }>('/api/program/checkin/', { childId: plan.childId, weekIndex: plan.current, results: check });
+    const r = await api<{ plan: ChildPlan }>('/api/program/checkin/', { childId: plan.childId, weekIndex: checkWeek.index, results: check });
     setBusy('');
     if (!r.ok) { setMsg({ kind: 'error', text: 'The check-in didn’t save. Please try again.' }); return; }
     const added = r.data.plan.weeks.length > plan.weeks.length;
@@ -331,7 +334,7 @@ export default function ProgramDashboard() {
     );
   }
 
-  const focus = week?.focus ?? [];
+  const focus = checkWeek?.focus ?? [];
   // Weeks past this one open on a rolling schedule from the day they joined (lib/weekUnlock.ts); the server checks too.
   const openThrough = unlockedThrough(member.since);
   const timeline = plan ? (showAll ? plan.weeks : plan.weeks.slice(Math.max(0, plan.current - 3), plan.current + 5)) : [];
@@ -398,6 +401,7 @@ export default function ProgramDashboard() {
             <div class="mt-3 rounded-xl border border-rule bg-mist p-4 sm:p-5">
               <p class="text-[13px] font-bold text-muted">This week</p>
               <p class="mt-1 text-lg font-bold text-ink">{weekTitle(week)}, with {THEME_NAMES[week.theme] ?? week.theme}</p>
+              {dueWeek && <p class="mt-1 text-[14px] text-muted">A new week started, so the plan moved on. Still on week {dueWeek}? <button type="button" disabled={Boolean(busy)} onClick={() => moveTo(dueWeek)} class={link}>Go back to week {dueWeek}</button></p>}
               <div class="mt-3 flex flex-wrap gap-2">
                 <button type="button" disabled={Boolean(busy)} onClick={() => openOnScreen(week)} class="btn-pencil px-5 py-3 text-[16px] disabled:opacity-60">{busy === `screen-${week.index}` ? 'Opening…' : 'Teach on this screen'}</button>
                 <button type="button" disabled={Boolean(busy)} onClick={() => printWeek(week)} class={btn}>{busy === `week-${week.index}` ? 'Making the pack…' : 'Print this week’s pack'}</button>
@@ -429,8 +433,8 @@ export default function ProgramDashboard() {
 
       {kid && kid.onServer && plan && week && (
         <form onSubmit={sendCheckIn} class="rounded-xl border border-hairline bg-white p-5 sm:p-6">
-          <h3 class="text-lg font-bold">1-minute check-in</h3>
-          <p class="mt-1 text-[15px] text-muted">At the end of the week, tap one for each skill. “Still working” adds a little more practice; it’s normal and common.</p>
+          <h3 class="text-lg font-bold">{dueWeek ? `How did week ${dueWeek} go?` : '1-minute check-in'}</h3>
+          <p class="mt-1 text-[15px] text-muted">{dueWeek && checkWeek ? `${weekTitle(checkWeek)}. Tap` : 'At the end of the week, tap'} one for each skill. “Still working” adds a little more practice; it’s normal and common.</p>
           {lastCheck && <p class="mt-2 text-[14px] text-leaf">Checked in for this week. You can change it below.</p>}
           <div class="mt-3 grid gap-2">
             {(focus.length ? focus : (['letter-names'] as SkillId[])).map((s) => (

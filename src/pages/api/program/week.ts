@@ -8,13 +8,15 @@ import {
   REDOS_PER_WEEK, FAMILY_MONTHLY_CAP, GLOBAL_MONTHLY_CAP,
 } from '../../../lib/server/programStore';
 import type { FamilyDoc } from '../../../lib/program/types';
-import { unlockedThrough, unlockDate } from '../../../lib/weekUnlock';
+import { unlockedThrough, unlockDate, AHEAD_WEEKS, chicagoYmd } from '../../../lib/weekUnlock';
+import { weekSig, ensureWeekly } from '../../../lib/program/weekly';
 
 export const prerender = false;
 
 // AI is made for weeks up to this many past the child's current week. Later weeks print from templates until
-// the plan gets there, so one family can't spend a year of generations in an afternoon.
-const AHEAD = 1;
+// the plan gets there, so one family can't spend a year of generations in an afternoon. Same number as the weeks a
+// member can print ahead, so a week they are allowed to print also gets its own story.
+const AHEAD = AHEAD_WEEKS;
 const inFlight = new Set<string>();
 /** Generations that came back but failed every check (or the call failed), per family per day. They don't use up
  *  the monthly count, so this small separate cap stops anyone from running up the bill with failing requests. */
@@ -61,8 +63,18 @@ export const POST: APIRoute = async ({ request, url, cookies }) => {
   if (!childIdOk(body.childId)) return json(400, { error: 'bad_child_id' });
   if (!Number.isInteger(body.weekIndex) || body.weekIndex < 1 || body.weekIndex > 60) return json(400, { error: 'bad_week' });
   if (body.redo !== undefined && typeof body.redo !== 'boolean') return json(400, { error: 'bad_redo' });
-  return weekFor(key, body.childId, body.weekIndex, body.redo === true, { since: m.ctx.since });
+  const res = await weekFor(key, body.childId, body.weekIndex, body.redo === true, { since: m.ctx.since });
+  // The plan only moves on by itself from a week the parent has opened (lib/program/weekly.ts).
+  if (res.ok) await markOpened(key, body.childId, body.weekIndex).catch((e) => console.error('program week: open not saved', (e as Error).message));
+  return res;
 };
+
+/** Notes the day a parent first opened this child-week. */
+export async function markOpened(key: string, childId: string, weekIndex: number, today = chicagoYmd()): Promise<void> {
+  const wk = weekKey(childId, weekIndex);
+  if ((await loadFamily(key)).doc.weekly?.opened[wk]) return;
+  await updateFamily(key, (d) => { ensureWeekly(d, today).opened[wk] ??= today; });
+}
 
 /** The week request after the checks above: returns the saved week or makes it. Exported for tests (caller). */
 export async function weekFor(key: string, childId: string, weekIndex: number, redo: boolean, opts: { caller?: Caller; since?: string } = {}): Promise<Response> {
@@ -75,7 +87,7 @@ export async function weekFor(key: string, childId: string, weekIndex: number, r
     const week = plan.weeks[weekIndex - 1];
     if (!week) return json(404, { error: 'unknown_week' });
     // What the content was made for. A check-in can shift a week's base week, theme or math step, and then it is made again.
-    const sig = `${week.level}:${week.baseWeek}:${week.theme}${week.math ? `:${week.math.addTo ? `a${week.math.addTo}` : `n${week.math.number}`}` : ''}${week.extraReview ? ':r' : ''}`;
+    const sig = weekSig(week);
     const used = doc.usage.redos[wk] ?? 0;
     const cached = doc.content[wk] && (doc.contentFor?.[wk] ?? sig) === sig ? doc.content[wk] : undefined;
     const reply = (content: WeekContent, isCached: boolean, redosUsed: number, note?: WeekResponse['note']) =>

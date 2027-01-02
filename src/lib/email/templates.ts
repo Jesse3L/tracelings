@@ -174,7 +174,7 @@ export type PlaySection =
   | { kind: 'hero'; kicker: string; title: string; image?: { src: string; alt: string } }
   | { kind: 'text'; paras: string[] }
   | { kind: 'cards'; title: string; items: { title: string; path: string; blurb: string; image?: string; alt?: string; cta?: string; badge?: string }[] }
-  | { kind: 'spotlight'; tint: Tint; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string; width: number }; button?: { label: string; path: string }; small?: string }
+  | { kind: 'spotlight'; tint: Tint; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string; width: number; gap?: number }; button?: { label: string; path: string }; small?: string }
   | { kind: 'offer'; kicker: string; title: string; paras: string[]; image?: { src: string; alt: string }; button: { label: string; path: string }; small?: string }
   | { kind: 'tip'; title: string; body: string }
   | { kind: 'strip'; title: string; items: { src: string; alt: string; path: string; label: string }[] }
@@ -183,8 +183,9 @@ export type PlaySection =
   | { kind: 'forward' }
   | { kind: 'blank'; title: string; blank: { src: string; alt: string; caption: string }; phone: { src: string; alt: string; caption: string }; steps: { icon: string; title: string; body: string }[] }
   | { kind: 'note'; body: string }
-  | { kind: 'sign' };
-interface PlayEmail { subject: string; preview: string; sections: PlaySection[]; medium: string; campaign: string; why: string }
+  | { kind: 'checkin'; title: string; body: string; choices: { label: string; path: string }[] }
+  | { kind: 'sign'; line?: string };
+interface PlayEmail { subject: string; preview: string; sections: PlaySection[]; medium: string; campaign: string; why: string; stop?: string }
 
 function playButton(label: string, path: string, e: PlayEmail, color = PLAY.pencil, edge = PLAY.pencilDark, ink = PLAY.ink): string {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px;"><tr><td align="center" bgcolor="${color}" style="border-radius:999px;border-bottom:4px solid ${edge};">`
@@ -233,7 +234,7 @@ function sectionHtml(s: PlaySection, e: PlayEmail): string {
         + (s.small ? `<p style="margin:10px 0 0;font-family:${FONT};font-size:13px;line-height:1.5;color:${PLAY.muted};">${inlineHtml(s.small, e.medium, e.campaign)}</p>` : '');
       const inner = s.image
         ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>`
-          + `<td class="col" valign="middle" width="${s.image.width + 16}" style="padding:0 16px 0 0;" align="center"><img src="${esc(img(s.image.src))}" width="${s.image.width}" alt="${esc(s.image.alt)}" style="display:block;width:${s.image.width}px;max-width:100%;height:auto;border:0;"></td>`
+          + `<td class="col" valign="middle" width="${s.image.width + 16}" style="padding:0 16px 0 0;" align="center"><img src="${esc(img(s.image.src))}" width="${s.image.width}" alt="${esc(s.image.alt)}" style="display:block;width:${s.image.width}px;max-width:100%;height:auto;border:0;${s.image.gap ? `margin-bottom:${s.image.gap}px;` : ''}"></td>`
           + `<td class="col" valign="middle">${text}</td></tr></table>`
         : text;
       return row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="background:${t.bg};border:2px solid ${t.edge};border-radius:24px;"><tr><td style="padding:24px;">${inner}</td></tr></table>`, '12px 24px');
@@ -291,8 +292,15 @@ function sectionHtml(s: PlaySection, e: PlayEmail): string {
       return row(`<p style="margin:0;font-family:${FONT};font-size:15px;line-height:1.55;color:${PLAY.body};text-align:center;">&#128140; Know a family who would like these? <strong>Forward this email</strong> or send them to <a href="${esc(link('/coloring-pages/', e.medium, e.campaign))}" style="color:#2f5fb8;">tracelings.com</a>. Every page is free to print.</p>`, '8px 32px 4px');
     case 'note':
       return row(`<p style="margin:0;font-family:${FONT};font-size:14px;line-height:1.55;color:${PLAY.muted};text-align:center;">${inlineHtml(s.body, e.medium, e.campaign)}</p>`, '14px 32px');
+    case 'checkin': {
+      const t = TINT.butter;
+      return row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="background:${t.bg};border:2px solid ${t.edge};border-radius:24px;"><tr><td style="padding:22px 24px;">`
+        + `${h2(s.title, t.ink, 22)}<p style="${PB(16)}">${inlineHtml(s.body, e.medium, e.campaign)}</p>`
+        + s.choices.map((c) => `<a href="${esc(link(c.path, e.medium, e.campaign))}" style="display:inline-block;margin:0 8px 8px 0;padding:13px 20px;border-radius:999px;background:#ffffff;border:2px solid ${t.ink};font-family:${HEAD};font-size:17px;line-height:1.2;font-weight:700;color:${t.ink};text-decoration:none;">${esc(c.label)}</a>`).join('')
+        + `</td></tr></table>`, '12px 24px');
+    }
     case 'sign':
-      return row(`<div style="text-align:center;">${confetti()}<p style="margin:14px 0 0;font-family:${HEAD};font-size:20px;font-weight:700;color:${PLAY.ink};">Happy coloring!</p><p style="margin:4px 0 0;font-family:${FONT};font-size:16px;color:${PLAY.body};">The Tracelings team</p></div>`, '18px 32px 30px', '#ffffff', 'border-radius:0 0 24px 24px;');
+      return row(`<div style="text-align:center;">${confetti()}<p style="margin:14px 0 0;font-family:${HEAD};font-size:20px;font-weight:700;color:${PLAY.ink};">${esc(s.line ?? 'Happy coloring!')}</p><p style="margin:4px 0 0;font-family:${FONT};font-size:16px;color:${PLAY.body};">The Tracelings team</p></div>`, '18px 32px 30px', '#ffffff', 'border-radius:0 0 24px 24px;');
   }
 }
 
@@ -311,7 +319,8 @@ function sectionText(s: PlaySection, e: PlayEmail): string {
     case 'blank': return [s.title.toUpperCase(), ...s.steps.map((st) => `- ${st.title}: ${t(st.body)}`)].join('\n');
     case 'forward': return `Know a family who would like these? Forward this email or send them to ${link('/coloring-pages/', e.medium, e.campaign)}. Every page is free to print.`;
     case 'note': return t(s.body);
-    case 'sign': return 'Happy coloring!\nThe Tracelings team';
+    case 'checkin': return [s.title.toUpperCase(), t(s.body), ...s.choices.map((c) => `${c.label}: ${link(c.path, e.medium, e.campaign)}`)].join('\n');
+    case 'sign': return `${s.line ?? 'Happy coloring!'}\nThe Tracelings team`;
   }
 }
 
@@ -361,7 +370,7 @@ ${body}
     </td></tr>
     <tr><td style="padding:22px 12px 8px;font-family:${FONT};font-size:13px;line-height:1.55;color:${PLAY.muted};text-align:center;">
       <p style="margin:0 0 8px;">${esc(e.why)} We never ask for your child's name or details.</p>
-      <p style="margin:0 0 8px;"><a href="${UNSUB}" style="color:${PLAY.muted};text-decoration:underline;">Unsubscribe</a> anytime with one click. Questions? Just reply to this email.</p>
+      <p style="margin:0 0 8px;"><a href="${UNSUB}" style="color:${PLAY.muted};text-decoration:underline;">${esc(e.stop ?? 'Unsubscribe')}</a>${e.stop ? '.' : ' anytime with one click.'} Questions? Just reply to this email.</p>
       <p style="margin:0;">${esc(MAILING_ADDRESS)}</p>
     </td></tr>
   </table>
@@ -941,6 +950,58 @@ export function weeklyProblems(c: Partial<WeeklyContent>): string[] {
   const text = JSON.stringify(c);
   if (banned.test(text)) out.push('uses a banned word or an em dash');
   return out;
+}
+
+// ---------- the Monday email to members (src/lib/server/mondayEmail.ts) ----------
+export interface MondayChild {
+  /** "Child 1, age 5" when the family has more than one child. We never have a name to use. */
+  label?: string;
+  childId: string; week: number; title: string; theme: string;
+  /** The plan moved to this week today. */
+  isNew: boolean;
+  /** A parent already printed or opened this week. */
+  opened: boolean;
+  storyTitle?: string;
+  /** The first picture of this week's book. */
+  picture?: string;
+  checkIn?: { week: number; title: string; token: string };
+}
+export function mondayEmail(kids: MondayChild[]): EmailContent {
+  const one = kids.length === 1 ? kids[0] : undefined;
+  const fresh = kids.some((k) => k.isNew);
+  const sections: PlaySection[] = [{
+    kind: 'hero', kicker: 'This week at home',
+    title: one ? `Week ${one.week}: ${one.title}` : 'This week’s packs are ready',
+  }];
+  for (const k of kids) {
+    const story = k.storyTitle ? `This week’s picture book is “${k.storyTitle}.”` : 'There’s a new picture book to cut, fold and read together.';
+    sections.push({
+      kind: 'spotlight', tint: 'sky', kicker: k.label ?? `With ${k.theme}`, title: one ? 'Your pack is ready' : `Week ${k.week}: ${k.title}`,
+      paras: [
+        k.isNew ? `The plan has moved on to week ${k.week}. ${story}`
+          : k.opened ? `You’re on week ${k.week}. ${story} Print it again any time.`
+          : `Week ${k.week} is still waiting for you, so the plan stayed put. ${story}`,
+        'Inside: the plan page, pages for each day, the picture book, word problems and a note for you.',
+      ],
+      ...(k.picture ? { image: { src: k.picture, alt: 'The first picture in this week’s book', width: 170, gap: 14 } } : {}),
+      button: { label: `Open week ${k.week}`, path: `/account/?child=${k.childId}` },
+    });
+    if (k.checkIn) {
+      const path = (a: string) => `/api/program/monday-checkin/?t=${k.checkIn!.token}&a=${a}`;
+      sections.push({
+        kind: 'checkin', title: `${k.label ? `${k.label}: how` : 'How'} did week ${k.checkIn.week} go?`,
+        body: `${k.checkIn.title}. Tap one, look over the skills and press Save. The weeks ahead follow your answer.`,
+        choices: [{ label: 'It went well', path: path('well') }, { label: 'Needs more practice', path: path('more') }],
+      });
+    }
+  }
+  sections.push({ kind: 'note', body: 'Need longer on a week? You can move the plan back or ahead on [your account page](/account/).' }, { kind: 'sign', line: 'Have a good week!' });
+  return renderPlay({
+    subject: one ? `Week ${one.week} is ready: ${one.title}` : fresh ? 'This week’s packs are ready' : 'Your packs are ready when you are',
+    preview: one?.storyTitle ? `This week’s picture book is “${one.storyTitle}.” Print the pack or open it on a tablet.` : 'Print this week’s pack or open it on a tablet.',
+    sections, medium: 'member', campaign: 'monday', stop: 'Stop these Monday emails',
+    why: 'You get this on Mondays because you’re a Tracelings at Home member.',
+  });
 }
 
 export type LaunchKey = 'launch-a' | 'launch-a-teacher' | 'launch-b' | 'launch-c' | 'xmas-book-a' | 'xmas-book-b' | 'xmas-coloring-book';

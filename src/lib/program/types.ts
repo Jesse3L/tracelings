@@ -104,7 +104,18 @@ export interface FamilyDoc {
   content: Record<string, WeekContent>;   // "childId:weekIndex" -> cached content
   contentFor?: Record<string, string>;    // "childId:weekIndex" -> "level:baseWeek:theme[:math][:r]" the content was made for (a check-in can shift weeks)
   usage: FamilyUsage;
+  weekly?: FamilyWeekly;
+  mail?: FamilyMail;
 }
+
+/** The weekly routine (src/lib/program/weekly.ts): which weeks were opened and when each child's week last moved. Dates are YYYY-MM-DD, Chicago. */
+export interface FamilyWeekly {
+  opened: Record<string, string>;         // "childId:weekIndex" -> the day a parent first printed or opened it
+  moved: Record<string, { on: string; auto: boolean }>; // childId -> when the current week last changed, and whether we moved it
+  checked: string;                        // the Monday this family's plans were last looked at
+}
+/** The Monday email: off when the parent stopped it; quiet counts emails in a row with nothing opened in between. */
+export interface FamilyMail { off?: boolean; last?: string; quiet?: number }
 
 /** Response of GET and POST /api/program/family. */
 export interface FamilyResponse {
@@ -114,6 +125,8 @@ export interface FamilyResponse {
   cached: string[];                       // "childId:weekIndex" keys with saved content
   redos: Record<string, number>;
   limits: { maxChildren: number; redosPerWeek: number };
+  /** childId -> last week's number, when the plan moved on by itself and that week has no check-in yet. */
+  checkInDue: Record<string, number>;
 }
 
 /** Response of POST /api/program/week. */
