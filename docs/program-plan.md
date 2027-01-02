@@ -58,6 +58,14 @@ Decided with Jesse on 2026-10-16. This replaces the old membership (Family, Clas
 - `/account/` becomes the program dashboard: kids, this week's pack, check-in, plan timeline, progress report.
 - Needs from Jesse: an `ANTHROPIC_API_KEY` for Tracelings in Vercel (a separate key from Speechfolk, with a monthly spend limit set in the Anthropic console), and a real checkout test once live.
 
+## The weekly routine (Jan 2027)
+
+Parents who skipped the check-in stayed on the same week and got ready-made stories. Now the week looks after itself (`src/lib/program/weekly.ts`, tests in `scripts/test-monday.mts`):
+
+- **The plan moves on each Monday**, when the current week was printed or opened at least 5 days ago. A week nobody opened stays, so a family on a break keeps its place. A check-in or "Make current" still works as before. After an automatic move the dashboard asks about the week just finished and offers a way back.
+- **Stories are written at night** for the current week and the 2 weeks a member can print ahead (`AHEAD_WEEKS`), by `/api/cron/program-week/` (daily, 08:10 UTC). Saved weeks cost nothing, so this is normally one new story per child a week. A story that fails is tried again the next night. All the caps above still apply.
+- **The Monday email** is off until Jesse turns it on: see docs/email.md.
+
 ## Story v2: the big picture book (Oct 2026)
 
 Printed weeks showed pictures that didn't match the words and stories that jumped around, so the story is now a picture book built from pre-drawn scenes.

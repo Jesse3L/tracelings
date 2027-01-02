@@ -93,6 +93,30 @@ export function readLinkToken(raw: unknown): LinkToken | 'expired' | null {
   }
 }
 
+// Links in the Monday email to members (docs/email.md). Each token does one thing: 'checkin' saves one child-week's
+// check-in, 'emails' turns the Monday email off. Signed under its own prefix, so it never signs anyone in, and it
+// holds the family's hashed key, never an email address.
+export type LinkPurpose = 'checkin' | 'emails';
+export interface ScopedToken { key: string; childId?: string; weekIndex?: number; exp: number }
+export function makeScopedToken(purpose: LinkPurpose, data: Omit<ScopedToken, 'exp'>, days: number): string {
+  const body = b64(JSON.stringify({ ...data, exp: Math.floor(Date.now() / 1000) + days * 86_400 } satisfies ScopedToken));
+  return `${body}.${sign(`${purpose}:${body}`)}`;
+}
+/** The valid, unexpired token for this purpose, or null. */
+export function readScopedToken(purpose: LinkPurpose, raw: unknown): ScopedToken | null {
+  if (typeof raw !== 'string' || raw.length > 600) return null;
+  const [body, sig] = raw.split('.');
+  if (!body || !sig) return null;
+  const good = Buffer.from(sign(`${purpose}:${body}`)), given = Buffer.from(sig);
+  if (good.length !== given.length || !timingSafeEqual(good, given)) return null;
+  try {
+    const t = JSON.parse(Buffer.from(body, 'base64url').toString()) as ScopedToken;
+    return /^[a-f0-9]{64}$/.test(t.key) && t.exp > Date.now() / 1000 ? t : null;
+  } catch {
+    return null;
+  }
+}
+
 export function clearSession(cookies: AstroCookies) {
   cookies.delete(COOKIE, { path: '/' });
 }
